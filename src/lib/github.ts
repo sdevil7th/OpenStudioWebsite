@@ -1,13 +1,16 @@
 import type { GithubRepoSnapshot } from "@/data/marketing";
 import { parseGithubRepoSnapshot } from "../../shared/github-snapshot";
 
-export const GITHUB_SNAPSHOT_ENDPOINT = "/github/repository.json";
-
 import { generatedGithubSnapshot } from "@/data/generatedGithubSnapshot";
 
 // GitHub-derived build snapshot keeps prerendering and offline rendering honest.
 export const githubFallbackSnapshot = generatedGithubSnapshot;
 
+export const GITHUB_SNAPSHOT_ENDPOINT =
+  "https://raw.githubusercontent.com/sdevil7th/OpenStudioWebsite/public-github-stats/github/repository.json";
+export const STATS_REFRESH_MS = 6 * 60 * 60_000;
+let lastSnapshot = githubFallbackSnapshot;
+export const getLastGithubSnapshot = () => lastSnapshot;
 let retryAfter = 0;
 let failures = 0;
 let snapshotRequest: Promise<GithubRepoSnapshot> | null = null;
@@ -28,10 +31,14 @@ export const getGithubRepoSnapshot = async () => {
           throw new Error(`GitHub snapshot request failed with status ${response.status}`);
         }
 
-        const snapshot = parseGithubRepoSnapshot(await response.json(), githubFallbackSnapshot);
+        const snapshot = parseGithubRepoSnapshot(await response.json());
+        if (snapshot.fullName !== githubFallbackSnapshot.fullName || !snapshot.releases || snapshot.releaseCount === undefined) {
+          throw new Error("Unexpected GitHub repository statistics.");
+        }
+        if (Date.parse(snapshot.fetchedAt) >= Date.parse(lastSnapshot.fetchedAt)) lastSnapshot = snapshot;
         failures = 0;
-        retryAfter = 0;
-        return snapshot;
+        retryAfter = Date.now() + STATS_REFRESH_MS;
+        return lastSnapshot;
       })
       .catch((error) => {
         retryAfter = Date.now() + Math.min(300_000, 30_000 * 2 ** Math.min(failures++, 4));

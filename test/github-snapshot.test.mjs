@@ -52,7 +52,7 @@ test("invalid repository responses do not poison cached requests and can be retr
   let now = originalNow();
   Date.now = () => now;
   try {
-    const { getGithubRepoSnapshot, githubFallbackSnapshot } = await server.ssrLoadModule("/src/lib/github.ts");
+    const { getGithubRepoSnapshot, getLastGithubSnapshot, githubFallbackSnapshot, STATS_REFRESH_MS } = await server.ssrLoadModule("/src/lib/github.ts");
     let requests = 0;
     globalThis.fetch = async () => new Response(JSON.stringify(++requests === 1 ? { stats: null } : published));
     await assert.rejects(getGithubRepoSnapshot());
@@ -64,6 +64,21 @@ test("invalid repository responses do not poison cached requests and can be retr
     assert.deepEqual(first, published);
     assert.equal(first, second);
     assert.equal(requests, 2, "successful concurrent requests share one validated result");
+    const newer = { ...published, fetchedAt: new Date(Date.parse(published.fetchedAt) + 1000).toISOString(),
+      stats: { ...published.stats, stars: published.stats.stars + 1 } };
+    globalThis.fetch = async () => Response.json(newer);
+    assert.equal(STATS_REFRESH_MS, 6 * 60 * 60 * 1000);
+    now += STATS_REFRESH_MS - 1;
+    assert.deepEqual(await getGithubRepoSnapshot(), published, "reuse the result for the full six hours");
+    now += 1;
+    assert.deepEqual(await getGithubRepoSnapshot(), newer);
+    now += STATS_REFRESH_MS + 1;
+    globalThis.fetch = async () => Response.json(published);
+    assert.deepEqual(await getGithubRepoSnapshot(), newer, "an older CDN copy cannot roll back stats");
+    now += STATS_REFRESH_MS + 1;
+    globalThis.fetch = async () => new Response(null, { status: 503 });
+    await assert.rejects(getGithubRepoSnapshot());
+    assert.deepEqual(getLastGithubSnapshot(), newer, "retain the timestamp along with the last good data");
   } finally {
     globalThis.fetch = originalFetch;
     Date.now = originalNow;

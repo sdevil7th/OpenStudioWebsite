@@ -29,11 +29,9 @@ Netlify CLI also bundles `netlify/edge-functions` before uploading the same atom
 deployment, including when `--no-build` reuses the already validated website build.
 Keep both resolvers and static redirects in that deployment.
 
-GitHub statistics and release snapshots refresh on website builds, not per visitor.
-The desktop release dispatch should trigger a website deployment, as described in
-[RELEASE_SYNC.md](../RELEASE_SYNC.md). A standalone GitHub release without a website
-deployment does not update the published website snapshot. To refresh manually,
-run the normal build and deploy. Do not add a public refresh endpoint.
+The [public stats workflow](../.github/workflows/public-github-stats.yml) runs from `main` every six hours, scheduled for 00:07, 06:07, 12:07 and 18:07 UTC. It reads the desktop repository on GitHub and publishes the validated result to `github/repository.json` on the website's `public-github-stats` branch. A change merged into `develop` takes effect when it reaches `main`. Maintainers can also run the workflow manually from `main`.
+
+Home, Community and Releases fetch this file directly from GitHub on page load. An open, visible page checks again every six hours. Returning to a tab also checks if its cached result has expired. The timestamp identifies the displayed snapshot. If a run finds identical data on the same UTC day, it keeps the previous file and timestamp. On failure, visitors keep the last validated data available to them, including the dated build fallback on a first visit. Installer metadata, release redirects and appcasts still refresh through the [website release process](../RELEASE_SYNC.md).
 
 The browser shares in-flight/successful data requests. Failed reads have a 30-second
 cooldown, doubling after repeated failures to a five-minute maximum. Build-time

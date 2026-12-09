@@ -60,3 +60,17 @@ export function websiteReleaseAssets<T extends { name: string; downloadUrl: stri
   ];
   return [...new Set(choices.filter((asset): asset is T => asset !== undefined))];
 }
+
+/** Count downloads of the DAW itself across every published platform variant. */
+export function countAppPackageDownloads(release: {
+  tagName: string;
+  htmlUrl: string;
+  assets: readonly { name: string; downloadUrl: string; downloadCount: number }[];
+}): number {
+  const bundle = selectLinuxSupportBundle(release);
+  return release.assets.reduce((total, asset) => {
+    const installer = /^OpenStudio-.*\.(?:exe|msi|dmg|pkg|deb|rpm|appimage)$/i.test(asset.name)
+      && !/(?:^|[-_])(?:support|runtime|symbols|source|debug)(?:[-_.]|$)/i.test(asset.name);
+    return total + (installer || asset === bundle ? asset.downloadCount : 0);
+  }, 0);
+}

@@ -1,40 +1,24 @@
 import { useEffect, useState } from "react";
-import type { GithubRepoSnapshot } from "@/data/marketing";
-import { getGithubRepoSnapshot, githubFallbackSnapshot } from "@/lib/github";
+import { getGithubRepoSnapshot, getLastGithubSnapshot, STATS_REFRESH_MS } from "@/lib/github";
 
-interface GithubRepoSnapshotState {
-  snapshot: GithubRepoSnapshot;
-  status: "loading" | "ready" | "error";
-}
-
-export const useGithubRepoSnapshot = (): GithubRepoSnapshotState => {
-  const [snapshot, setSnapshot] = useState<GithubRepoSnapshot>(githubFallbackSnapshot);
-  const [status, setStatus] = useState<GithubRepoSnapshotState["status"]>("loading");
-
+export const useGithubRepoSnapshot = () => {
+  const [snapshot, setSnapshot] = useState(getLastGithubSnapshot);
   useEffect(() => {
     let active = true;
-
-    void getGithubRepoSnapshot()
-      .then((nextSnapshot) => {
-        if (!active) {
-          return;
-        }
-
-        setSnapshot(nextSnapshot);
-        setStatus("ready");
-      })
-      .catch(() => {
-        if (!active) {
-          return;
-        }
-
-        setStatus("error");
-      });
-
+    const refresh = () => {
+      if (document.visibilityState === "hidden") return;
+      void getGithubRepoSnapshot().then(next => {
+        if (active) setSnapshot(next);
+      }).catch(() => { /* Keep the last verified values and their original timestamp. */ });
+    };
+    refresh();
+    const interval = window.setInterval(refresh, STATS_REFRESH_MS);
+    document.addEventListener("visibilitychange", refresh);
     return () => {
       active = false;
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", refresh);
     };
   }, []);
-
-  return { snapshot, status };
+  return { snapshot };
 };

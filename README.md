@@ -329,7 +329,7 @@ Illustrative AI runtime manifest shape (example versions, hashes and sizes below
 }
 ```
 
-GitHub JSON is served from static build snapshots; the old function URLs remain rate-limited compatibility redirects. Statistics and release snapshots refresh when the website is rebuilt/deployed. The browser reads the static URLs directly and makes no GitHub proxy function calls.
+Home, Community and Releases read public statistics from GitHub. Every six hours, a workflow checks the desktop repository and publishes validated statistics to the `public-github-stats` branch. The pages show when the displayed data was collected. Release download totals count desktop app packages. The download page and updater manifests use the validated website deployment. See [how the stats refresh works](docs/api-abuse-protection.md).
 
 ## Environment Variables And Secrets
 

@@ -135,14 +135,14 @@ test("delayed release data registers new cards and reveals notes taller than the
         await openReleases(page, server.resolvedUrls.local[0], entry.navigation);
         // Ensure classification has already happened before the response arrives.
         await waitForReveal(page, desktop[0].tagName);
-        const response = page.waitForResponse(response => new URL(response.url()).pathname === "/github/repository.json");
+        const response = page.waitForResponse(response => new URL(response.url()).pathname.endsWith("/public-github-stats/github/repository.json"));
         release();
         assert.equal((await response).status(), entry.failedResponse ? 503 : 200);
         if (entry.failedResponse) {
           await page.locator(cardSelector(desktop.at(-1).tagName)).evaluate(element =>
             element.scrollIntoView({ behavior: "instant", block: "start" }));
           await waitForReveal(page, desktop.at(-1).tagName);
-          assert.match(await page.locator("#sp-main").innerText(), /Snapshot from/);
+          assert.match(await page.locator("#sp-main").innerText(), /GitHub stats as of/);
           return;
         }
         await page.locator(cardSelector(latest.tagName)).waitFor();

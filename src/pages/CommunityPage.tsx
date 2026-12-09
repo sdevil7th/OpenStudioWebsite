@@ -6,7 +6,7 @@ import { blogPosts } from "@/data/blogs";
 import { useGithubRepoSnapshot } from "@/hooks/useGithubRepoSnapshot";
 import { CONTACT_EMAIL, REPO, SUPPORT_EMAIL } from "@/data/siteContent";
 import { SITE_PATHS, docPath } from "@/constants/routes";
-import { formatCount, formatDate } from "@/lib/format";
+import { formatStatsTime, formatCount, formatDate } from "@/lib/format";
 import { ArrowLink, Cta, Eyebrow, GradIcon } from "@/components/ui/primitives";
 import { SponsorButton } from "@/components/SponsorButton";
 import { useSpReveal } from "@/hooks/useSpReveal";
@@ -21,7 +21,7 @@ interface CommunityCard {
 }
 
 const CommunityPage = () => {
-  const { snapshot, status } = useGithubRepoSnapshot();
+  const { snapshot } = useGithubRepoSnapshot();
 
   useSpReveal();
 
@@ -178,7 +178,7 @@ const CommunityPage = () => {
               </div>
             ))}
             <span className="sp-mono text-[10px] text-[var(--sp-dark-muted)] mt-[4px]">
-              {status === "ready" ? "Live from GitHub" : `Snapshot from ${formatDate(snapshot.fetchedAt)}`}
+              GitHub stats as of {formatStatsTime(snapshot.fetchedAt)}
             </span>
           </div>
         </div>

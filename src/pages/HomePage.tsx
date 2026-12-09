@@ -24,7 +24,7 @@ import { getPrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useGithubRepoSnapshot } from "@/hooks/useGithubRepoSnapshot";
 import { REPO } from "@/data/siteContent";
 import { SITE_PATHS, docPath } from "@/constants/routes";
-import { formatBytes, formatCount, formatDate } from "@/lib/format";
+import { formatStatsTime, formatBytes, formatCount, formatDate } from "@/lib/format";
 import { ArrowLink, Cta, DownloadCta, Eyebrow, Frame, GradIcon, Kicker } from "@/components/ui/primitives";
 import { LiveStage, type StageSelection } from "@/features/daw-preview/stage/LiveStage";
 import HeroAuraBackdrop from "@/components/HeroAuraBackdrop";
@@ -515,6 +515,7 @@ const HomePage = () => {
               <ArrowLink to={SITE_PATHS.community}>Contribute</ArrowLink>
               <ArrowLink to={SITE_PATHS.roadmap}>Roadmap</ArrowLink>
             </div>
+            <p className="sp-mono mt-[12px]">GitHub stats as of {formatStatsTime(snapshot.fetchedAt)}</p>
           </div>
           <div className="grid [grid-template-columns:1fr_1fr] gap-[1px] [background:linear-gradient(135deg,_rgba(80,0,255,.35),_rgba(0,215,182,.3))] [border:1px_solid_transparent] rounded-[10px] overflow-hidden">
             {statTiles.map((tile) => (
