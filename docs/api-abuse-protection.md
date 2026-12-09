@@ -29,13 +29,13 @@ Netlify CLI also bundles `netlify/edge-functions` before uploading the same atom
 deployment, including when `--no-build` reuses the already validated website build.
 Keep both resolvers and static redirects in that deployment.
 
-The [public stats workflow](../.github/workflows/public-github-stats.yml) runs from `main` every six hours, scheduled for 00:07, 06:07, 12:07 and 18:07 UTC. It reads the desktop repository on GitHub and publishes the validated result to `github/repository.json` on the website's `public-github-stats` branch. A change merged into `develop` takes effect when it reaches `main`. Maintainers can also run the workflow manually from `main`.
+The [public stats workflow](../.github/workflows/public-github-stats.yml) runs from `main` every six hours, scheduled for 00:07, 06:07, 12:07 and 18:07 UTC. It reads the public repository named by the `OPENSTUDIO_DESKTOP_REPO` Actions variable (default `sdevil7th/OpenStudio`) and publishes the validated result to `github/repository.json` on the website's `public-github-stats` branch. A change merged into `develop` takes effect when it reaches `main`. Maintainers can also run the workflow manually from `main`.
 
-Home, Community and Releases fetch this file directly from GitHub on page load. An open, visible page checks again every six hours. Returning to a tab also checks if its cached result has expired. The timestamp identifies the displayed snapshot. If a run finds identical data on the same UTC day, it keeps the previous file and timestamp. On failure, visitors keep the last validated data available to them, including the dated build fallback on a first visit. Installer metadata, release redirects and appcasts still refresh through the [website release process](../RELEASE_SYNC.md).
+Home, Community and Releases display the collection timestamp of the newest validated snapshot for the configured repository. On reload, the browser compares its saved snapshot with the dated build snapshot and displays the newer one. A successful GitHub read saves the snapshot and its six-hour expiry in local storage. A fresh entry avoids another request on reload. An expired entry stays visible while the browser checks for updates. If storage is unavailable, the current tab keeps the last successful read in memory and a reload starts from the build snapshot.
 
-The browser shares in-flight/successful data requests. Failed reads have a 30-second
-cooldown, doubling after repeated failures to a five-minute maximum. Build-time
-fallbacks remain available. This improves client behavior; bots can bypass it.
+Components on the same page share in-flight requests. Visible tabs check again six hours after a successful response. A failed request leaves the displayed values and collection timestamp intact. Retries start after 30 seconds and double up to five minutes. Hidden tabs pause polling and check freshness when they become visible. If the collector finds identical data on the same UTC day, it keeps the previous file and timestamp.
+
+The Releases page promotes the installer version offered by the deployed website. A newer GitHub release can appear in the changelog with its own package links before it becomes the website download. Installer metadata, release redirects and appcasts refresh through the [website release process](../RELEASE_SYNC.md).
 
 ## Native rate limit
 

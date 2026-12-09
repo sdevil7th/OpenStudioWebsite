@@ -5,6 +5,108 @@ import { createServer } from "vite";
 
 const published = JSON.parse(readFileSync(new URL("../public/github/repository.json", import.meta.url), "utf8"));
 
+test("a visible subscriber refreshes at response expiry and retries at the backoff deadline", async t => {
+  const vite = await createServer({ logLevel: "silent", server: { middlewareMode: true } });
+  const doc = new EventTarget();
+  doc.hidden = false;
+  Object.defineProperty(doc, "visibilityState", { get: () => doc.hidden ? "hidden" : "visible" });
+  let stop;
+  try {
+    const { watchGithubRepoSnapshot } = await vite.ssrLoadModule("/src/hooks/useGithubRepoSnapshot.ts");
+    const { STATS_REFRESH_MS } = await vite.ssrLoadModule("/src/lib/github.ts");
+    globalThis.document = doc;
+    t.mock.timers.enable({ apis: ["Date", "setTimeout"], now: Date.parse(published.fetchedAt) });
+    const calls = [];
+    const seen = [];
+    let respond;
+    t.mock.method(globalThis, "fetch", () => {
+      calls.push(Date.now());
+      return new Promise(resolve => { respond = resolve; });
+    });
+    const settle = () => new Promise(resolve => setImmediate(resolve));
+    const start = Date.now();
+    stop = watchGithubRepoSnapshot(snapshot => seen.push(snapshot.fetchedAt));
+    doc.dispatchEvent(new Event("visibilitychange"));
+    assert.deepEqual(calls, [start], "visibility checks join the pending request");
+    t.mock.timers.tick(1000);
+    respond(Response.json(published));
+    await settle();
+    t.mock.timers.tick(STATS_REFRESH_MS - 1);
+    assert.equal(calls.length, 1);
+    t.mock.timers.tick(1);
+    assert.deepEqual(calls, [start, start + 1000 + STATS_REFRESH_MS]);
+    respond(new Response(null, { status: 503 }));
+    await settle();
+    t.mock.timers.tick(29_999);
+    assert.equal(calls.length, 2);
+    t.mock.timers.tick(1);
+    assert.equal(calls[2], calls[1] + 30_000);
+    const recovered = new Date(Date.now()).toISOString();
+    respond(Response.json({ ...published, fetchedAt: recovered }));
+    await settle();
+    assert.equal(seen.at(-1), recovered);
+    doc.hidden = true;
+    doc.dispatchEvent(new Event("visibilitychange"));
+    t.mock.timers.tick(2 * STATS_REFRESH_MS);
+    assert.equal(calls.length, 3, "a hidden tab has no polling timer");
+    doc.hidden = false;
+    doc.dispatchEvent(new Event("visibilitychange"));
+    assert.equal(calls.length, 4, "returning to a stale tab refreshes immediately");
+    stop();
+    respond(Response.json(published));
+    await settle();
+    t.mock.timers.tick(STATS_REFRESH_MS);
+    assert.equal(calls.length, 4, "an unmounted subscriber does not restart polling");
+  } finally {
+    stop?.();
+    delete globalThis.document;
+    t.mock.timers.reset();
+    await vite.close();
+  }
+});
+
+test("reload validates stored stats, repository identity and expiry before using them", async t => {
+  const vite = await createServer({ logLevel: "silent", server: { middlewareMode: true } });
+  const newer = { ...published, fetchedAt: new Date(Date.parse(published.fetchedAt) + 60_000).toISOString(),
+    stats: { ...published.stats, stars: published.stats.stars + 5 } };
+  let raw;
+  let reload = 0;
+  const load = () => vite.ssrLoadModule(`/src/lib/github.ts?reload=${++reload}`);
+  globalThis.window = { localStorage: { getItem: () => raw, setItem: (_key, value) => { raw = value; } } };
+  try {
+    const fetch = t.mock.method(globalThis, "fetch", async () => Response.json(newer));
+    const first = await load();
+    await first.getGithubRepoSnapshot();
+    const saved = JSON.parse(raw);
+    assert.deepEqual(saved.snapshot, newer);
+    const fresh = await load();
+    assert.deepEqual(await fresh.getGithubRepoSnapshot(), newer);
+    assert.equal(fetch.mock.callCount(), 1, "a fresh persisted TTL survives reload");
+    t.mock.method(Date, "now", () => saved.expiresAt);
+    raw = JSON.stringify(saved);
+    fetch.mock.mockImplementation(async () => new Response(null, { status: 503 }));
+    const stale = await load();
+    await assert.rejects(stale.getGithubRepoSnapshot());
+    assert.deepEqual(stale.getLastGithubSnapshot(), newer, "offline reload retains counts and date");
+    for (raw of [
+      "{", "null", JSON.stringify({ ...saved, expiresAt: "never" }),
+      JSON.stringify({ ...saved, snapshot: { ...newer, fullName: "other/repo" } }),
+      JSON.stringify({ ...saved, snapshot: { ...newer, stats: null } }),
+      JSON.stringify({ ...saved, snapshot: { ...newer, fetchedAt: "2000-01-01T00:00:00Z" } }),
+    ]) {
+      assert.deepEqual((await load()).getLastGithubSnapshot(), published);
+    }
+    Object.defineProperty(window, "localStorage", { get() { throw new Error("Storage disabled"); } });
+    const blocked = await load();
+    fetch.mock.mockImplementation(async () => Response.json(newer));
+    assert.deepEqual(await blocked.getGithubRepoSnapshot(), newer);
+    assert.deepEqual(blocked.getLastGithubSnapshot(), newer);
+  } finally {
+    delete globalThis.window;
+    await vite.close();
+  }
+});
+
 test("repository snapshots validate nested data, URLs and old cache compatibility", async () => {
   const server = await createServer({ logLevel: "silent", server: { middlewareMode: true } });
   try {

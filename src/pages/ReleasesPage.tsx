@@ -5,6 +5,7 @@ import PageSeo from "@/components/PageSeo";
 import { DOWNLOAD_PATHS } from "@/constants/site";
 import type { GithubReleaseSummary } from "@/data/marketing";
 import { useGithubRepoSnapshot } from "@/hooks/useGithubRepoSnapshot";
+import { useReleaseInfo } from "@/hooks/useReleaseInfo";
 import { REPO } from "@/data/siteContent";
 import { SITE_PATHS } from "@/constants/routes";
 import { formatStatsTime, formatBytes, formatCount, formatDate, stripVersionPrefix } from "@/lib/format";
@@ -122,13 +123,13 @@ const ENDPOINTS: [string, string][] = [
 
 const ReleasesPage = () => {
   const { snapshot } = useGithubRepoSnapshot();
+  const current = useReleaseInfo();
 
   useSpReveal();
 
   const all = snapshot.releases ?? (snapshot.latestRelease ? [snapshot.latestRelease] : []);
   const desktop = all.filter(isDesktopRelease);
   const runtimes = all.filter((release) => !isDesktopRelease(release));
-  const current = desktop.find((release) => !release.isPrerelease);
 
   return (
     <>
@@ -143,7 +144,7 @@ const ReleasesPage = () => {
         <h1 className="sp-h1">Releases.</h1>
         <p className="sp-lede max-w-[620px]">
           Every published build, what changed, and the public metadata endpoints the app reads for update checks.
-          {current ? ` Current: ${current.tagName}, ${formatDate(current.publishedAt)}.` : ""}
+          {` Current: ${current.tagName}${current.publishedAt ? `, ${formatDate(current.publishedAt)}` : ""}.`}
         </p>
         <div className="flex items-center gap-[16px] flex-wrap">
           <DownloadCta withSize />
@@ -172,10 +173,10 @@ const ReleasesPage = () => {
                     key={release.id}
                     className="sp-mono flex items-center justify-between gap-[8px] text-[12px]"
                     href={`#${release.tagName}`}
-                    style={{ color: current?.id === release.id ? "var(--sp-accent)" : undefined }}
+                    style={{ color: current.tagName === release.tagName ? "var(--sp-accent)" : undefined }}
                   >
                     <span>{release.tagName}</span>
-                    {current?.id === release.id ? <CurrentBadge /> : null}
+                    {current.tagName === release.tagName ? <CurrentBadge /> : null}
                   </a>
                 ))}
               </div>
@@ -191,7 +192,7 @@ const ReleasesPage = () => {
                     <span className="[font:700_24px/1_'JetBrains_Mono',_monospace] tracking-[-0.02em]">
                       {stripVersionPrefix(release.tagName)}
                     </span>
-                    {current?.id === release.id ? <CurrentBadge /> : null}
+                    {current.tagName === release.tagName ? <CurrentBadge /> : null}
                     {release.isPrerelease ? <CurrentBadge>pre-release</CurrentBadge> : null}
                     <span className="sp-mono ml-[auto]">
                       {formatDate(release.publishedAt)} · {downloads.toLocaleString("en-US")} app package downloads

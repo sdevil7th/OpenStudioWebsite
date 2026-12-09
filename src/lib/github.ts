@@ -9,43 +9,77 @@ export const githubFallbackSnapshot = generatedGithubSnapshot;
 export const GITHUB_SNAPSHOT_ENDPOINT =
   "https://raw.githubusercontent.com/sdevil7th/OpenStudioWebsite/public-github-stats/github/repository.json";
 export const STATS_REFRESH_MS = 6 * 60 * 60_000;
-let lastSnapshot = githubFallbackSnapshot;
-export const getLastGithubSnapshot = () => lastSnapshot;
-let retryAfter = 0;
-let failures = 0;
-let snapshotRequest: Promise<GithubRepoSnapshot> | null = null;
+const storageKey = `openstudio.github-stats.v1:${githubFallbackSnapshot.fullName}`;
 
-export const getGithubRepoSnapshot = async () => {
-  if (snapshotRequest && retryAfter && Date.now() >= retryAfter) snapshotRequest = null;
-  if (!snapshotRequest) {
-    // Clear the expired cooldown before starting, so concurrent callers share this retry.
-    retryAfter = 0;
-    snapshotRequest = fetch(GITHUB_SNAPSHOT_ENDPOINT, {
-      signal: AbortSignal.timeout(8000),
-      headers: {
-        Accept: "application/json",
-      },
-    })
-      .then(async (response) => {
-        if (!response.ok) {
-          throw new Error(`GitHub snapshot request failed with status ${response.status}`);
-        }
-
-        const snapshot = parseGithubRepoSnapshot(await response.json());
-        if (snapshot.fullName !== githubFallbackSnapshot.fullName || !snapshot.releases || snapshot.releaseCount === undefined) {
-          throw new Error("Unexpected GitHub repository statistics.");
-        }
-        if (Date.parse(snapshot.fetchedAt) >= Date.parse(lastSnapshot.fetchedAt)) lastSnapshot = snapshot;
-        failures = 0;
-        retryAfter = Date.now() + STATS_REFRESH_MS;
-        return lastSnapshot;
-      })
-      .catch((error) => {
-        retryAfter = Date.now() + Math.min(300_000, 30_000 * 2 ** Math.min(failures++, 4));
-        throw error;
-      });
+const parseSnapshot = (value: unknown) => {
+  const snapshot = parseGithubRepoSnapshot(value);
+  if (snapshot.fullName !== githubFallbackSnapshot.fullName || !snapshot.releases || snapshot.releaseCount === undefined) {
+    throw new Error("Unexpected GitHub repository statistics.");
   }
+  return snapshot;
+};
 
+const readStoredSnapshot = () => {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(storageKey);
+    if (!raw) return null;
+    const entry: unknown = JSON.parse(raw);
+    if (!entry || typeof entry !== "object" || !("snapshot" in entry) || !("expiresAt" in entry)) return null;
+    if (typeof entry.expiresAt !== "number" || !Number.isSafeInteger(entry.expiresAt) || entry.expiresAt <= 0) return null;
+    const snapshot = parseSnapshot(entry.snapshot);
+    if (Date.parse(snapshot.fetchedAt) < Date.parse(githubFallbackSnapshot.fetchedAt)) return null;
+    // A clock change or corrupt deadline must never postpone a check beyond the TTL.
+    const expiresAt = entry.expiresAt <= Date.now() + STATS_REFRESH_MS ? entry.expiresAt : 0;
+    return { snapshot, expiresAt };
+  } catch {
+    return null;
+  }
+};
+
+const cache = readStoredSnapshot() ?? { snapshot: githubFallbackSnapshot, expiresAt: 0 };
+export const getLastGithubSnapshot = () => cache.snapshot;
+export const getGithubSnapshotCheckAt = () => cache.expiresAt;
+let failures = 0;
+let snapshotRequest: Promise<GithubRepoSnapshot> = Promise.resolve(cache.snapshot);
+
+const refreshSnapshot = async () => {
+  try {
+    const response = await fetch(GITHUB_SNAPSHOT_ENDPOINT, {
+      signal: AbortSignal.timeout(8000),
+      headers: { Accept: "application/json" },
+    });
+    if (!response.ok) throw new Error(`GitHub snapshot request failed with status ${response.status}`);
+    const snapshot = parseSnapshot(await response.json());
+
+    // Another tab may have saved a more recent collection during this request.
+    const stored = readStoredSnapshot();
+    if (stored && Date.parse(stored.snapshot.fetchedAt) > Date.parse(cache.snapshot.fetchedAt)) {
+      cache.snapshot = stored.snapshot;
+    }
+    if (Date.parse(snapshot.fetchedAt) >= Date.parse(cache.snapshot.fetchedAt)) cache.snapshot = snapshot;
+    failures = 0;
+    cache.expiresAt = Date.now() + STATS_REFRESH_MS;
+    if (typeof window !== "undefined") {
+      try {
+        window.localStorage.setItem(storageKey, JSON.stringify(cache));
+      } catch {
+        // Storage may be disabled or full. This tab still has the validated data.
+      }
+    }
+    return cache.snapshot;
+  } catch (error) {
+    cache.expiresAt = Date.now() + Math.min(300_000, 30_000 * 2 ** Math.min(failures++, 4));
+    throw error;
+  }
+};
+
+export const getGithubRepoSnapshot = () => {
+  if (Date.now() >= cache.expiresAt) {
+    // All callers share this promise until the response sets the success or retry deadline.
+    cache.expiresAt = Infinity;
+    snapshotRequest = refreshSnapshot();
+  }
   return snapshotRequest;
 };
 
