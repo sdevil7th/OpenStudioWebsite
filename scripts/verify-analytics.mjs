@@ -88,14 +88,17 @@ export async function verifyAnalytics({ url, mobile = false, settleMs = 8000 }) 
 
     const links = await page.locator('main a[href*="github.com/"][href*="/releases/download/"]')
       .evaluateAll(anchors => [...new Set(anchors.map(anchor => anchor.href))]);
-    const installers = links.filter(href => /\.(exe|dmg|appimage)$/i.test(href));
-    assert.equal(installers.length, 3, "Expected current GitHub installers for all three platforms");
+    const installers = links.filter(href => /\.(exe|dmg|deb|appimage)$/i.test(href));
+    for (const extension of ["exe", "dmg", "deb", "appimage"]) {
+      assert.equal(installers.filter(href => href.toLowerCase().endsWith("." + extension)).length, 1,
+        `Expected one current .${extension} installer URL`);
+    }
     // Retain the site's real click handlers but prevent binary downloads.
     await page.evaluate(() => document.addEventListener("click", event => {
       if (event.target instanceof Element && event.target.closest("a")?.href.includes("/releases/download/")) event.preventDefault();
     }, true));
-    for (const platform of ["Windows", "macOS", "Linux"]) {
-      await page.locator("main").getByRole("link", { name: new RegExp(`^Download for ${platform}`) }).first().click();
+    for (const href of installers) {
+      await page.locator(`main a[href="${href}"]:visible`).first().click();
     }
     await settle();
     for (const href of installers) assert.equal(events.filter(event => event.name === "file_download_clicked" && event.link === href).length, 1, `Missing or duplicate installer click: ${href}`);

@@ -11,6 +11,53 @@ test("illustrations keep the same rendered frame while the animation engine load
   const server = await preview({ logLevel: "error", preview: { host: "127.0.0.1", port: 0, strictPort: true } });
   const browser = await chromium.launch();
   try {
+    await t.test("prerendering only lays out immediate content behind the initial loader", async () => {
+      const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+      try {
+        await page.route("https://**/*", (route) => route.abort());
+        for (const path of ["", "privacy/", "terms/", "security/"]) {
+          const url = server.resolvedUrls.local[0] + path;
+          const html = readFileSync(new URL("../dist/" + path + "index.html", import.meta.url), "utf8");
+          // Stop at the end of the prerendered markup, before the bootstrap
+          // detaches the fallback. No app bundle should run during this check.
+          const root = html.indexOf('<div id="root">');
+          const end = html.indexOf("<script", root);
+          assert.ok(root > 0 && end > root);
+          const body = html.slice(0, end).replace(/<script type="module"[^>]*><\/script>/g, "");
+          await page.route(url, (route) => route.fulfill({ contentType: "text/html", body }));
+          await page.goto(url);
+          const content = page.locator("#root > [data-static-route-content]");
+          assert.equal(await content.count(), 1);
+          assert.equal(await content.isVisible(), path !== "", path || "Home");
+        }
+      } finally {
+        await page.close();
+      }
+    });
+
+    await t.test("the phone NAM hero and every signal-chain tile load their original artwork", async () => {
+      const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+      try {
+        await page.route("https://**/*", (route) => route.abort());
+        await page.goto(server.resolvedUrls.local[0] + "nam-rack/");
+        await page.waitForFunction(() => window.__openstudioAppReady && window.__openstudioIntroHidden);
+        const stages = await page.locator(".daw-nam-stage").all();
+        assert.ok(stages.length > 1);
+        for (const [index, stage] of stages.entries()) {
+          await stage.scrollIntoViewIfNeeded();
+          const assets = stage.locator("img[data-rack-design-asset-kind]");
+          assert.ok(await assets.count() > 0);
+          const priorities = await assets.evaluateAll(async (images) => {
+            await Promise.all(images.map((image) => image.decode()));
+            return [...new Set(images.map((image) => image.fetchPriority))];
+          });
+          assert.deepEqual(priorities, [index === 0 ? "auto" : "low"]);
+        }
+      } finally {
+        await page.close();
+      }
+    });
+
     for (const width of [390, 768, 1440]) await t.test(`${width}px: delayed animation does not replace the scene`, async () => {
       for (const path of ["", "features", "ai", "nam-rack"]) {
         const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "no-preference" });

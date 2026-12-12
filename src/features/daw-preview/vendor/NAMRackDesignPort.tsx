@@ -1358,10 +1358,10 @@ function useElementSize<T extends HTMLElement>(initialSize = { width: 1280, heig
     const node = ref.current;
     if (!node) return undefined;
     const update = () => {
-      setSize({
-        width: Math.max(1, node.offsetWidth),
-        height: Math.max(1, node.offsetHeight),
-      });
+      const width = node.offsetWidth;
+      const height = node.offsetHeight;
+      if (!width || !height) return;
+      setSize(previous => previous.width === width && previous.height === height ? previous : { width, height });
     };
     update();
     const observer = new ResizeObserver(update);
@@ -1524,6 +1524,8 @@ type NAMRackDesignTunerSummary = {
   confidenceLabel: string;
 };
 
+export const NAMDesignImagePriority = createContext<"auto" | "low">("auto");
+
 function DesignAssetImage({
   assetId,
   className,
@@ -1547,6 +1549,7 @@ function DesignAssetImage({
       alt={alt}
       draggable={draggable}
       loading="eager"
+      {...{ fetchpriority: useContext(NAMDesignImagePriority) }}
       style={style}
       data-rack-design-asset-kind={asset.kind}
       data-rack-design-asset-id={asset.id}
@@ -7164,7 +7167,7 @@ export function NAMRackDesignPort({
   onCycleSize: () => void;
   onMaxSize: () => void;
 }) {
-  const [hostRef] = useElementSize<HTMLElement>();
+  const hostRef = useRef<HTMLElement>(null);
   const [stageRef, stageSize] = useElementSize<HTMLDivElement>(initialStageSize);
   const [localValues, setLocalValues] = useState<Record<string, number>>({});
   const designSection = designSectionFor(sectionId);
@@ -7549,7 +7552,7 @@ export function NAMRackSourceFlowDesignPort({
   onMaxSize?: () => void;
   onAction: (message: NAMSourceFlowDesignPortMessage) => void;
 }) {
-  const [hostRef] = useElementSize<HTMLElement>();
+  const hostRef = useRef<HTMLElement>(null);
   const readOnlyParamContext = useMemo<DesignParamContextValue>(
     () => ({
       paramsById: new Map((parameters ?? []).map((param) => [param.id, param])),

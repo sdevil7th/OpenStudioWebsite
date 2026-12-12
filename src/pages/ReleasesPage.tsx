@@ -1,13 +1,14 @@
-import { selectReleaseAsset } from "../../shared/release-assets";
+import { countAppPackageDownloads, selectReleaseAsset } from "../../shared/release-assets";
 import { Clock, Download, ExternalLink, Tag } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 import PageSeo from "@/components/PageSeo";
 import { DOWNLOAD_PATHS } from "@/constants/site";
 import type { GithubReleaseSummary } from "@/data/marketing";
 import { useGithubRepoSnapshot } from "@/hooks/useGithubRepoSnapshot";
+import { useReleaseInfo } from "@/hooks/useReleaseInfo";
 import { REPO } from "@/data/siteContent";
 import { SITE_PATHS } from "@/constants/routes";
-import { formatBytes, formatCount, formatDate, stripVersionPrefix } from "@/lib/format";
+import { formatStatsTime, formatBytes, formatCount, formatDate, stripVersionPrefix } from "@/lib/format";
 import { Cta, DownloadCta, Eyebrow, WarnCallout, renderInline } from "@/components/ui/primitives";
 import { PLATFORMS, PLATFORM_ORDER } from "@/hooks/usePlatform";
 import { useSpReveal } from "@/hooks/useSpReveal";
@@ -121,14 +122,14 @@ const ENDPOINTS: [string, string][] = [
 ];
 
 const ReleasesPage = () => {
-  const { snapshot, status } = useGithubRepoSnapshot();
+  const { snapshot } = useGithubRepoSnapshot();
+  const current = useReleaseInfo();
 
   useSpReveal();
 
   const all = snapshot.releases ?? (snapshot.latestRelease ? [snapshot.latestRelease] : []);
   const desktop = all.filter(isDesktopRelease);
   const runtimes = all.filter((release) => !isDesktopRelease(release));
-  const current = desktop.find((release) => !release.isPrerelease);
 
   return (
     <>
@@ -143,7 +144,7 @@ const ReleasesPage = () => {
         <h1 className="sp-h1">Releases.</h1>
         <p className="sp-lede max-w-[620px]">
           Every published build, what changed, and the public metadata endpoints the app reads for update checks.
-          {current ? ` Current: ${current.tagName}, ${formatDate(current.publishedAt)}.` : ""}
+          {` Current: ${current.tagName}${current.publishedAt ? `, ${formatDate(current.publishedAt)}` : ""}.`}
         </p>
         <div className="flex items-center gap-[16px] flex-wrap">
           <DownloadCta withSize />
@@ -152,7 +153,7 @@ const ReleasesPage = () => {
           </Cta>
         </div>
         <p className="sp-mono m-[18px_0_0]">
-          {status === "ready" ? "Live from GitHub" : `Snapshot from ${formatDate(snapshot.fetchedAt)}`} ·{" "}
+          GitHub stats as of {formatStatsTime(snapshot.fetchedAt)} ·{" "}
           {formatCount(snapshot.releaseCount ?? desktop.length)} desktop releases
         </p>
       </div>
@@ -167,23 +168,23 @@ const ReleasesPage = () => {
             >
               <div className="sp-kicker">Versions</div>
               <div className="flex flex-col gap-[10px]">
-                {desktop.map((release, index) => (
+                {desktop.map((release) => (
                   <a
                     key={release.id}
                     className="sp-mono flex items-center justify-between gap-[8px] text-[12px]"
                     href={`#${release.tagName}`}
-                    style={{ color: index === 0 ? "var(--sp-accent)" : undefined }}
+                    style={{ color: current.tagName === release.tagName ? "var(--sp-accent)" : undefined }}
                   >
                     <span>{release.tagName}</span>
-                    {index === 0 ? <CurrentBadge /> : null}
+                    {current.tagName === release.tagName ? <CurrentBadge /> : null}
                   </a>
                 ))}
               </div>
             </nav>
           </aside>
           <div className="max-[900px]:pl-0 pl-[30px] flex flex-col gap-[26px]">
-            {desktop.map((release, index) => {
-              const downloads = release.assets.reduce((sum, asset) => sum + asset.downloadCount, 0);
+            {desktop.map((release) => {
+              const downloads = countAppPackageDownloads(release);
 
               return (
                 <div key={release.id} className="sp-card p-[26px_28px]" data-sp-reveal="rise" id={release.tagName}>
@@ -191,10 +192,10 @@ const ReleasesPage = () => {
                     <span className="[font:700_24px/1_'JetBrains_Mono',_monospace] tracking-[-0.02em]">
                       {stripVersionPrefix(release.tagName)}
                     </span>
-                    {index === 0 ? <CurrentBadge /> : null}
+                    {current.tagName === release.tagName ? <CurrentBadge /> : null}
                     {release.isPrerelease ? <CurrentBadge>pre-release</CurrentBadge> : null}
                     <span className="sp-mono ml-[auto]">
-                      {formatDate(release.publishedAt)} · {formatCount(downloads)} downloads
+                      {formatDate(release.publishedAt)} · {downloads.toLocaleString("en-US")} app package downloads
                     </span>
                   </div>
                   <div className="sp-grid-2 gap-[24px] items-start">
@@ -257,7 +258,7 @@ const ReleasesPage = () => {
                   {release.tagName}
                 </a>
                 <span className="[font:400_13px/1.5_'Space_Grotesk',_sans-serif] text-[var(--sp-body)]">
-                  {release.name} · {formatDate(release.publishedAt)} · installed on demand from inside the app
+                  {release.name} · {formatDate(release.publishedAt)}
                 </span>
               </div>
             ))}

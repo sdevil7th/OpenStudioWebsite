@@ -3,7 +3,7 @@ import { Check, ChevronDown, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ArrangementLanes } from "../ArrangementLanes";
 import { DawButton } from "../DawButton";
-import { StageFrame, useStageScale } from "../stage/StageFrame";
+import { StageFrame } from "../stage/StageFrame";
 import type { StageProps } from "../stage/LiveStage";
 import { useStageTimeline } from "../stage/useStageTimeline";
 import { TransportLite } from "../TransportLite";
@@ -111,7 +111,6 @@ const Dialog = ({ state }: { state: RenderDialogState }) => (
 
 const RenderDialogStage = ({ priority, className }: StageProps) => {
   const outerRef = useRef<HTMLDivElement>(null);
-  const scale = useStageScale(outerRef, STAGE_WIDTH);
   const state = useStageTimeline(SPEC, { scope: outerRef, priority, startDelay: 0.5, fps: 24 });
 
   return (
@@ -121,7 +120,6 @@ const RenderDialogStage = ({ priority, className }: StageProps) => {
       height={STAGE_HEIGHT}
       label="OpenStudio render dialog: format and bounds are chosen, stems are enabled, and six files render through the queue."
       outerRef={outerRef}
-      scale={scale}
       width={STAGE_WIDTH}
     >
       <div className="opacity-40 pointer-events-none">

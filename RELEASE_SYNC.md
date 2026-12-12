@@ -19,7 +19,7 @@ by GitHub releases and published release metadata, never by the local desktop ve
 
 For a local build with the same release inputs, run
 `npm run fetch-release-publish-inputs` followed by `npm run build`.
-GitHub JSON and fixed download redirects are static build outputs. Architecture detection uses the validated manifest bundled with the same deployment. A desktop release must trigger a website deploy to refresh these surfaces; no request-time GitHub API refresh is performed. See [API abuse protection](docs/api-abuse-protection.md).
+Public repository statistics refresh independently every six hours through GitHub Actions. The website build generates the dated fallback snapshot and fixed download redirects. Architecture detection uses the validated manifest bundled with the same deployment. A desktop release must trigger a website deploy to refresh those build outputs. See the [stats refresh schedule and fallback behavior](docs/api-abuse-protection.md).
 
 All dev/build starts run `sync-github-data` for the site's GitHub-derived labels and release history. Clean CI/Netlify builds require a successful fetch; local builds can reuse a verified snapshot less than 24 hours old after a temporary API failure. Published manifests/appcasts use a separate fetch path: builds automatically retrieve them when local inputs are absent, and Netlify refreshes them for every deployment, including previews. Existing valid local inputs are reused; malformed inputs fail validation instead of being silently replaced. The command above explicitly refreshes them.
 

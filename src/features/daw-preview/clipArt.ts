@@ -116,6 +116,29 @@ export const waveformPolygon = (peaks: PeakColumn[], channel: 0 | 1, centerY: nu
   return `${top.join(" ")} ${bottom.join(" ")}`;
 };
 
+/**
+ * Prerender only. Relative SVG segments compress far better than thousands of
+ * absolute x positions. Reset to an absolute point whenever a relative step
+ * would introduce drift at the renderer's single-precision coordinates.
+ */
+export const compactWaveformPath = (points: string) => {
+  if (!points.trim()) return "";
+  let d = "";
+  let lastX = 0;
+  let lastY = 0;
+  for (const point of points.split(" ")) {
+    const [x, y] = point.split(",").map(Number);
+    const dy = Math.round((y - lastY) * 10) / 10;
+    const relativeY = Math.fround(Math.fround(lastY) + Math.fround(dy));
+    if (!d) d = `M${point}`;
+    else if (relativeY === Math.fround(y)) d += `l${x - lastX},${dy}`;
+    else d += `L${point}`;
+    lastX = x;
+    lastY = y;
+  }
+  return d + "z";
+};
+
 /* ------------------------------------------------------------------------- */
 /* MIDI thumbnails.                                                          */
 /* ------------------------------------------------------------------------- */

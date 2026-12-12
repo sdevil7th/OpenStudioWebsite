@@ -7,7 +7,7 @@ compute and repeated requests, not a guarantee against distributed denial of ser
 
 | Surface | Delivery | Runtime upstream requests |
 | --- | --- | --- |
-| Repository and release JSON | Static `/github/repository.json` and `/github/latest-release.json` | 0 |
+| Repository and release JSON | Static `/github/summary.json`, `/github/repository.json` and `/github/latest-release.json` | 0 |
 | Retained raw `/.netlify/functions/*` aliases | One protected Edge compatibility resolver; old GitHub URLs redirect to static JSON | 0 |
 | App downloads, Windows runtime, explicit runtime architectures | Build-generated CDN 302 redirects; requests with `Range` receive a bodyless 302 from the existing Edge resolver | 0 |
 | Canonical macOS/Linux runtime architecture detection | One `download-resolver` Node function, using bundled manifests | 0 |
@@ -29,15 +29,13 @@ Netlify CLI also bundles `netlify/edge-functions` before uploading the same atom
 deployment, including when `--no-build` reuses the already validated website build.
 Keep both resolvers and static redirects in that deployment.
 
-GitHub statistics and release snapshots refresh on website builds, not per visitor.
-The desktop release dispatch should trigger a website deployment, as described in
-[RELEASE_SYNC.md](../RELEASE_SYNC.md). A standalone GitHub release without a website
-deployment does not update the published website snapshot. To refresh manually,
-run the normal build and deploy. Do not add a public refresh endpoint.
+The [public stats workflow](../.github/workflows/public-github-stats.yml) runs from `main` every six hours, scheduled for 00:07, 06:07, 12:07 and 18:07 UTC. It reads the public repository named by the `OPENSTUDIO_DESKTOP_REPO` Actions variable (default `sdevil7th/OpenStudio`) and publishes both `github/repository.json` and its compact `github/summary.json` projection on the website's `public-github-stats` branch. A change merged into `develop` takes effect when it reaches `main`. Maintainers can also run the workflow manually from `main`.
 
-The browser shares in-flight/successful data requests. Failed reads have a 30-second
-cooldown, doubling after repeated failures to a five-minute maximum. Build-time
-fallbacks remain available. This improves client behavior; bots can bypass it.
+Home, Community and Releases display the collection timestamp of the newest validated snapshot for the configured repository. Home and Community share the compact summary. Releases loads the full history on demand. Each payload has a separate browser cache and refresh deadline. On reload, the browser compares its saved snapshot with the dated build snapshot and displays the newer one. A successful GitHub read saves the snapshot and its six-hour expiry in local storage. A fresh entry avoids another request on reload. An expired entry stays visible while the browser checks for updates. If storage is unavailable, the current tab keeps the last successful read in memory and a reload starts from the build snapshot.
+
+Components on the same page share in-flight requests. Visible tabs check again six hours after a successful response. A failed request leaves the displayed values and collection timestamp intact. Retries start after 30 seconds and double up to five minutes. Hidden tabs pause polling and check freshness when they become visible. If the collector finds identical data on the same UTC day, it keeps the previous files and timestamps.
+
+The Releases page promotes the installer version offered by the deployed website. A newer GitHub release can appear in the changelog with its own package links before it becomes the website download. Installer metadata, release redirects and appcasts refresh through the [website release process](../RELEASE_SYNC.md).
 
 ## Native rate limit
 

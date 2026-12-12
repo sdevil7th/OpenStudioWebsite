@@ -129,6 +129,60 @@ test(
   },
 );
 
+test("Releases promotes the deployed installer while newer GitHub assets survive an offline reload", async () => {
+  const snapshot = JSON.parse(readFileSync(new URL("../public/github/repository.json", import.meta.url), "utf8"));
+  const next = { ...future, id: Math.max(...snapshot.releases.map(r => r.id)) + 1 };
+  const updated = { ...snapshot, fetchedAt: new Date(Date.parse(snapshot.fetchedAt) + 1000).toISOString(),
+    releases: [next, ...snapshot.releases], latestRelease: next, releaseCount: snapshot.releaseCount + 1 };
+  const server = await preview({ logLevel: "error", preview: { host: "127.0.0.1", port: 0, strictPort: true } });
+  let browser;
+  try {
+    browser = await chromium.launch();
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "userAgentData", { value: { platform: "Windows", mobile: false } });
+      localStorage.setItem("openstudio.analytics-consent.v1", JSON.stringify({ choice: "rejected", time: Date.now() }));
+    });
+    await page.clock.setFixedTime(new Date(snapshot.fetchedAt));
+    const base = server.resolvedUrls.local[0];
+    let offline = false;
+    const endpoint = "**/public-github-stats/github/repository.json";
+    await page.route(endpoint, route => route.fulfill(offline ? { status: 503 } : { json: updated }));
+    await page.goto(base + "releases");
+    const card = tag => page.locator(`.sp-card[id="${tag}"]`);
+    const current = card(published.tagName);
+    const upcoming = card(next.tagName);
+    await upcoming.waitFor();
+    assert.match(await page.locator(".sp-lede").innerText(), new RegExp(`Current: ${published.tagName},`));
+    assert.equal(await current.getByText("current", { exact: true }).count(), 1);
+    assert.equal(await upcoming.getByText("current", { exact: true }).count(), 0);
+    const nav = page.getByRole("navigation", { name: "Release versions" });
+    assert.equal(await nav.getByText("current", { exact: true }).locator("..").getAttribute("href"), "#" + published.tagName);
+    const nextInstaller = next.assets.find(a => a.name.toLowerCase().endsWith(".exe"));
+    assert.equal(await upcoming.getByRole("link", { name: /Windows/ }).getAttribute("href"), nextInstaller.downloadUrl);
+
+    const size = await current.getByRole("link", { name: /Windows/ }).locator("span").last().innerText();
+    const primary = page.locator("#sp-main").getByRole("link", { name: /Download for Windows/ });
+    assert.ok((await primary.innerText()).endsWith(size));
+    assert.equal(await primary.getAttribute("href"), "/download");
+    await primary.click();
+    const installer = published.assets.find(a => a.name.toLowerCase().endsWith(".exe"));
+    assert.equal(await page.locator("#windows").getByRole("link", { name: "Download for Windows", exact: true })
+      .getAttribute("href"), installer.downloadUrl);
+
+    offline = true;
+    await page.clock.setFixedTime(new Date(Date.parse(snapshot.fetchedAt) + 7 * 60 * 60_000));
+    const failedRefresh = page.waitForResponse(endpoint);
+    await page.goto(base + "releases");
+    assert.equal((await failedRefresh).status(), 503);
+    await upcoming.waitFor();
+    assert.equal(await current.getByText("current", { exact: true }).count(), 1);
+  } finally {
+    await browser?.close();
+    await new Promise(resolve => server.httpServer.close(resolve));
+  }
+});
+
 test("Linux native installer and optional AppImage remain usable across screen sizes", { timeout: 60_000 }, async () => {
   const deb = published.assets.find(({ name }) => name.toLowerCase().endsWith(".deb"));
   const appImage = published.assets.find(({ name }) => name.toLowerCase().endsWith(".appimage"));

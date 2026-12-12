@@ -48,6 +48,7 @@ public/assets/openstudio/generated/
 # Generated from GitHub during dev/build; never maintain release values by hand.
 /public/github/
 /src/data/generatedGithubSnapshot.ts
+/src/data/generatedGithubSummary.ts
 /src/data/generatedLatestRelease.ts
 
 /shared/generatedDownloadCatalog.ts

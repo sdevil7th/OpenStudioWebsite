@@ -26,6 +26,7 @@ What the script changes on the way in:
 | `ParametricGraph/*` | `utils/parameterWheel` → `../stubs/parameterWheel`; only the EQ and compressor graphs are exported from `index.ts` |
 | `NAMRackDesignPort.tsx` | store/util imports → `./stubs/*` and sibling vendored utils; `NAMRackMixer` type → `stubs/namRackMixerTypes`; studio backdrop → `/assets/openstudio/nam/…`; `useElementSize` measures `offsetWidth/Height` so a CSS-scaled host lays out consistently |
 | `NAMRackDesignPort.tsx` initial canvas | optional `initialStageSize` seeds `useElementSize` for the website's fixed 960×540 stage; the tour uses a 668×248 inner canvas and hardware tiles 950×530, preventing cropped artwork before browser measurements |
+| `NAMRackDesignPort.tsx` startup | only the inner artboard observes dimensions. Hidden or unchanged sizes retain the previous measurement. `NAMDesignImagePriority` lets signal-chain tiles request their original images eagerly at low priority while the hero uses browser defaults. |
 | `NAMRackStage.css` | its two `font-family` declarations → `inherit` (the stage sets the family) |
 | `NAMDesignAssets.ts` | the `import.meta.glob` lookups → `/assets/openstudio/nam/design/{bodies,controls}/…` public paths |
 | `NAMToneCapturePicker.tsx` | `utils/namCaptureType` → `stubs/namCaptureType` (type only) |
