@@ -12,17 +12,14 @@ const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLa
  * 96 px knob sprites, which stay crisp to about 1.6×).
  */
 export const useStageScale = (ref: RefObject<HTMLElement>, designWidth: number) => {
-  const [scale, setScale] = useState(1);
+  // The client mounts behind a hidden root. Start at its measured scale so
+  // the first visible frame already fits. Static artwork uses its SVG viewBox.
+  const [scale, setScale] = useState(0);
 
   useBrowserLayoutEffect(() => {
     const outer = ref.current;
     if (!outer) return;
-    // The route root is hidden during startup. Wait for a real width instead
-    // of rendering the entire stage again at scale zero behind the loader.
-    const measure = () => {
-      const width = outer.clientWidth;
-      if (width) setScale(width / designWidth);
-    };
+    const measure = () => setScale(outer.clientWidth / designWidth);
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(outer);
