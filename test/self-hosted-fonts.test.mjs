@@ -24,6 +24,15 @@ const expectedFaces = new Map([
   ["Space Grotesk|normal", [400, 500, 700]],
 ]);
 
+test("the three first-frame fonts preload the same files used by the stylesheet", () => {
+  const fonts = Array.from(
+    indexHtml.matchAll(/<link[^>]*rel="preload"[^>]*as="font"[^>]*crossorigin[^>]*href="([^"]+)"/g),
+    ([, href]) => href,
+  );
+  assert.deepEqual(fonts.map((href) => href.split("/").at(-3)).sort(), ["inter", "jetbrainsmono", "spacegrotesk"]);
+  for (const href of fonts) assert.ok(fontCss.includes(href), href);
+});
+
 test("the font stylesheet is local, versioned, and keeps the Google face descriptors", () => {
   assert.match(
     indexHtml,
