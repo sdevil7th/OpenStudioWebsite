@@ -17,7 +17,12 @@ export const useStageScale = (ref: RefObject<HTMLElement>, designWidth: number) 
   useBrowserLayoutEffect(() => {
     const outer = ref.current;
     if (!outer) return;
-    const measure = () => setScale(outer.clientWidth / designWidth);
+    // The route root is hidden during startup. Wait for a real width instead
+    // of rendering the entire stage again at scale zero behind the loader.
+    const measure = () => {
+      const width = outer.clientWidth;
+      if (width) setScale(width / designWidth);
+    };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(outer);

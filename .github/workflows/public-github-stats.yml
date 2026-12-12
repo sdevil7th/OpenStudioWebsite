@@ -31,7 +31,7 @@ jobs:
         env:
           OPENSTUDIO_DESKTOP_REPO: ${{ vars.OPENSTUDIO_DESKTOP_REPO != '' && vars.OPENSTUDIO_DESKTOP_REPO || 'sdevil7th/OpenStudio' }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: node scripts/write-public-github-stats.mjs "$RUNNER_TEMP/repository.json"
+        run: node scripts/write-public-github-stats.mjs "$RUNNER_TEMP/repository.json" "$RUNNER_TEMP/summary.json"
       - name: Publish the snapshot on the data branch
         shell: bash
         run: |
@@ -46,14 +46,17 @@ jobs:
             git switch --orphan "$branch"
           fi
           # Skip identical observations within the same UTC day.
-          if [[ -f github/repository.json ]] &&
+          if [[ -f github/repository.json && -f github/summary.json ]] &&
             jq -es '((.[0] | del(.fetchedAt)) == (.[1] | del(.fetchedAt))) and
               (.[0].fetchedAt[0:10] == .[1].fetchedAt[0:10])' \
-              github/repository.json "$RUNNER_TEMP/repository.json" > /dev/null; then
+              github/repository.json "$RUNNER_TEMP/repository.json" > /dev/null &&
+            jq -es '(.[0] | del(.fetchedAt)) == (.[1] | del(.fetchedAt))' \
+              github/summary.json "$RUNNER_TEMP/summary.json" > /dev/null; then
             exit 0
           fi
           mkdir -p github
           cp "$RUNNER_TEMP/repository.json" github/repository.json
-          git add github/repository.json
+          cp "$RUNNER_TEMP/summary.json" github/summary.json
+          git add github/repository.json github/summary.json
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh public GitHub stats [skip ci]'
           git push origin "HEAD:refs/heads/$branch"

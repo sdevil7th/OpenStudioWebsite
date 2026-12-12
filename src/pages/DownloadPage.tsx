@@ -1,13 +1,15 @@
-import { Book, Clock, Cpu, Download, Rocket, type LucideProps } from "lucide-react";
-import { Fragment, type ComponentType, type ReactNode } from "react";
+import { Book, Clock, Copy, Cpu, Download, Rocket, type LucideProps } from "lucide-react";
+import { Fragment, useState, type ComponentType, type ReactNode } from "react";
 import PageSeo from "@/components/PageSeo";
 import { downloadUpgradeNote, systemRequirementMatrix } from "@/data/downloads";
 import { REPO } from "@/data/siteContent";
 import { SITE_PATHS, docPath } from "@/constants/routes";
+import { SITE_URL } from "@/constants/site";
 import { abbreviateDigest, formatBytes, formatLongDate } from "@/lib/format";
 import { ArrowLink, Cta, DownloadCta, Eyebrow, GradIcon, WarnCallout } from "@/components/ui/primitives";
-import { orderPlatforms, usePlatform, type PlatformId } from "@/hooks/usePlatform";
+import { orderPlatforms, PLATFORMS, PLATFORM_ORDER, usePlatform, type PlatformId } from "@/hooks/usePlatform";
 import { useReleaseInfo, type PlatformArtifact } from "@/hooks/useReleaseInfo";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useSpReveal } from "@/hooks/useSpReveal";
 
 interface PlatformCopy {
@@ -61,9 +63,47 @@ const Spec = ({ label, children }: { label: string; children: ReactNode }) => (
   </div>
 );
 
+const downloadPageUrl = new URL(SITE_PATHS.download, SITE_URL).href;
+
+const CopyDownloadLink = () => {
+  const [result, setResult] = useState<"copied" | "manual" | null>(null);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(downloadPageUrl);
+      setResult("copied");
+    } catch {
+      setResult("manual");
+    }
+  };
+
+  return (
+    <div>
+      <p className="text-[15px] -mt-[4px] mb-[14px]">Open this page on your computer to install the app.</p>
+      <button type="button" className="sp-btn w-full" onClick={copy} onBlur={() => {
+        if (result === "copied") setResult(null);
+      }}>
+        <Copy aria-hidden="true" size={17} strokeWidth={1.7} />
+        <span aria-live="polite">{result === "copied" ? "Link copied" : "Copy desktop download link"}</span>
+      </button>
+      {result === "manual" && (
+        <label className="mt-3 block text-sm">
+          <span aria-live="polite">Copy this link manually</span>
+          <input
+            className="mt-1 w-full rounded-lg border p-2"
+            readOnly
+            value={downloadPageUrl}
+            onFocus={(event) => event.currentTarget.select()}
+          />
+        </label>
+      )}
+    </div>
+  );
+};
+
 const DownloadPage = () => {
+  const phone = useMediaQuery("(max-width: 639px)");
   const detected = usePlatform();
-  const release = useReleaseInfo();
+  const release = useReleaseInfo({ checksums: true });
 
   useSpReveal();
 
@@ -94,25 +134,43 @@ const DownloadPage = () => {
             </>
           ) : null}
         </p>
-        <div className="flex items-center gap-[16px] flex-wrap mb-[12px]">
-          {detected ? (
-            <DownloadCta direct withSize />
-          ) : (
-            <Cta href={artifactFor(primary.id)?.directUrl ?? primary.href} icon={Download}>
-              Download for {primary.label}
-            </Cta>
-          )}
-          {others.map((entry) => (
-            <Cta
-              key={entry.id}
-              href={artifactFor(entry.id)?.directUrl ?? entry.href}
-              icon={entry.icon}
-              variant="outline"
-            >
-              {entry.label}
-            </Cta>
-          ))}
-        </div>
+        {phone ? (
+          <>
+            <CopyDownloadLink />
+            <div className="grid grid-cols-3 gap-2 mt-3 mb-[18px]">
+              {PLATFORM_ORDER.map((id) => (
+                <Cta
+                  className="justify-center py-[13px] px-2 text-[#131b26] border-[#d9d7ff]"
+                  key={id}
+                  href={artifactFor(id)?.directUrl ?? PLATFORMS[id].href}
+                  variant="outline"
+                >
+                  {PLATFORMS[id].label}
+                </Cta>
+              ))}
+            </div>
+          </>
+        ) : (
+          <div className="flex items-center gap-[16px] flex-wrap mb-[12px]">
+            {detected ? (
+              <DownloadCta direct withSize />
+            ) : (
+              <Cta href={artifactFor(primary.id)?.directUrl ?? primary.href} icon={Download}>
+                Download for {primary.label}
+              </Cta>
+            )}
+            {others.map((entry) => (
+              <Cta
+                key={entry.id}
+                href={artifactFor(entry.id)?.directUrl ?? entry.href}
+                icon={entry.icon}
+                variant="outline"
+              >
+                {entry.label}
+              </Cta>
+            ))}
+          </div>
+        )}
         <div className="sp-mono">
           {detected ? `Detected ${primary.label}. ` : "Pick your platform. "}
           Direct downloads use the GitHub release shown above · SHA-256 checksums below · release metadata at{" "}

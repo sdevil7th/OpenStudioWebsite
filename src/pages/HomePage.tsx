@@ -21,7 +21,7 @@ import PageSeo from "@/components/PageSeo";
 import { getHomeJsonLd } from "@/lib/structuredData";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { getPrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
-import { useGithubRepoSnapshot } from "@/hooks/useGithubRepoSnapshot";
+import { useGithubSummary } from "@/hooks/useGithubSummary";
 import { REPO } from "@/data/siteContent";
 import { SITE_PATHS, docPath } from "@/constants/routes";
 import { formatStatsTime, formatBytes, formatCount, formatDate } from "@/lib/format";
@@ -344,14 +344,9 @@ const GetStartedLead = () => {
   );
 };
 
-const HomePage = () => {
+const HeroMeta = () => {
   const platform = usePlatform();
   const release = useReleaseInfo();
-  const { snapshot } = useGithubRepoSnapshot();
-
-  useSpReveal();
-  useFooterLead(useMemo(() => <GetStartedLead />, []));
-
   const size = platform ? formatBytes(release?.platforms[platform].size) : null;
   const released = formatDate(release?.publishedAt);
   const otherPlatforms = orderPlatforms(platform)
@@ -366,12 +361,56 @@ const HomePage = () => {
     .filter(Boolean)
     .join(" · ");
 
+  return <div className="sp-mono leading-[1.5] mb-[22px]">{heroMeta}</div>;
+};
+
+const OpenSource = () => {
+  const snapshot = useGithubSummary();
   const statTiles = [
     { value: formatCount(snapshot.stats.stars), label: "GitHub stars", icon: Star },
     { value: formatCount(snapshot.releaseCount ?? null), label: "Releases", icon: Tag },
     { value: snapshot.license.replace("-3.0", "v3"), label: "License", icon: Scale },
     { value: formatCount(snapshot.stats.contributorCount), label: "Contributors", icon: Users },
   ];
+
+  return (
+    <div className="sp-container">
+      <div
+        className="sp-row min-[901px]:grid-cols-[1fr_1fr] gap-[52px] [border-top:1px_solid_var(--sp-hairline)] p-[64px_0_78px]"
+        data-sp-reveal="stagger"
+      >
+        <div>
+          <h2 className="sp-h2 sp-h2--large leading-[1.08]">Free under AGPLv3. All of it.</h2>
+          <p className="sp-body text-[15.5px] mb-[22px]">
+            There is no trial, no paid tier, and no account. The full source is public, so you can read it, build it,
+            fork it, and send patches back.
+          </p>
+          <div className="flex gap-[22px] flex-wrap">
+            <ArrowLink href={REPO.url}>Browse the source</ArrowLink>
+            <ArrowLink to={SITE_PATHS.community}>Contribute</ArrowLink>
+            <ArrowLink to={SITE_PATHS.roadmap}>Roadmap</ArrowLink>
+          </div>
+          <p className="sp-mono mt-[12px]">GitHub stats as of {formatStatsTime(snapshot.fetchedAt)}</p>
+        </div>
+        <div className="grid [grid-template-columns:1fr_1fr] gap-[1px] [background:linear-gradient(135deg,_rgba(80,0,255,.35),_rgba(0,215,182,.3))] [border:1px_solid_transparent] rounded-[10px] overflow-hidden">
+          {statTiles.map((tile) => (
+            <div className="[background:var(--sp-honest)] p-[22px]" key={tile.label}>
+              <div className="[font:700_26px/1_'JetBrains_Mono',_monospace] mb-[6px]">{tile.value}</div>
+              <div className="sp-mono text-[11px] leading-[1] tracking-[0.1em] uppercase flex items-center gap-[6px]">
+                <tile.icon aria-hidden="true" size={12} strokeWidth={1.7} />
+                {tile.label}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const HomePage = () => {
+  useSpReveal();
+  useFooterLead(useMemo(() => <GetStartedLead />, []));
 
   return (
     <>
@@ -394,21 +433,21 @@ const HomePage = () => {
               </h1>
               <Eyebrow icon={ShieldCheck}>Free · Open source · AGPLv3</Eyebrow>
             </div>
-            <Frame hero className="sp-home-session" reveal="rise">
+            <Frame hero className="sp-home-session max-sm:order-1" reveal="rise">
               <ErrorBoundary
                 fallback={<div className="grid h-full place-items-center text-sm text-slate-300">Illustration unavailable</div>}
               >
                 <LiveSession />
               </ErrorBoundary>
             </Frame>
-            <div className="sp-hero-stack__copy" data-sp-reveal="hero">
-              <div className="flex items-center justify-center gap-[16px] flex-wrap mb-[12px]">
-                <DownloadCta />
-                <ArrowLink to={SITE_PATHS.features} tone="plain">
-                  See all features
-                </ArrowLink>
-              </div>
-              <div className="sp-mono leading-[1.5] mb-[22px]">{heroMeta}</div>
+            <div className="flex items-center justify-center gap-[16px] flex-wrap mt-[2px] mb-[22px] sm:mt-[32px] min-[641px]:mt-[44px] sm:mb-[12px]" data-sp-reveal="hero">
+              <DownloadCta />
+              <ArrowLink to={SITE_PATHS.features} tone="plain">
+                See all features
+              </ArrowLink>
+            </div>
+            <div className="sp-hero-stack__copy max-sm:order-2 sm:mt-0" data-sp-reveal="hero">
+              <HeroMeta />
               <p className="sp-lede text-[17px] leading-[1.6] max-w-[640px] mb-[16px]">
                 Multitrack recording, MIDI, a full mixer, VST3/CLAP/LV2 hosting, graphical pitch editing, local AI
                 generation and stem separation, and a Neural Amp Modeler guitar rig. All of it is in the base app, on
@@ -498,38 +537,7 @@ const HomePage = () => {
         </div>
       </div>
 
-      {/* Open source */}
-      <div className="sp-container">
-        <div
-          className="sp-row min-[901px]:grid-cols-[1fr_1fr] gap-[52px] [border-top:1px_solid_var(--sp-hairline)] p-[64px_0_78px]"
-          data-sp-reveal="stagger"
-        >
-          <div>
-            <h2 className="sp-h2 sp-h2--large leading-[1.08]">Free under AGPLv3. All of it.</h2>
-            <p className="sp-body text-[15.5px] mb-[22px]">
-              There is no trial, no paid tier, and no account. The full source is public, so you can read it, build it,
-              fork it, and send patches back.
-            </p>
-            <div className="flex gap-[22px] flex-wrap">
-              <ArrowLink href={REPO.url}>Browse the source</ArrowLink>
-              <ArrowLink to={SITE_PATHS.community}>Contribute</ArrowLink>
-              <ArrowLink to={SITE_PATHS.roadmap}>Roadmap</ArrowLink>
-            </div>
-            <p className="sp-mono mt-[12px]">GitHub stats as of {formatStatsTime(snapshot.fetchedAt)}</p>
-          </div>
-          <div className="grid [grid-template-columns:1fr_1fr] gap-[1px] [background:linear-gradient(135deg,_rgba(80,0,255,.35),_rgba(0,215,182,.3))] [border:1px_solid_transparent] rounded-[10px] overflow-hidden">
-            {statTiles.map((tile) => (
-              <div className="[background:var(--sp-honest)] p-[22px]" key={tile.label}>
-                <div className="[font:700_26px/1_'JetBrains_Mono',_monospace] mb-[6px]">{tile.value}</div>
-                <div className="sp-mono text-[11px] leading-[1] tracking-[0.1em] uppercase flex items-center gap-[6px]">
-                  <tile.icon aria-hidden="true" size={12} strokeWidth={1.7} />
-                  {tile.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      <OpenSource />
     </>
   );
 };

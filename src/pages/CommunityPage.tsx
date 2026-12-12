@@ -3,7 +3,7 @@ import type { ComponentType } from "react";
 import { Link } from "react-router-dom";
 import PageSeo from "@/components/PageSeo";
 import { blogPosts } from "@/data/blogs";
-import { useGithubRepoSnapshot } from "@/hooks/useGithubRepoSnapshot";
+import { useGithubSummary } from "@/hooks/useGithubSummary";
 import { CONTACT_EMAIL, REPO, SUPPORT_EMAIL } from "@/data/siteContent";
 import { SITE_PATHS, docPath } from "@/constants/routes";
 import { formatStatsTime, formatCount, formatDate } from "@/lib/format";
@@ -21,7 +21,7 @@ interface CommunityCard {
 }
 
 const CommunityPage = () => {
-  const { snapshot } = useGithubRepoSnapshot();
+  const snapshot = useGithubSummary();
 
   useSpReveal();
 

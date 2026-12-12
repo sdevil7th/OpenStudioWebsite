@@ -67,6 +67,14 @@ export interface GithubRepoSnapshot {
   stats: GithubRepoStats;
 }
 
+/** Only the fields shown on Home and Community. No release notes or asset lists. */
+export type GithubRepoSummary = Pick<GithubRepoSnapshot,
+  "fullName" | "fetchedAt" | "license" | "primaryLanguage" | "releaseCount"
+> & {
+  latestRelease: Pick<GithubReleaseSummary, "tagName"> | null;
+  stats: Pick<GithubRepoStats, "stars" | "forks" | "openIssues" | "contributorCount">;
+};
+
 const record = (value: unknown, field: string): Record<string, unknown> => {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error(`Invalid GitHub snapshot: ${field}`);
   return value as Record<string, unknown>;
@@ -94,6 +102,28 @@ const date = (value: unknown, field: string): string => {
   if (!Number.isFinite(Date.parse(result))) throw new Error(`Invalid GitHub snapshot: ${field}`);
   return result;
 };
+
+/** Project the validated collector output and validate the same compact wire format in clients. */
+export function parseGithubRepoSummary(value: unknown): GithubRepoSummary {
+  const entry = record(value, "root");
+  const stats = record(entry.stats, "stats");
+  const tag = entry.latestRelease === null ? null : text(record(entry.latestRelease, "latestRelease").tagName, "tagName");
+  if (tag !== null && !/^v\d/.test(tag)) throw new Error("Invalid GitHub snapshot: desktop tag");
+  return {
+    fullName: text(entry.fullName, "fullName"),
+    fetchedAt: date(entry.fetchedAt, "fetchedAt"),
+    primaryLanguage: text(entry.primaryLanguage, "primaryLanguage"),
+    license: text(entry.license, "license"),
+    releaseCount: count(entry.releaseCount, "releaseCount"),
+    latestRelease: tag === null ? null : { tagName: tag },
+    stats: {
+      stars: count(stats.stars, "stats.stars"),
+      forks: count(stats.forks, "stats.forks"),
+      openIssues: count(stats.openIssues, "stats.openIssues"),
+      contributorCount: count(stats.contributorCount, "stats.contributorCount"),
+    },
+  };
+}
 
 const url = (value: unknown, field: string, avatar = false): string => {
   const result = text(value, field);

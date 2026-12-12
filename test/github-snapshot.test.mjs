@@ -12,8 +12,7 @@ test("a visible subscriber refreshes at response expiry and retries at the backo
   Object.defineProperty(doc, "visibilityState", { get: () => doc.hidden ? "hidden" : "visible" });
   let stop;
   try {
-    const { watchGithubRepoSnapshot } = await vite.ssrLoadModule("/src/hooks/useGithubRepoSnapshot.ts");
-    const { STATS_REFRESH_MS } = await vite.ssrLoadModule("/src/lib/github.ts");
+    const { watchGithubRepoSnapshot, STATS_REFRESH_MS } = await vite.ssrLoadModule("/src/lib/github.ts");
     globalThis.document = doc;
     t.mock.timers.enable({ apis: ["Date", "setTimeout"], now: Date.parse(published.fetchedAt) });
     const calls = [];
@@ -104,6 +103,26 @@ test("reload validates stored stats, repository identity and expiry before using
   } finally {
     delete globalThis.window;
     await vite.close();
+  }
+});
+
+test("the compact stats payload matches the collector and excludes release history", async () => {
+  const server = await createServer({ logLevel: "silent", server: { middlewareMode: true } });
+  try {
+    const { parseGithubRepoSummary: parse } = await server.ssrLoadModule("/shared/github-snapshot.ts");
+    const raw = readFileSync(new URL("../public/github/summary.json", import.meta.url), "utf8");
+    const summary = JSON.parse(raw);
+    assert.ok(Buffer.byteLength(raw) < 1024);
+    assert.deepEqual(parse(published), summary);
+    assert.deepEqual(parse(summary), summary);
+    assert.deepEqual(summary.latestRelease, { tagName: published.latestRelease.tagName });
+    assert.equal("releases" in summary, false);
+    for (const change of [
+      { stats: { ...summary.stats, stars: -1 } }, { stats: null }, { releaseCount: "1" },
+      { latestRelease: { tagName: "ai-runtime-v1" } }, { fetchedAt: "not a date" },
+    ]) assert.throws(() => parse({ ...summary, ...change }));
+  } finally {
+    await server.close();
   }
 });
 
