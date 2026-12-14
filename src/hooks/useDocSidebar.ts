@@ -53,8 +53,8 @@ export function useDocSidebar(content: DocContent | null, expanded: boolean) {
     // mobile disclosures or displacing a reader who is tabbing through links.
     const resize = new ResizeObserver(() => {
       if (!panel.clientHeight || !link.offsetHeight) return;
-      const focused = panel.querySelector(":focus-visible");
-      if (focused && focused !== link) return;
+      const focused = document.activeElement;
+      if (panel.contains(focused) && focused !== link) return;
       const bounds = panel.getBoundingClientRect();
       const item = link.getBoundingClientRect();
       if (item.top < bounds.top) panel.scrollTop += item.top - bounds.top - 20;
