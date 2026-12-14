@@ -41,6 +41,26 @@ test("release scrolling reveals every card and keeps the desktop version rail us
   let browser;
   try {
     browser = await chromium.launch();
+    for (const reducedMotion of ["reduce", "no-preference"]) {
+      await t.test(`cold release link with a saved privacy choice (${reducedMotion})`, async () => {
+        const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion });
+        try {
+          await page.route("https://**/*", route => route.abort());
+          await page.addInitScript(() => localStorage.setItem("openstudio.analytics-consent.v1",
+            JSON.stringify({ choice: "rejected", time: Date.now() })));
+          const tag = desktop.at(-1).tagName;
+          await page.goto(server.resolvedUrls.local[0] + "releases#" + tag, { waitUntil: "domcontentloaded" });
+          await page.waitForFunction(() => window.__openstudioAppReady && window.__openstudioIntroHidden);
+          await page.evaluate(() => document.fonts.ready);
+          await waitForReveal(page, tag);
+          await page.waitForFunction(id => Math.abs(document.getElementById(id).getBoundingClientRect().top - 84) < 2,
+            tag, { timeout: 4000 });
+          await checkHighlightedVersion(page, tag);
+        } finally {
+          await page.close();
+        }
+      });
+    }
     await t.test("direct release links and keyboard navigation select the visible version", async () => {
       const page = await browser.newPage({ viewport: { width: 1440, height: 540 }, reducedMotion: "reduce" });
       let releaseFonts;

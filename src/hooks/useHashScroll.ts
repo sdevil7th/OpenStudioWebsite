@@ -38,10 +38,21 @@ export function useHashScroll() {
       const target = document.getElementById(id);
       if (!target) return false;
       cleanup();
-      const jump = () => target.scrollIntoView({ behavior: getPrefersReducedMotion() ? "auto" : "smooth", block: "start" });
-      if (initialLoad && document.fonts.status === "loading") {
-        // Font swaps can shift a heading by hundreds of pixels on long pages.
-        // Do not pull the reader back if they scroll or navigate in the meantime.
+      const jump = () => {
+        const behavior = getPrefersReducedMotion() ? "auto" : "smooth";
+        // A rising card's painted position includes its entrance translation.
+        // Use its final layout position when it is relative to the document.
+        if (target.dataset.spReveal === "rise" && target.offsetParent === document.body) {
+          const margin = parseFloat(getComputedStyle(target).scrollMarginTop);
+          window.scrollTo({ top: target.offsetTop - margin, behavior });
+        } else {
+          target.scrollIntoView({ behavior, block: "start" });
+        }
+      };
+      if (initialLoad) {
+        // Firefox can report fonts ready until the newly visible page has
+        // been laid out. Measure first so ready includes the fonts it needs.
+        target.getBoundingClientRect();
         const startY = window.scrollY;
         void document.fonts.ready.then(() => {
           if (!cancelled && target.isConnected && window.scrollY === startY) jump();

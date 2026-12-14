@@ -82,9 +82,17 @@ test("redesigned navigation, fragments, decorative stages and chunk failures", {
         const toggle = page.locator(".sp-nav__menu-toggle");
         await toggle.click();
         await page.getByRole("navigation", { name: "Primary mobile" }).waitFor();
+        // Safari leaves focus on the body after pointer activation.
+        await toggle.evaluate(button => button.blur());
         await page.keyboard.press("Escape");
+        await page.locator("#sp-mobile-navigation").waitFor({ state: "detached", timeout: 2000 });
         assert.equal(await toggle.getAttribute("aria-expanded"), "false");
         assert.equal(await toggle.evaluate((e) => e === document.activeElement), true);
+        await toggle.press("Enter");
+        await page.locator("#sp-mobile-navigation a").first().focus();
+        await page.keyboard.press("Escape");
+        await page.locator("#sp-mobile-navigation").waitFor({ state: "detached" });
+        assert.equal(await toggle.evaluate(button => button === document.activeElement), true);
         await toggle.click();
         await page.setViewportSize({ width: 1440, height: 900 });
         await page.locator("#sp-mobile-navigation").waitFor({ state: "detached" });

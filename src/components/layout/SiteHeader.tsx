@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Download, Menu, X } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { SITE_NAME } from "@/constants/site";
@@ -21,6 +21,7 @@ const NAV_ITEMS = [
 const SiteHeader = () => {
   const desktop = useMediaQuery("(min-width: 901px)");
   const [open, setOpen] = useState(false);
+  const menuToggle = useRef<HTMLButtonElement>(null);
   const location = useLocation();
   const platform = usePlatform();
   const release = useReleaseInfo();
@@ -29,20 +30,24 @@ const SiteHeader = () => {
     setOpen(false);
   }, [location.pathname, desktop]);
 
+  useEffect(() => {
+    if (!open) return;
+    // Safari may leave focus on the document when the toggle is clicked.
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      setOpen(false);
+      menuToggle.current?.focus({ preventScroll: true });
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   const platformInfo = platform ? PLATFORMS[platform] : null;
   const size = platform ? formatBytes(release?.platforms[platform].size) : null;
   const meta = [release ? `v${release.version}` : null, size].filter(Boolean).join(" · ");
 
   return (
-    <header
-      className="sp-nav"
-      onKeyDown={(event) => {
-        if (event.key === "Escape" && open) {
-          setOpen(false);
-          event.currentTarget.querySelector<HTMLButtonElement>(".sp-nav__menu-toggle")?.focus();
-        }
-      }}
-    >
+    <header className="sp-nav">
       <div className="sp-container sp-nav__inner gap-5 max-[360px]:gap-2">
         <div className="flex items-center gap-[34px] min-w-0">
           <Link className="flex shrink-0 items-center gap-[9px]" to={SITE_PATHS.home}>
@@ -71,6 +76,7 @@ const SiteHeader = () => {
             <span className="sp-btn__label sp-nav__label--short">Download</span>
           </Link>
           <button
+            ref={menuToggle}
             aria-controls="sp-mobile-navigation"
             aria-expanded={open}
             aria-label={open ? "Close navigation" : "Open navigation"}
