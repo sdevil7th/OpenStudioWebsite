@@ -1,0 +1,204 @@
+name: PR 37 Safari verification
+on:
+  push:
+    branches: [fix/github-stats-six-hour-refresh]
+    paths: [.github/workflows/pr37-safari-qa.yml]
+permissions: {}
+jobs:
+  safari:
+    runs-on: macos-15
+    timeout-minutes: 16
+    steps:
+      - name: Run SafariDriver against the Netlify preview
+        shell: bash
+        run: |
+          set -eu
+          sudo /usr/bin/safaridriver --enable
+          python3 -u <<'SAFARI_PROBE'
+          """Browser-only checks against the public PR 37 preview. Requires Safari on macOS."""
+          import json, subprocess, time
+          from urllib import request, error
+          from contextlib import suppress
+
+          host = 'https://deploy-preview-37--openstudiodev.netlify.app'
+          pages = ["/","/features","/nam-rack","/ai","/download","/docs","/compare","/community","/blog","/releases","/roadmap","/privacy","/security","/terms","/docs/getting-started","/docs/first-session","/docs/audio-setup","/docs/recording-and-editing","/docs/midi-and-piano-roll","/docs/mixing-and-routing","/docs/plugins-and-scanning","/docs/nam-rack-setup","/docs/pitch-editing","/docs/rendering-and-export","/docs/ai-runtime-setup","/docs/lua-scripting","/docs/keyboard-shortcuts","/docs/troubleshooting","/docs/faq","/blog/a-diwali-gift-for-openstudio","/blog/tuning-openstudio-free-effects","/blog/building-openstudio-free-plugins","/blog/minimax-stable-audio-diffusers-openstudio","/blog/build-guitar-tones-with-openstudio-nam-rack","/blog/building-openstudio-nam-rack","/blog/ace-step-diffusers-almost-3x-faster","/blog/building-the-midi-editor-harness","/blog/ara2-hosting-challenges-blog","/blog/ace-step-integration-challenges"]
+          base = 'http://127.0.0.1:53217'
+          session = ''
+          failures = []
+          def log(label, data):
+              print(label, json.dumps(data, separators=(',', ':')), flush=True)
+
+          def api(path, data=None, method=None):
+              req = request.Request(base+path, None if data is None else json.dumps(data).encode(),
+                                    headers={'Content-Type':'application/json'}, method=method)
+              try:
+                  with request.urlopen(req, timeout=55) as r:
+                      payload = json.load(r)
+              except error.HTTPError as ex:
+                  raise RuntimeError(str(ex.code)+' '+ex.read().decode()[:300]) from ex
+              if isinstance(payload.get('value'),dict) and payload['value'].get('error'):
+                  raise RuntimeError(str(payload['value'])[:300])
+              return payload.get('value')
+
+          def post(path, body=None):
+              return api(session+path,body if body is not None else {})
+
+          def js(code,*args):
+              return post('/execute/sync',{'script':code,'args':list(args)})
+
+          def until(test, seconds=12):
+              end=time.monotonic()+seconds
+              while time.monotonic()<end:
+                  try:
+                      if test(): return
+                  except RuntimeError:
+                      pass
+                  time.sleep(.12)
+              raise TimeoutError('browser condition timed out')
+
+          def go(path):
+              post('/url',{'url':host+path})
+              until(lambda:js("return !!(window.__openstudioAppReady && window.__openstudioIntroHidden && document.querySelector('main h1'))"))
+              time.sleep(.18)
+
+          def resize(w,h):
+              post('/window/rect',{'x':0,'y':30,'width':w,'height':h})
+              time.sleep(.4)
+              log('VIEWPORT',js('return [innerWidth,innerHeight,document.documentElement.clientWidth]'))
+
+          def click(selector):
+              e=js("return document.querySelector(arguments[0])",selector)
+              key=e['element-6066-11e4-a52e-4f735466cecf']
+              post('/element/'+key+'/click')
+
+          def keypress(key):
+              post('/actions',{'actions':[{'type':'key','id':'kbd','actions':[{'type':'keyDown','value':key},{'type':'keyUp','value':key}]}]})
+
+          def check(label,func):
+              try:
+                  func()
+              except Exception as ex:
+                  log('CHECK_ERROR',[label,str(ex)[:350]])
+                  failures.append(label)
+
+          def inspect(path):
+              go(path)
+              if path.startswith('/docs/'): until(lambda:js("return !!document.querySelector('.sp-doc-body h2')"))
+              if path.startswith('/blog/'): until(lambda:js("return !!document.querySelector('.sp-article h2')"))
+              result=js("""
+              const one=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+              const page=one('.sp-docs-nav__link[aria-current=page]'), side=one('.sp-docs-sidebar');
+              const r=page?.getBoundingClientRect(), n=side?.getBoundingClientRect();
+              const missing=all('a[href^="#"]').filter(a=>a.hash && !document.getElementById(decodeURIComponent(a.hash.slice(1))));
+              return {path:location.pathname,h1:all('main h1').length,body:one('main').innerText.length,
+                canonical:one('link[rel=canonical]')?.getAttribute('href')||'',
+                overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,
+                nav:all('.sp-nav__links a[aria-current=page]').map(a=>a.pathname),guide:page?.pathname||'',
+                guideInView:page? r.top>=n.top&&r.bottom<=n.bottom:null,
+                links:all('.sp-docs-toc__link').length,missing:missing.length};
+              """)
+              log('PAGE',result)
+              if result['h1']!=1 or result['body']<80 or result['overflow']>1 or result['missing']:
+                  failures.append(path)
+              if result['links']:
+                  r=js("""const links=[...document.querySelectorAll('.sp-docs-toc__link')];
+                  const a=links[Math.floor(links.length/2)];
+                  a.click();return a.hash;""")
+                  time.sleep(1.35)
+                  info=js("""const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+                  const links=[...document.querySelectorAll('.sp-docs-toc__link')];
+                  return {hash:location.hash,top:t?Math.round(t.getBoundingClientRect().top):null,
+                    active:links.filter(a=>a.hasAttribute('aria-current')||a.className.includes('active')).length,
+                    colors:[...new Set(links.map(a=>getComputedStyle(a).color))].length};""")
+                  log('SECTION',[path,r,info])
+
+          def selected(event,tag):
+              time.sleep(.35)
+              info=js("""
+                const nav=document.querySelector('nav[aria-label="Release versions"]'), l=nav.querySelector('[aria-current=location]');
+                const card=document.getElementById(arguments[0]), r=l?.getBoundingClientRect(), n=nav.getBoundingClientRect();
+                return {tag:arguments[0],hash:location.hash,current:l?.hash||'',badge:[...nav.querySelectorAll('a')].find(a=>a.innerText.toLowerCase().includes('current'))?.hash||'',
+                shown:!!nav.offsetWidth,linkInView:r.top>=n.top-1&&r.bottom<=n.bottom+1,top:Math.round(card.getBoundingClientRect().top)};
+                """,tag)
+              log('RELEASE',[event,info])
+              if info['shown'] and info['current']!='#'+tag: failures.append(event)
+
+          def release():
+              go('/releases#v0.1.08')
+              time.sleep(1.6)
+              selected('direct','v0.1.08')
+              click('nav[aria-label="Release versions"] a[href="#v0.1.03"]')
+              time.sleep(1.55)
+              selected('click','v0.1.03')
+              for tag in ['v0.1.05','v0.1.03','v0.0.9','v0.1.08']:
+                  js("const r=document.getElementById(arguments[0]).getBoundingClientRect();window.scrollBy({top:r.top-innerHeight*.29,behavior:'instant'});",tag)
+                  selected('scroll',tag)
+              js("""document.querySelector('nav[aria-label="Release versions"] a[href="#v0.0.11"]').focus()""")
+              keypress('\ue007')
+              time.sleep(1.6)
+              selected('keyboard','v0.0.11')
+
+          def privacy():
+              go('/privacy')
+              if js("return [...document.querySelectorAll('button')].some(b=>b.innerText.includes('Reject analytics'))"):
+                  js("""[...document.querySelectorAll('button')].find(b=>b.innerText.includes('Reject analytics'))?.click()""")
+                  time.sleep(.3)
+              js("document.querySelector('footer button').scrollIntoView({block:'center',behavior:'instant'})")
+              click('footer button')
+              time.sleep(.25)
+              btn=js("""return [...document.querySelectorAll('button')].find(b=>b.innerText.includes('Keep current choice'))||null""")
+              if btn: post('/element/'+btn['element-6066-11e4-a52e-4f735466cecf']+'/click')
+              time.sleep(.3)
+              log('PRIVACY',js("return [document.activeElement.tagName,document.activeElement.matches('footer button'),!!document.querySelector('#openstudio-privacy section')]"))
+
+          def menu(path):
+              go(path)
+              click('button.sp-nav__menu-toggle')
+              time.sleep(.3)
+              log('MENU',js("""const a=document.querySelector('#sp-mobile-navigation a[aria-current]');
+                  return [location.pathname,a?.className||'',a?getComputedStyle(a).color:'',document.activeElement.tagName]"""))
+              keypress('\ue00c')
+              time.sleep(.4)
+              log('ESCAPE',js("return [location.pathname,!!document.querySelector('#sp-mobile-navigation'),document.activeElement.className]"))
+
+          def tabs():
+              go('/')
+              log('SHOWCASE',js("""const tabs=[...document.querySelectorAll('.sp-showcase__tab')];
+              tabs[tabs.length-1].click();return tabs.length"""))
+              time.sleep(.4)
+              log('TAB_SELECTION',js("""return [document.querySelector('.sp-showcase__tab[aria-selected=true]')?.id,
+                   document.querySelector('#sp-showcase-panel')?.getAttribute('aria-labelledby'),document.querySelectorAll('.sp-showcase__dot[aria-pressed=true]').length]"""))
+
+          def links():
+              go('/download')
+              log('DOWNLOAD',js("""return Array.from(document.querySelectorAll('main a[href*="github.com/sdevil7th/OpenStudio/releases/download/"]')).map(a=>[a.innerText.slice(0,30),a.pathname.split('/').at(-1)]).slice(0,12)"""))
+
+          driver=subprocess.Popen(['/usr/bin/safaridriver','-p','53217'])
+          try:
+              time.sleep(2)
+              for attempt in range(10):
+                  try:
+                      result=api('/session',{'capabilities':{'alwaysMatch':{}}})
+                      break
+                  except Exception as exc:
+                      if attempt>=9: raise
+                      log('START_RETRY',str(exc)[:250])
+                      time.sleep(1)
+              session='/session/'+result['sessionId']
+              log('BROWSER',result['capabilities'])
+              check('window',lambda:resize(1250,840))
+              check('privacy',privacy)
+              check('release',release)
+              check('tabs',tabs)
+              check('download',links)
+              for route in pages: check(route,lambda:inspect(route))
+              check('compact',lambda:resize(780,850))
+              for route in ['/features','/releases','/docs/keyboard-shortcuts']: check('menu '+route,lambda:menu(route))
+              check('unknown',lambda:inspect('/docs/safari-test-unknown-page'))
+              log('SUMMARY',{'routes':len(pages),'review':failures})
+          finally:
+              if session:
+                  with suppress(Exception): api(session,method='DELETE')
+              driver.terminate()
+              with suppress(Exception): driver.wait(timeout=10)
+          SAFARI_PROBE
