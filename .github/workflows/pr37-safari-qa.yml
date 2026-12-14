@@ -6,7 +6,7 @@ on:
 permissions: {}
 jobs:
   safari:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 16
     steps:
       - name: Run SafariDriver against the Netlify preview
@@ -127,6 +127,8 @@ jobs:
               go('/releases#v0.1.08')
               time.sleep(1.6)
               selected('direct','v0.1.08')
+              js("""[...document.querySelectorAll('button')].find(b=>b.innerText.includes('Reject analytics'))?.click()""")
+              time.sleep(.4)
               click('nav[aria-label="Release versions"] a[href="#v0.1.03"]')
               time.sleep(1.55)
               selected('click','v0.1.03')
@@ -161,6 +163,39 @@ jobs:
               time.sleep(.4)
               log('ESCAPE',js("return [location.pathname,!!document.querySelector('#sp-mobile-navigation'),document.activeElement.className]"))
 
+          def art(path):
+              go(path)
+              selector = '.daw-session__stage'
+              if path!='/':
+                  js("document.querySelector(arguments[0]).closest('.sp-live-stage, .sp-frame__live').scrollIntoView({block:'center',behavior:'instant'})",selector)
+              time.sleep(3.5)
+              def frame():
+                  return js("""const s=document.querySelector(arguments[0]),r=s.getBoundingClientRect();
+                      return [Math.round(r.width),Math.round(r.height),s.parentElement.getAttribute('data-transport'),
+                       s.querySelector('[title="Click to toggle between time and beats"]')?.textContent || '',
+                       s.innerHTML.length,matchMedia('(prefers-reduced-motion:reduce)').matches]""",selector)
+              first=frame()
+              time.sleep(1.4)
+              log('ART',[path,first,frame()])
+
+          def negative():
+              post('/url',{'url':host+'/docs/safari-test-unknown-page'})
+              time.sleep(2)
+              log('NEGATIVE',js("""return [location.pathname,document.querySelector('h1')?.innerText,document.querySelector('meta[name="robots"]')?.content]"""))
+
+          def shortdocs():
+              resize(1250,615)
+              for path in ['/docs/keyboard-shortcuts','/docs/troubleshooting','/docs/faq']:
+                  go(path)
+                  until(lambda:js("return !!document.querySelector('.sp-doc-body h2')"))
+                  log('GUIDE',js("""const link=document.querySelector('.sp-docs-nav__link[aria-current=page]'),side=document.querySelector('.sp-docs-sidebar');
+                      return [location.pathname,innerHeight,link.getBoundingClientRect().bottom,side.getBoundingClientRect().bottom]"""))
+
+          def older():
+              go('/releases#v0.1.03')
+              time.sleep(2)
+              selected('older','v0.1.03')
+
           def tabs():
               go('/')
               log('SHOWCASE',js("""const tabs=[...document.querySelectorAll('.sp-showcase__tab')];
@@ -187,14 +222,17 @@ jobs:
               session='/session/'+result['sessionId']
               log('BROWSER',result['capabilities'])
               check('window',lambda:resize(1250,840))
-              check('privacy',privacy)
               check('release',release)
+              check('privacy',privacy)
               check('tabs',tabs)
+              check('older',older)
               check('download',links)
               for route in pages: check(route,lambda:inspect(route))
+              for route in ['/','/features','/ai','/nam-rack']: check('art '+route,lambda:art(route))
+              check('shortdocs',shortdocs)
               check('compact',lambda:resize(780,850))
               for route in ['/features','/releases','/docs/keyboard-shortcuts']: check('menu '+route,lambda:menu(route))
-              check('unknown',lambda:inspect('/docs/safari-test-unknown-page'))
+              check('unknown',negative)
               log('SUMMARY',{'routes':len(pages),'review':failures})
           finally:
               if session:
