@@ -110,6 +110,11 @@ test("release scrolling reveals every card and keeps the desktop version rail us
           assert.ok(Math.abs(after.y - before.y) <= 1, "version rail remains pinned while the document scrolls");
           const lastLink = rail.getByRole("link", { name: desktop.at(-1).tagName, exact: true });
           await lastLink.focus();
+          if (height === 540) {
+            // A pending highlight/resize must not scroll the focused link back out of view.
+            await page.setViewportSize({ width, height: height + 1 });
+            await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+          }
           assert.ok((await lastLink.boundingBox()).y < height, "keyboard focus scrolls the oldest version into view");
           if (height === 540) assert.ok(await rail.evaluate(element => element.scrollTop > 0), "short viewports scroll inside the rail");
           await lastLink.click();

@@ -167,6 +167,9 @@ const ReleaseVersions = ({ releases, currentTag }: {
     // Only scroll the sidebar. scrollIntoView can also move the document.
     const keepVisible = new ResizeObserver(() => {
       if (!nav.clientHeight) return;
+      // A queued resize can run after Tab has focused another version.
+      // Leave that link in view until the reader activates it or moves on.
+      if (nav.contains(document.activeElement) && document.activeElement !== link) return;
       const bottom = link.offsetTop + link.offsetHeight;
       if (!link.previousElementSibling) nav.scrollTop = 0;
       else if (link.offsetTop < nav.scrollTop) nav.scrollTop = link.offsetTop;
