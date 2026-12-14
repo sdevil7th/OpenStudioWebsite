@@ -109,6 +109,9 @@ test("analytics consent browser flows", { timeout: 120_000 }, async t => {
         assert.deepEqual((await context.cookies()).map(cookie => cookie.name), ["site-preference"]);
         await page.waitForTimeout(2000);
         assert.deepEqual(requests, []);
+        // Simulate a browser that does not focus the button on pointer down.
+        await page.getByRole("button", { name: "Privacy choices", exact: true }).evaluate(button =>
+          button.addEventListener("mousedown", event => event.preventDefault(), { once: true }));
         await reopen(page);
         assert.match(await banner(page).innerText(), /Current choice: analytics rejected/);
         assert.equal(await page.evaluate(() => document.activeElement?.textContent), "Website analytics");
