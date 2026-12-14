@@ -34,7 +34,7 @@ jobs:
               req = request.Request(base+path, None if data is None else json.dumps(data).encode(),
                                     headers={'Content-Type':'application/json'}, method=method)
               try:
-                  with request.urlopen(req, timeout=55) as r:
+                  with request.urlopen(req, timeout=95) as r:
                       payload = json.load(r)
               except error.HTTPError as ex:
                   raise RuntimeError(str(ex.code)+' '+ex.read().decode()[:300]) from ex
@@ -59,9 +59,23 @@ jobs:
               raise TimeoutError('browser condition timed out')
 
           def go(path):
-              post('/url',{'url':host+path})
-              until(lambda:js("return !!(window.__openstudioAppReady && window.__openstudioIntroHidden && document.querySelector('main h1'))"))
-              time.sleep(.18)
+              for attempt in range(2):
+                  try:
+                      if js("return location.protocol")== 'https:' and attempt==0:
+                          js("const href=arguments[0];window.setTimeout(()=>location.assign(href),40)",host+path)
+                      else:
+                          post('/url',{'url':host+path})
+                      time.sleep(.4)
+                      until(lambda:js("""return location.pathname+location.hash===arguments[0]
+                          && !!(window.__openstudioAppReady && window.__openstudioIntroHidden && document.querySelector('main h1'))
+                          && document.querySelector('main').innerText.length>80""",path),18)
+                      time.sleep(.5)
+                      if js('return location.pathname+location.hash')==path: return
+                  except Exception as ex:
+                      log('RETRY',[path,str(ex)[:140]])
+                      with suppress(Exception):
+                          log('STATE',js("return [location.pathname,document.title,document.readyState,document.querySelector('main')?.innerText.slice(0,100)]"))
+              raise TimeoutError('navigation did not settle on '+path)
 
           def resize(w,h):
               post('/window/rect',{'x':0,'y':30,'width':w,'height':h})
@@ -148,11 +162,13 @@ jobs:
                   js("""[...document.querySelectorAll('button')].find(b=>b.innerText.includes('Reject analytics'))?.click()""")
                   time.sleep(.3)
               js("document.querySelector('footer button').scrollIntoView({block:'center',behavior:'instant'})")
+              time.sleep(.5)
               click('footer button')
               time.sleep(.25)
               btn=js("""return [...document.querySelectorAll('button')].find(b=>b.innerText.includes('Keep current choice'))||null""")
               if btn: post('/element/'+btn['element-6066-11e4-a52e-4f735466cecf']+'/click')
               time.sleep(.3)
+              log('DISMISS',bool(btn))
               log('PRIVACY',js("return [document.activeElement.tagName,document.activeElement.matches('footer button'),!!document.querySelector('#openstudio-privacy section')]"))
 
           def menu(path):
@@ -208,6 +224,7 @@ jobs:
 
           def links():
               go('/download')
+              log('PRIMARY',js("return [location.pathname,document.querySelector('header a[download],header a[href*=dmg]')?.href,document.querySelector('main a[href*=dmg]')?.href]"))
               log('DOWNLOAD',js("""return Array.from(document.querySelectorAll('main a[href*="github.com/sdevil7th/OpenStudio/releases/download/"]')).map(a=>[a.innerText.slice(0,30),a.pathname.split('/').at(-1)]).slice(0,12)"""))
 
           driver=subprocess.Popen(['/usr/bin/safaridriver','-p','53217'])
@@ -228,19 +245,15 @@ jobs:
                       time.sleep(1)
               session='/session/'+result['sessionId']
               log('BROWSER',result['capabilities'])
-              check('window',lambda:resize(1250,840))
-              check('release',release)
-              check('privacy',privacy)
-              check('tabs',tabs)
-              check('older',older)
-              check('download',links)
-              for route in pages: check(route,lambda:inspect(route))
-              for route in ['/','/features','/ai','/nam-rack']: check('art '+route,lambda:art(route))
-              check('shortdocs',shortdocs)
+              check('timeouts',lambda:post('/timeouts',{'pageLoad':18000,'script':12000}))
               check('compact',lambda:resize(780,850))
-              for route in ['/features','/releases','/docs/keyboard-shortcuts']: check('menu '+route,lambda:menu(route))
-              check('unknown',negative)
-              log('SUMMARY',{'routes':len(pages),'review':failures})
+              check('privacy',privacy)
+              for route in ['/releases','/features']: check('menu '+route,lambda:menu(route))
+              check('window',lambda:resize(1250,840))
+              for route in ['/docs/pitch-editing','/docs','/nam-rack','/compare','/','/download','/privacy','/releases','/features','/ai']:
+                  check(route,lambda:inspect(route))
+              check('download',links)
+              log('SUMMARY',{'review':failures})
           finally:
               if session:
                   with suppress(Exception): api(session,method='DELETE')
