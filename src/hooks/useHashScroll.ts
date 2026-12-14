@@ -21,6 +21,8 @@ export function useHashScroll() {
 
     const id = decodeHash(hash);
     const root = document.getElementById("root");
+    const initialLoad = root?.hidden;
+    let cancelled = false;
     let observer: MutationObserver | undefined;
     let frame = 0;
     let timeout = 0;
@@ -35,8 +37,18 @@ export function useHashScroll() {
       if (root?.hidden) return false;
       const target = document.getElementById(id);
       if (!target) return false;
-      target.scrollIntoView({ behavior: getPrefersReducedMotion() ? "auto" : "smooth", block: "start" });
       cleanup();
+      const jump = () => target.scrollIntoView({ behavior: getPrefersReducedMotion() ? "auto" : "smooth", block: "start" });
+      if (initialLoad && document.fonts.status === "loading") {
+        // Font swaps can shift a heading by hundreds of pixels on long pages.
+        // Do not pull the reader back if they scroll or navigate in the meantime.
+        const startY = window.scrollY;
+        void document.fonts.ready.then(() => {
+          if (!cancelled && target.isConnected && window.scrollY === startY) jump();
+        });
+      } else {
+        jump();
+      }
       return true;
     };
     frame = window.requestAnimationFrame(() => {
@@ -46,6 +58,9 @@ export function useHashScroll() {
       if (root?.hidden) observer.observe(root, { attributes: true, attributeFilter: ["hidden"] });
       timeout = window.setTimeout(cleanup, 15_000);
     });
-    return cleanup;
+    return () => {
+      cancelled = true;
+      cleanup();
+    };
   }, [pathname, hash]);
 }

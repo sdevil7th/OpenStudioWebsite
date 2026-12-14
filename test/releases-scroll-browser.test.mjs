@@ -43,11 +43,23 @@ test("release scrolling reveals every card and keeps the desktop version rail us
     browser = await chromium.launch();
     await t.test("direct release links and keyboard navigation select the visible version", async () => {
       const page = await browser.newPage({ viewport: { width: 1440, height: 540 }, reducedMotion: "reduce" });
+      let releaseFonts;
+      const fonts = new Promise(resolve => { releaseFonts = resolve; });
       try {
         await page.route("https://**/*", route => route.abort());
+        // Long release notes can reflow by more than a viewport as fonts arrive.
+        await page.route("**/*.woff2", async route => {
+          await fonts;
+          await route.continue();
+        });
         const tag = desktop[1].tagName;
-        await page.goto(server.resolvedUrls.local[0] + "releases#" + tag);
-        await page.waitForFunction(() => window.__openstudioAppReady && window.__openstudioIntroHidden);
+        await page.goto(server.resolvedUrls.local[0] + "releases#" + tag, { waitUntil: "domcontentloaded" });
+        await page.waitForFunction(() => window.__openstudioAppReady);
+        releaseFonts();
+        await page.evaluate(() => document.fonts.ready);
+        await page.waitForFunction(() => window.__openstudioIntroHidden);
+        await page.waitForFunction(id => Math.abs(document.getElementById(id).getBoundingClientRect().top - 84) < 2,
+          tag, { timeout: 4000 });
         await checkHighlightedVersion(page, tag);
         const rail = page.locator(railSelector);
         const oldest = desktop.at(-1).tagName;
@@ -62,6 +74,7 @@ test("release scrolling reveals every card and keeps the desktop version rail us
           return link.offsetTop >= nav.scrollTop && link.offsetTop + link.offsetHeight <= nav.scrollTop + nav.clientHeight + 1;
         }, railSelector, { timeout: 4000 });
       } finally {
+        releaseFonts();
         await page.close();
       }
     });
