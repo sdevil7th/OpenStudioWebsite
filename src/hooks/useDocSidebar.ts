@@ -14,6 +14,9 @@ export function useDocSidebar(content: DocContent | null, expanded: boolean) {
     let frame = 0;
     const update = () => {
       frame = 0;
+      // During bootstrap every heading in the hidden app measures at zero.
+      // ResizeObserver schedules another update when the article is revealed.
+      if (!article.clientHeight) return;
       // Follow the heading at the reading position, even when the URL
       // still points to a link selected earlier. Leave the intro unmarked.
       const line = Math.max(88, Math.min(160, window.innerHeight / 4));

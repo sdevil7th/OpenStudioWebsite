@@ -36,6 +36,19 @@ test("documentation navigation follows the reader without moving the article or 
       await expectSidebarLink(page, activeGuide, "/docs/" + slug);
       assert.equal(await page.evaluate(() => window.scrollY), 0);
       assert.equal(await page.locator(activeSection).count(), 0);
+      if (slug === "faq") {
+        // Reproduce the bootstrap's hidden layout, regardless of how quickly
+        // the article chunk loaded. No heading has a reading position yet.
+        const before = await page.locator(".sp-docs-sidebar").evaluate(panel => panel.scrollTop);
+        await page.evaluate(async () => {
+          document.getElementById("root").hidden = true;
+          for (let frame = 0; frame < 4; frame++) await new Promise(requestAnimationFrame);
+        });
+        assert.equal(await page.locator(activeSection).count(), 0);
+        await page.evaluate(() => { document.getElementById("root").hidden = false; });
+        await expectSidebarLink(page, activeGuide, "/docs/faq");
+        assert.equal(await page.locator(".sp-docs-sidebar").evaluate(panel => panel.scrollTop), before);
+      }
     }
 
     const target = page.locator('a[href="#input-profiles"]');
