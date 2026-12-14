@@ -6,13 +6,15 @@ on:
 permissions: {}
 jobs:
   safari:
-    runs-on: macos-26-intel
+    runs-on: macos-15-intel
     timeout-minutes: 16
     steps:
       - name: Run SafariDriver against the Netlify preview
         shell: bash
         run: |
           set -eu
+          sw_vers
+          /usr/bin/safaridriver --version
           sudo /usr/bin/safaridriver --enable
           python3 -u <<'SAFARI_PROBE'
           """Browser-only checks against the public PR 37 preview. Requires Safari on macOS."""
@@ -210,13 +212,18 @@ jobs:
 
           driver=subprocess.Popen(['/usr/bin/safaridriver','-p','53217'])
           try:
-              time.sleep(2)
-              for attempt in range(10):
+              for probe in range(30):
+                  try:
+                      if api('/status').get('ready'): break
+                  except Exception:
+                      pass
+                  time.sleep(1)
+              for attempt in range(3):
                   try:
                       result=api('/session',{'capabilities':{'alwaysMatch':{}}})
                       break
                   except Exception as exc:
-                      if attempt>=9: raise
+                      if attempt>=2: raise
                       log('START_RETRY',str(exc)[:250])
                       time.sleep(1)
               session='/session/'+result['sessionId']
