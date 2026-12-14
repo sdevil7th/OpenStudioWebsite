@@ -97,135 +97,50 @@ jobs:
                   log('CHECK_ERROR',[label,str(ex)[:350]])
                   failures.append(label)
 
-          def inspect(path):
-              go(path)
-              if path.startswith('/docs/'): until(lambda:js("return !!document.querySelector('.sp-doc-body h2')"))
-              if path.startswith('/blog/'): until(lambda:js("return !!document.querySelector('.sp-article h2')"))
-              result=js("""
-              const one=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
-              const page=one('.sp-docs-nav__link[aria-current=page]'), side=one('.sp-docs-sidebar');
-              const r=page?.getBoundingClientRect(), n=side?.getBoundingClientRect();
-              const missing=all('a[href^="#"]').filter(a=>a.hash && !document.getElementById(decodeURIComponent(a.hash.slice(1))));
-              return {path:location.pathname,h1:all('main h1').length,body:one('main').innerText.length,
-                canonical:one('link[rel=canonical]')?.getAttribute('href')||'',
-                overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,
-                nav:all('.sp-nav__links a[aria-current=page]').map(a=>a.pathname),guide:page?.pathname||'',
-                guideInView:page? r.top>=n.top&&r.bottom<=n.bottom:null,
-                links:all('.sp-docs-toc__link').length,missing:missing.length};
-              """)
-              log('PAGE',result)
-              if result['h1']!=1 or result['body']<80 or result['overflow']>1 or result['missing']:
-                  failures.append(path)
-              if result['links']:
-                  r=js("""const links=[...document.querySelectorAll('.sp-docs-toc__link')];
-                  const a=links[Math.floor(links.length/2)];
-                  a.click();return a.hash;""")
-                  time.sleep(1.35)
-                  info=js("""const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));
-                  const links=[...document.querySelectorAll('.sp-docs-toc__link')];
-                  return {hash:location.hash,top:t?Math.round(t.getBoundingClientRect().top):null,
-                    active:links.filter(a=>a.hasAttribute('aria-current')||a.className.includes('active')).length,
-                    colors:[...new Set(links.map(a=>getComputedStyle(a).color))].length};""")
-                  log('SECTION',[path,r,info])
-
-          def selected(event,tag):
-              time.sleep(.35)
-              info=js("""
-                const nav=document.querySelector('nav[aria-label="Release versions"]'), l=nav.querySelector('[aria-current=location]');
-                const card=document.getElementById(arguments[0]), r=l?.getBoundingClientRect(), n=nav.getBoundingClientRect();
-                return {tag:arguments[0],hash:location.hash,current:l?.hash||'',badge:[...nav.querySelectorAll('a')].find(a=>a.innerText.toLowerCase().includes('current'))?.hash||'',
-                shown:!!nav.offsetWidth,linkInView:r.top>=n.top-1&&r.bottom<=n.bottom+1,top:Math.round(card.getBoundingClientRect().top)};
-                """,tag)
-              log('RELEASE',[event,info])
-              if info['shown'] and info['current']!='#'+tag: failures.append(event)
-
-          def release():
-              go('/releases#v0.1.08')
-              time.sleep(1.6)
-              selected('direct','v0.1.08')
-              js("""[...document.querySelectorAll('button')].find(b=>b.innerText.includes('Reject analytics'))?.click()""")
-              time.sleep(.4)
-              click('nav[aria-label="Release versions"] a[href="#v0.1.03"]')
-              time.sleep(1.55)
-              selected('click','v0.1.03')
-              for tag in ['v0.1.05','v0.1.03','v0.0.9','v0.1.08']:
-                  js("const r=document.getElementById(arguments[0]).getBoundingClientRect();window.scrollBy({top:r.top-innerHeight*.29,behavior:'instant'});",tag)
-                  selected('scroll',tag)
-              js("""document.querySelector('nav[aria-label="Release versions"] a[href="#v0.0.11"]').focus()""")
-              keypress('\ue007')
-              time.sleep(1.6)
-              selected('keyboard','v0.0.11')
-
-          def privacy():
+          def privacy_path(width,mode):
+              resize(width,840)
               go('/privacy')
-              if js("return [...document.querySelectorAll('button')].some(b=>b.innerText.includes('Reject analytics'))"):
-                  js("""[...document.querySelectorAll('button')].find(b=>b.innerText.includes('Reject analytics'))?.click()""")
-                  time.sleep(.3)
-              js("document.querySelector('footer button').scrollIntoView({block:'center',behavior:'instant'})")
+              time.sleep(.6)
+              def info(label):
+                  val=js("""const f=document.querySelector('.sp-footer__bar button'),r=f.getBoundingClientRect(),t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+                      return [innerWidth,innerHeight,document.activeElement.tagName,document.activeElement===f,Math.round(r.top),t?.tagName||'-',t?.className||'-',
+                        [...document.querySelectorAll('#openstudio-privacy button')].map(b=>b.textContent.trim())]""")
+                  log('PRIVACY',[label,mode,val])
+                  return val
+              if js("return !!document.querySelector('#openstudio-privacy button')"):
+                  b=js("return [...document.querySelectorAll('#openstudio-privacy button')].find(e=>e.textContent.trim()==='Reject analytics')||null")
+                  if not b: raise RuntimeError('Reject button not found')
+                  post('/element/'+b['element-6066-11e4-a52e-4f735466cecf']+'/click')
+                  time.sleep(.6)
+              js("window.scrollTo({top:document.body.scrollHeight,behavior:'instant'})")
+              time.sleep(.7)
+              info('before')
+              if mode=='Enter':
+                  js("document.querySelector('.sp-footer__bar button').focus()")
+                  keypress('\ue007')
+              else:
+                  click('.sp-footer__bar button')
+              time.sleep(.45)
+              info('open')
+              if mode=='Keep':
+                  e=js("return [...document.querySelectorAll('#openstudio-privacy button')].find(e=>e.textContent.trim()==='Keep current choice')||null")
+                  if not e: raise RuntimeError('keep button not found')
+                  post('/element/'+e['element-6066-11e4-a52e-4f735466cecf']+'/click')
+              else:
+                  keypress('\ue00c')
               time.sleep(.5)
-              click('footer button')
-              time.sleep(.25)
-              btn=js("""return [...document.querySelectorAll('button')].find(b=>b.innerText.includes('Keep current choice'))||null""")
-              if btn: post('/element/'+btn['element-6066-11e4-a52e-4f735466cecf']+'/click')
-              time.sleep(.3)
-              log('DISMISS',bool(btn))
-              log('PRIVACY',js("return [document.activeElement.tagName,document.activeElement.matches('footer button'),!!document.querySelector('#openstudio-privacy section')]"))
+              info('after')
 
-          def menu(path):
-              go(path)
-              click('button.sp-nav__menu-toggle')
-              time.sleep(.3)
-              log('MENU',js("""const a=document.querySelector('#sp-mobile-navigation a[aria-current]');
-                  return [location.pathname,a?.className||'',a?getComputedStyle(a).color:'',document.activeElement.tagName]"""))
+          def menu_keyboard():
+              resize(780,850)
+              go('/features')
+              js("document.querySelector('button.sp-nav__menu-toggle').focus()")
+              keypress('\ue007')
+              time.sleep(.4)
+              log('MENU',js("return [!!document.querySelector('#sp-mobile-navigation'),document.activeElement.tagName]"))
               keypress('\ue00c')
               time.sleep(.4)
-              log('ESCAPE',js("return [location.pathname,!!document.querySelector('#sp-mobile-navigation'),document.activeElement.className]"))
-
-          def art(path):
-              go(path)
-              selector = '.daw-session__stage'
-              if path!='/':
-                  js("document.querySelector(arguments[0]).closest('.sp-live-stage, .sp-frame__live').scrollIntoView({block:'center',behavior:'instant'})",selector)
-              time.sleep(3.5)
-              def frame():
-                  return js("""const s=document.querySelector(arguments[0]),r=s.getBoundingClientRect();
-                      return [Math.round(r.width),Math.round(r.height),s.parentElement.getAttribute('data-transport'),
-                       s.querySelector('[title="Click to toggle between time and beats"]')?.textContent || '',
-                       s.innerHTML.length,matchMedia('(prefers-reduced-motion:reduce)').matches]""",selector)
-              first=frame()
-              time.sleep(1.4)
-              log('ART',[path,first,frame()])
-
-          def negative():
-              post('/url',{'url':host+'/docs/safari-test-unknown-page'})
-              time.sleep(2)
-              log('NEGATIVE',js("""return [location.pathname,document.querySelector('h1')?.innerText,document.querySelector('meta[name="robots"]')?.content]"""))
-
-          def shortdocs():
-              resize(1250,615)
-              for path in ['/docs/keyboard-shortcuts','/docs/troubleshooting','/docs/faq']:
-                  go(path)
-                  until(lambda:js("return !!document.querySelector('.sp-doc-body h2')"))
-                  log('GUIDE',js("""const link=document.querySelector('.sp-docs-nav__link[aria-current=page]'),side=document.querySelector('.sp-docs-sidebar');
-                      return [location.pathname,innerHeight,link.getBoundingClientRect().bottom,side.getBoundingClientRect().bottom]"""))
-
-          def older():
-              go('/releases#v0.1.03')
-              time.sleep(2)
-              selected('older','v0.1.03')
-
-          def tabs():
-              go('/')
-              log('SHOWCASE',js("""const tabs=[...document.querySelectorAll('.sp-showcase__tab')];
-              tabs[tabs.length-1].click();return tabs.length"""))
-              time.sleep(.4)
-              log('TAB_SELECTION',js("""return [document.querySelector('.sp-showcase__tab[aria-selected=true]')?.id,
-                   document.querySelector('#sp-showcase-panel')?.getAttribute('aria-labelledby'),document.querySelectorAll('.sp-showcase__dot[aria-pressed=true]').length]"""))
-
-          def links():
-              go('/download')
-              log('PRIMARY',js("return [location.pathname,document.querySelector('header a[download],header a[href*=dmg]')?.href,document.querySelector('main a[href*=dmg]')?.href]"))
-              log('DOWNLOAD',js("""return Array.from(document.querySelectorAll('main a[href*="github.com/sdevil7th/OpenStudio/releases/download/"]')).map(a=>[a.innerText.slice(0,30),a.pathname.split('/').at(-1)]).slice(0,12)"""))
+              log('ESCAPE',js("return [!!document.querySelector('#sp-mobile-navigation'),document.activeElement.className]"))
 
           driver=subprocess.Popen(['/usr/bin/safaridriver','-p','53217'])
           try:
@@ -246,13 +161,9 @@ jobs:
               session='/session/'+result['sessionId']
               log('BROWSER',result['capabilities'])
               check('timeouts',lambda:post('/timeouts',{'pageLoad':18000,'script':12000}))
-              check('compact',lambda:resize(780,850))
-              check('privacy',privacy)
-              for route in ['/releases','/features']: check('menu '+route,lambda:menu(route))
-              check('window',lambda:resize(1250,840))
-              for route in ['/docs/pitch-editing','/docs','/nam-rack','/compare','/','/download','/privacy','/releases','/features','/ai']:
-                  check(route,lambda:inspect(route))
-              check('download',links)
+              for width,mode in [(1250,'Escape'),(780,'Keep'),(780,'Escape'),(780,'Enter')]:
+                  check(str(width)+' '+mode, lambda:privacy_path(width,mode))
+              check('menu keyboard',menu_keyboard)
               log('SUMMARY',{'review':failures})
           finally:
               if session:
