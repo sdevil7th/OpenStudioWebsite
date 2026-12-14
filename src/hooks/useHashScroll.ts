@@ -20,6 +20,7 @@ export function useHashScroll() {
     }
 
     const id = decodeHash(hash);
+    const root = document.getElementById("root");
     let observer: MutationObserver | undefined;
     let frame = 0;
     let timeout = 0;
@@ -29,6 +30,9 @@ export function useHashScroll() {
       window.clearTimeout(timeout);
     };
     const scroll = () => {
+      // A direct link can resolve to the hidden prerender or to a mounted
+      // card before the bootstrap reveals the live page. Neither can scroll.
+      if (root?.hidden) return false;
       const target = document.getElementById(id);
       if (!target) return false;
       target.scrollIntoView({ behavior: getPrefersReducedMotion() ? "auto" : "smooth", block: "start" });
@@ -39,6 +43,7 @@ export function useHashScroll() {
       if (scroll()) return;
       observer = new MutationObserver(scroll);
       observer.observe(document.getElementById("sp-main") ?? document.body, { childList: true, subtree: true });
+      if (root?.hidden) observer.observe(root, { attributes: true, attributeFilter: ["hidden"] });
       timeout = window.setTimeout(cleanup, 15_000);
     });
     return cleanup;

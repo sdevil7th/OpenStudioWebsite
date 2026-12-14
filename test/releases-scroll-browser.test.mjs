@@ -9,6 +9,18 @@ const desktop = snapshot.releases.filter(release => /^v\d/.test(release.tagName)
 const cardSelector = tag => `.sp-releases-layout > div > [id="${tag}"]`;
 const railSelector = '.sp-releases-layout nav[aria-label="Release versions"]';
 
+const checkHighlightedVersion = async (page, tag) => {
+  const rail = page.locator(railSelector);
+  const active = rail.locator('a[aria-current="location"]');
+  await rail.locator(`a[href="#${tag}"][aria-current="location"]`).waitFor({ timeout: 4000 });
+  assert.equal(await active.count(), 1, "exactly one release is highlighted");
+  const colors = await rail.locator("a").evaluateAll(links =>
+    links.map(link => [link.hash.slice(1), getComputedStyle(link).color]));
+  const activeColor = colors.find(([version]) => version === tag)[1];
+  assert.ok(colors.every(([version, color]) => version === tag || color !== activeColor),
+    "the active link alone uses the accent color");
+};
+
 const waitForReveal = (page, tag) => page.waitForFunction(selector => {
   const element = document.querySelector(selector);
   return element?.dataset.spIn === "true" && getComputedStyle(element).opacity === "1";
@@ -29,6 +41,31 @@ test("release scrolling reveals every card and keeps the desktop version rail us
   let browser;
   try {
     browser = await chromium.launch();
+    await t.test("direct release links and keyboard navigation select the visible version", async () => {
+      const page = await browser.newPage({ viewport: { width: 1440, height: 540 }, reducedMotion: "reduce" });
+      try {
+        await page.route("https://**/*", route => route.abort());
+        const tag = desktop[1].tagName;
+        await page.goto(server.resolvedUrls.local[0] + "releases#" + tag);
+        await page.waitForFunction(() => window.__openstudioAppReady && window.__openstudioIntroHidden);
+        await checkHighlightedVersion(page, tag);
+        const rail = page.locator(railSelector);
+        const oldest = desktop.at(-1).tagName;
+        await rail.getByRole("link", { name: oldest, exact: true }).focus();
+        await page.keyboard.press("Enter");
+        await checkHighlightedVersion(page, oldest);
+        await page.goBack();
+        await checkHighlightedVersion(page, tag);
+        await page.waitForFunction(selector => {
+          const nav = document.querySelector(selector);
+          const link = nav.querySelector('[aria-current="location"]');
+          return link.offsetTop >= nav.scrollTop && link.offsetTop + link.offsetHeight <= nav.scrollTop + nav.clientHeight + 1;
+        }, railSelector, { timeout: 4000 });
+      } finally {
+        await page.close();
+      }
+    });
+
     for (const { width, height, motion } of [
       { width: 390, height: 844 }, { width: 768, height: 1000 },
       { width: 900, height: 900 }, { width: 901, height: 900 },
@@ -45,12 +82,15 @@ test("release scrolling reveals every card and keeps the desktop version rail us
         // Client navigation has no prerendered data-sp-in attributes to mask
         // observer failures on offscreen or especially long release cards.
         await openReleases(page, server.resolvedUrls.local[0], true);
+        const current = page.locator(railSelector).getByText("current", { exact: true });
+        const badgeLink = await current.locator("..").getAttribute("href");
         const releases = width === 390 || height === 540
           ? desktop : [desktop[0], desktop[1], desktop.at(-1)];
         for (const release of releases) {
           await page.locator(cardSelector(release.tagName)).evaluate(element =>
             element.scrollIntoView({ behavior: "instant", block: "start" }));
           await waitForReveal(page, release.tagName);
+          if (width > 900) await checkHighlightedVersion(page, release.tagName);
         }
         if (width > 900) {
           // Test inside the release section. At its end, sticky positioning
@@ -65,6 +105,7 @@ test("release scrolling reveals every card and keeps the desktop version rail us
           const scrollBefore = await page.evaluate(() => window.scrollY);
           await page.mouse.wheel(0, -600);
           await page.waitForFunction(y => window.scrollY < y, scrollBefore);
+          await checkHighlightedVersion(page, desktop[0].tagName);
           const after = await rail.boundingBox();
           assert.ok(Math.abs(after.y - before.y) <= 1, "version rail remains pinned while the document scrolls");
           const lastLink = rail.getByRole("link", { name: desktop.at(-1).tagName, exact: true });
@@ -75,6 +116,14 @@ test("release scrolling reveals every card and keeps the desktop version rail us
           await page.waitForFunction(tag => Math.abs(document.getElementById(tag).getBoundingClientRect().top - 84) < 2,
             desktop.at(-1).tagName);
           await waitForReveal(page, desktop.at(-1).tagName);
+          await checkHighlightedVersion(page, desktop.at(-1).tagName);
+          assert.equal(await current.locator("..").getAttribute("href"), badgeLink,
+            "CURRENT stays on the published release when another version is selected");
+          // Manual scrolling must take over even while the URL still points to the clicked release.
+          await page.locator(cardSelector(desktop[1].tagName)).evaluate(element =>
+            element.scrollIntoView({ behavior: "instant", block: "start" }));
+          await checkHighlightedVersion(page, desktop[1].tagName);
+          assert.equal(new URL(page.url()).hash, "#" + desktop.at(-1).tagName);
         } else {
           assert.equal(await page.locator(".sp-releases-layout > aside").isVisible(), false);
         }
@@ -152,6 +201,7 @@ test("delayed release data registers new cards and reveals notes taller than the
         // Check an existing observed card whose async notes changed its height.
         await tall.evaluate(element => element.scrollIntoView({ behavior: "instant", block: "start" }));
         await waitForReveal(page, desktop[1].tagName);
+        if (entry.width > 900) await checkHighlightedVersion(page, desktop[1].tagName);
         // Check a newly inserted offscreen card through both scrolling and anchors.
         if (entry.width > 900) {
           await page.locator(railSelector).getByRole("link", { name: oldest.tagName, exact: true }).click();
@@ -160,11 +210,13 @@ test("delayed release data registers new cards and reveals notes taller than the
             element.scrollIntoView({ behavior: "instant", block: "start" }));
         }
         await waitForReveal(page, oldest.tagName);
+        if (entry.width > 900) await checkHighlightedVersion(page, oldest.tagName);
         assert.match(await page.locator(cardSelector(oldest.tagName)).innerText(), /Earlier release notes inserted/);
         // Previously revealed content stays visible when scrolling back.
         await page.locator(cardSelector(latest.tagName)).evaluate(element =>
           element.scrollIntoView({ behavior: "instant", block: "start" }));
         await waitForReveal(page, latest.tagName);
+        if (entry.width > 900) await checkHighlightedVersion(page, latest.tagName);
       } finally {
         release();
         await context.close();

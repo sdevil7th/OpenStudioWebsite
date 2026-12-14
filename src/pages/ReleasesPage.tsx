@@ -1,6 +1,6 @@
 import { countAppPackageDownloads, selectReleaseAsset } from "../../shared/release-assets";
 import { Clock, Download, ExternalLink, Tag } from "lucide-react";
-import { Fragment, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import PageSeo from "@/components/PageSeo";
 import { DOWNLOAD_PATHS } from "@/constants/site";
 import type { GithubReleaseSummary } from "@/data/marketing";
@@ -109,6 +109,99 @@ const CurrentBadge = ({ children = "current" }: { children?: ReactNode }) => (
   </span>
 );
 
+// Keep scroll updates local to the version list. The release notes can be
+// thousands of lines long and should not rerender as the reader moves.
+const ReleaseVersions = ({ releases, currentTag }: {
+  releases: GithubReleaseSummary[];
+  currentTag: string;
+}) => {
+  const navRef = useRef<HTMLElement>(null);
+  const [activeTag, setActiveTag] = useState(releases[0]?.tagName);
+
+  useEffect(() => {
+    const nav = navRef.current;
+    const cards = releases.map(({ tagName }) => document.getElementById(tagName))
+      .filter((card): card is HTMLElement => card !== null);
+    if (!nav || !cards.length) return;
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (!nav.clientHeight) return;
+
+      // Find the first card whose top is still on screen. Keep it active
+      // while its heading is in the upper 40%, even if the next short card
+      // is also visible. Between headings, keep the preceding release.
+      let first = 0;
+      let end = cards.length;
+      while (first < end) {
+        const middle = Math.floor((first + end) / 2);
+        if (cards[middle].getBoundingClientRect().top < 0) first = middle + 1;
+        else end = middle;
+      }
+      const next = cards[first];
+      const active = next && next.getBoundingClientRect().top <= window.innerHeight * 0.4
+        ? next : cards[Math.max(0, first - 1)];
+      setActiveTag(active.id);
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    const observer = new ResizeObserver(schedule);
+    cards.forEach((card) => observer.observe(card));
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    schedule();
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      observer.disconnect();
+      window.cancelAnimationFrame(frame);
+    };
+  }, [releases]);
+
+  useEffect(() => {
+    const nav = navRef.current;
+    const link = nav?.querySelector<HTMLElement>('[aria-current="location"]');
+    if (!nav || !link) return;
+    // Only scroll the sidebar. scrollIntoView can also move the document.
+    const keepVisible = new ResizeObserver(() => {
+      if (!nav.clientHeight) return;
+      const bottom = link.offsetTop + link.offsetHeight;
+      if (!link.previousElementSibling) nav.scrollTop = 0;
+      else if (link.offsetTop < nav.scrollTop) nav.scrollTop = link.offsetTop;
+      else if (bottom > nav.scrollTop + nav.clientHeight) nav.scrollTop = bottom - nav.clientHeight;
+    });
+    keepVisible.observe(nav);
+    return () => keepVisible.disconnect();
+  }, [activeTag, releases]);
+
+  return (
+    <nav
+      ref={navRef}
+      aria-label="Release versions"
+      className="sticky top-[84px] max-h-[calc(100svh-100px)] overflow-y-auto [scrollbar-width:thin]"
+      data-sp-reveal="rise"
+    >
+      <div className="sp-kicker">Versions</div>
+      <div className="flex flex-col gap-[10px]">
+        {releases.map(({ id, tagName }) => (
+          <a
+            key={id}
+            aria-current={activeTag === tagName ? "location" : undefined}
+            className="sp-mono flex items-center justify-between gap-[8px] text-[12px]"
+            href={`#${tagName}`}
+            style={{ color: activeTag === tagName ? "var(--sp-accent)" : undefined }}
+          >
+            <span>{tagName}</span>
+            {currentTag === tagName ? <CurrentBadge /> : null}
+          </a>
+        ))}
+      </div>
+    </nav>
+  );
+};
+
 const pickAsset = (release: GithubReleaseSummary, platform: (typeof PLATFORM_ORDER)[number]) =>
   selectReleaseAsset(release.assets, platform);
 
@@ -161,26 +254,7 @@ const ReleasesPage = () => {
       <div className="sp-container pt-[26px]">
         <div className="sp-releases-layout">
           <aside className="[border-right:1px_solid_var(--sp-hairline)] pr-[22px]">
-            <nav
-              aria-label="Release versions"
-              className="sticky top-[84px] max-h-[calc(100svh-100px)] overflow-y-auto [scrollbar-width:thin]"
-              data-sp-reveal="rise"
-            >
-              <div className="sp-kicker">Versions</div>
-              <div className="flex flex-col gap-[10px]">
-                {desktop.map((release) => (
-                  <a
-                    key={release.id}
-                    className="sp-mono flex items-center justify-between gap-[8px] text-[12px]"
-                    href={`#${release.tagName}`}
-                    style={{ color: current.tagName === release.tagName ? "var(--sp-accent)" : undefined }}
-                  >
-                    <span>{release.tagName}</span>
-                    {current.tagName === release.tagName ? <CurrentBadge /> : null}
-                  </a>
-                ))}
-              </div>
-            </nav>
+            <ReleaseVersions releases={desktop} currentTag={current.tagName} />
           </aside>
           <div className="max-[900px]:pl-0 pl-[30px] flex flex-col gap-[26px]">
             {desktop.map((release) => {
