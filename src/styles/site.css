@@ -1725,6 +1725,20 @@
   color: var(--sp-accent);
 }
 
+:where(.sp-root) .sp-docs-toc__link[aria-current="location"] {
+  position: relative;
+  color: var(--sp-accent);
+  font-weight: 600;
+}
+
+:where(.sp-root) .sp-docs-toc__link[aria-current="location"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -15px;
+  width: 2px;
+  background: currentColor;
+}
+
 .sp-doc-adjacent-row {
   display: grid;
   grid-template-columns: 1fr 1fr;

@@ -17,6 +17,7 @@ const NAV_ITEMS = [
   { label: "Blog", to: SITE_PATHS.blog },
   { label: "Community", to: SITE_PATHS.community },
 ];
+const MOBILE_NAV_ITEMS = [...NAV_ITEMS, { label: "Releases", to: SITE_PATHS.releases }];
 
 const SiteHeader = () => {
   const desktop = useMediaQuery("(min-width: 901px)");
@@ -90,7 +91,7 @@ const SiteHeader = () => {
       </div>
       {open ? (
         <nav id="sp-mobile-navigation" aria-label="Primary mobile" className="sp-nav__mobile">
-          {NAV_ITEMS.map((item) => (
+          {MOBILE_NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}
               className={({ isActive }) => `sp-nav__link text-[15px]${isActive ? " sp-nav__link--active" : ""}`}
@@ -100,9 +101,6 @@ const SiteHeader = () => {
               {item.label}
             </NavLink>
           ))}
-          <NavLink className="sp-nav__link text-[15px]" onClick={() => setOpen(false)} to={SITE_PATHS.releases}>
-            Releases
-          </NavLink>
         </nav>
       ) : null}
     </header>
