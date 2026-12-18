@@ -3,12 +3,12 @@ import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
-  updated: "2026-11-08",
-  appReference: { commit: "ecb2a1f70fb084f43ecb71ff70054ba2e5e0f8a2", channel: "release", version: "0.1.09" },
+  updated: "2026-12-19",
+  appReference: { commit: "f0ad8a45c52e366ba91d34e003438bcc55b011d4", channel: "development" },
   blocks: [
     {
       type: "p",
-      text: "Short answers to the questions that come up before and just after installing, each with a link to the page that has the detail.",
+      text: "Answers for first-time users and people moving sessions between studios. The development features described here may be missing from an older installer.",
     },
 
     {
@@ -36,7 +36,7 @@ const doc: DocContent = {
     },
     {
       type: "p",
-      text: `For the published [v0.1.05 Linux package](${REPO.releases}/tag/v0.1.05), app commit \`649012c\`, open the .deb with **Ubuntu App Center or Software**, or **Linux Mint’s package installer**. If Archive Manager opens, use **Open With** to select the package installer. The optional AppImage remains a separate choice; installed-app update feeds keep their AppImage package format.`,
+      text: "Open the .deb with **Ubuntu App Center or Software**, or **Linux Mint’s package installer**. If it opens in Archive Manager, choose **Open With** to select the installer. For the optional AppImage, make the file executable and launch the AppImage itself.",
     },
     {
       type: "p",
@@ -46,17 +46,17 @@ const doc: DocContent = {
     { type: "h2", id: "why-does-the-installer-warn", text: "Why does the installer warn me?" },
     {
       type: "p",
-      text: "Signing and notarization depend on the build. SmartScreen on Windows or Gatekeeper on macOS may warn or block first launch. On Windows choose **More info** → **Run anyway**; on macOS right-click the app, choose **Open**, and allow it under **System Settings → Privacy & Security** if asked. On Ubuntu or Linux Mint, install the .deb with the package installer. The optional AppImage needs executable permission and compatible host libraries.",
+      text: "Signing and notarization vary by build. SmartScreen on Windows and Gatekeeper on macOS can block a first launch. Check the source and checksum before proceeding. If the checksum differs, stop and download a fresh copy.",
     },
     {
       type: "p",
-      text: `That path is documented, not warning-free. Download only from openstudio.org.in or the official [GitHub releases](${REPO.releases}), and compare the SHA-256 on the [download page](${SITE_PATHS.download}) to check file integrity.`,
+      text: `Use the [download page](${SITE_PATHS.download}) or the official [GitHub releases](${REPO.releases}). See [Troubleshooting](${SITE_PATHS.docs}/troubleshooting#install-and-launch) for platform-specific steps.`,
     },
 
     { type: "h2", id: "which-plugin-formats", text: "Which plugin formats work, and how well?" },
     {
       type: "p",
-      text: "VST3 is the stable, primary path for effects and instruments. CLAP and LV2 code paths are present where the format is available, but compatibility varies more by plugin; bringing CLAP instrument and event handling up to the VST3 standard is on the roadmap.",
+      text: "Start with a native 64-bit VST3 effect or instrument. CLAP and LV2 are available in supported builds. Test your exact plugin by saving and reopening a short project before relying on it in a session.",
     },
     {
       type: "callout",
@@ -86,35 +86,41 @@ const doc: DocContent = {
     { type: "h2", id: "is-ai-required", text: "Is AI required, and does it run locally?" },
     {
       type: "p",
-      text: "AI is optional and never blocks startup. Stem separation, text-to-music, and text-to-audio install on demand through **AI Tools Setup**, which prepares a managed local Python runtime and model assets. Once the files are validated, processing runs on your machine and works offline.",
+      text: "Yes, the AI tools run locally. They are optional. Stem separation, music generation and speech use different models and runtimes. Setup may require internet access, a provider account or licence acceptance. Verify the model on your machine before going offline.",
     },
     {
       type: "p",
       text: `The bundled Basic Pitch model for audio-to-MIDI needs ONNX Runtime, provisioned on Windows and Linux only. Generation results depend on your hardware, RAM, and VRAM; upstream gives no fixed minimum. Guided setup downloads Stable Audio 3 Medium after Hugging Face licence approval, and MiniMax Music 3 after licence acceptance. Local snapshot import remains optional. See [AI Tools setup](${SITE_PATHS.docs}/ai-runtime-setup).`,
     },
 
+    { type: "h2", id: "speech-and-dubbing", text: "Can I record a voice reference and dub a scene?" },
+    {
+      type: "p",
+      text: `In the Windows development build, open **Insert → Text to Speech…** and start with an installed voice. To try your own voice, choose **Add my voice**. Use another person's recording only with their permission. Open **View → Dialogue & Dubbing…** to compare takes against picture. See [Speech & Voices](${SITE_PATHS.docs}/speech-and-dubbing) for languages, transcripts and local models.`,
+    },
+
     { type: "h2", id: "what-project-format", text: "What is the project file format?" },
     {
       type: "p",
-      text: "Projects save as `.osproj`; retired project formats require conversion and cannot be opened by renaming the file. Back up projects and keep the older app for unconverted sessions. The file holds tracks, clip references, MIDI data, automation, markers, the tempo map, mixer and plugin state, and settings. Audio stays outside the project and is referenced by path. To move a session, copy its project and media files, including any NAM captures and IRs. **File → Archive Session…** has portability limits; see [Rendering & export](/docs/rendering-and-export#project-tools).",
+      text: `OpenStudio saves tracks, edits, MIDI, automation and mixer settings in \`.osproj\` files. Audio stays in separate files. Back up older projects before conversion and keep the older app until you have checked the results. Renaming the extension cannot convert a retired format. To move a project, use **File → Archive Session…** and check the collection report. Install your plugins and transfer their external resources, including NAM models and cabinet IRs, separately. See [Rendering & export](${SITE_PATHS.docs}/rendering-and-export#project-tools).`,
     },
 
     { type: "h2", id: "can-i-import-reaper-or-ableton-projects", text: "Can I import REAPER or Ableton projects?" },
     {
       type: "p",
-      text: "Not currently. REAPER `.rpp`, Ableton Live `.als`, and AAF import are not available as supported project workflows. RPP and EDL export are not available from the app either. Export stems from the other DAW and import the audio.",
+      text: "OpenStudio does not open native `.rpp` or `.als` sessions. For the closest match to your mix, export stems with a common start time from the source DAW. For editable audio placements, try **File → Import → AAF session…**. Review missing media and track mappings before insertion. **File → Export AAF Session…** creates an audio package and compatibility report. Check left and right panning in the receiving app. This exchange requires Python 3.10+ and leaves out effects, routing, automation, MIDI and timecode.",
     },
 
     { type: "h2", id: "what-export-formats", text: "What can I export?" },
     {
       type: "p",
-      text: "WAV, AIFF, and FLAC with selectable bit depth; MP3; OGG Vorbis; MIDI; and DDP. Master, per-track stems, region ranges, and a render queue are available. OpenStudio 0.1.09 uses a built-in OGG encoder; older builds use FFmpeg. MP3 encoding and final sample-rate conversion still require FFmpeg, bundled on Windows or a system `ffmpeg` on macOS and Linux. See the Rendering & export guide for the version-specific details.",
+      text: "Export WAV, AIFF, FLAC, MP3, OGG Vorbis, MIDI or DDP. Render the master mix, track stems, selected audio clips or a region range. For linked video, check **View → Video & Export…** for MP4 and Matroska options. Windows packages include FFmpeg and FFprobe. On macOS and Linux, install the tools on your system path for video, MP3 and final sample-rate conversion.",
     },
     {
       type: "callout",
-      tone: "warn",
-      label: "Placeholder controls",
-      text: `Selected-item rendering is supported for selected audio clips. OpenStudio 0.1.09 removes the inactive Resample Quality dropdown; Metadata entry and Online render are not offered in the current dialog. Details in [Rendering & export](${SITE_PATHS.docs}/rendering-and-export).`,
+      tone: "note",
+      label: "File tags",
+      text: `In the development build, choose **Embed file metadata** for WAV or MP3. OGG supports the same tags except ISRC. FLAC and AIFF omit these fields. See [Rendering & export](${SITE_PATHS.docs}/rendering-and-export).`,
     },
 
     { type: "h2", id: "does-it-phone-home", text: "Does it phone home?" },
@@ -130,13 +136,13 @@ const doc: DocContent = {
     { type: "h2", id: "where-do-i-report-bugs", text: "Where do I report bugs or contribute?" },
     {
       type: "p",
-      text: `Open an issue on [GitHub](${REPO.issues}) with your OS, OpenStudio version, and steps to reproduce. Code and documentation changes go through pull requests on the [repository](${REPO.url}); the [community page](${SITE_PATHS.community}) lists good first issues. Security problems go by email, not a public issue; see the [security page](${SITE_PATHS.security}).`,
+      text: `Search [GitHub issues](${REPO.issues}) before posting. Include the operating system, app version, what you expected and how to reproduce the issue. Review any [offline support report](${SITE_PATHS.docs}/troubleshooting#offline-support) before sharing. Submit code and documentation changes through the [repository](${REPO.url}). Report security problems privately using the [security page](${SITE_PATHS.security}).`,
     },
 
     { type: "h2", id: "where-is-the-roadmap", text: "Where is the roadmap?" },
     {
       type: "p",
-      text: `On the [roadmap page](${SITE_PATHS.roadmap}), mirrored from [roadmap.md](${REPO.roadmapDoc}) upstream. It describes direction, not dates: release quality now, DAW foundations next (MIDI workflows, CLAP parity, render options), and a local DAW assistant among the items under exploration.`,
+      text: `Use the [roadmap page](${SITE_PATHS.roadmap}) or read [the app roadmap](${REPO.roadmapDoc}) for current priorities. Consult the release notes for features in a particular download.`,
     },
 
     { type: "h2", id: "what-is-not-planned", text: "What is not planned?" },

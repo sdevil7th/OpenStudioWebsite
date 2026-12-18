@@ -3,8 +3,8 @@ import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
-  updated: "2026-11-08",
-  appReference: { commit: "ecb2a1f70fb084f43ecb71ff70054ba2e5e0f8a2", channel: "release", version: "0.1.09" },
+  updated: "2026-12-19",
+  appReference: { commit: "f0ad8a45c52e366ba91d34e003438bcc55b011d4", channel: "development" },
   blocks: [
     {"type": "callout", "tone": "note", "label": "Selected MIDI export", "text": "In OpenStudio 0.1.09, select MIDI clips and right-click one of them, then choose Export Selected MIDI Clips (N)..., or use the identically named Command Palette action. This writes one standard MIDI file with a separate track per source track, preserving visible trims/loops, relative gaps, channels and the selected tempo-map interval. The earliest selected clip begins at file time zero; muted clips/notes are omitted. The selection and tempo map are captured before the Save dialog. A blue time selection does not crop this export. Export This MIDI Clip... is the explicit single-clip alternative; joining is unnecessary."},
     { type: "callout", tone: "note", label: "Offline source reads and MIDI timing", text: "OpenStudio 0.1.09 renders audio using complete worker-thread source reads instead of concealing streaming-cache misses, including long sources that exceed the full-decode budget. Source failures stop export with an error. Clip gain envelopes, fade curves, active state and track playback offsets are preserved by the render snapshot. Nondefault track trim, phase, width or channel EQ use the full processing path. MIDI export writes project tempo changes and meter; clip exports rebase timing to the clip start. Listen to the export to check plugin output and the intended mix." },
@@ -106,6 +106,10 @@ const doc: DocContent = {
       text: "Choose the **Sample rate** the file should have; the offline engine renders at that rate and converts source files as needed. **Channels** is stereo or mono.",
     },
 
+    { type: "h2", id: "file-metadata", text: "File metadata" },
+    { type: "p", text: "Choose **Embed file metadata** in **File → Render**. Title, Artist, Album, Genre, Year, Comment and ISRC are saved with the project and copied into new queue jobs. WAV and MP3 write all seven fields; Ogg omits ISRC; FLAC, AIFF and RAW omit tags with explicit guidance. Each secondary output uses its own format. Older projects retain their text with embedding off until enabled. Output presets do not include project/artist metadata." },
+    { type: "p", text: "Blank fields are omitted. Year requires four digits; a hyphenated ISRC such as GB-AAA-26-12345 is written uppercase without hyphens. Short fields allow 1,024 UTF-8 bytes, Comment 4,096; the dialog also limits short text entry to 256 characters. Invalid supported fields stop rendering before output. Play a short export in the destination player to check its tags." },
+
     { type: "h2", id: "processing-and-post", text: "Processing, secondary output, and post-render" },
     {
       type: "table",
@@ -115,7 +119,7 @@ const doc: DocContent = {
         ["Dither", "Flat TPDF, first/second-order shaped TPDF or lower-noise RPDF, applied once after mono conversion and final resampling. Shaping raises high-frequency noise; RPDF noise varies with the signal. Integer output only, including 18/20/22-bit effective precision in a 24-bit container; queue jobs retain the selected mode. These original quantizers are not proprietary IDR."],
         [
           "Secondary output",
-          "Runs a second pass in another format after each primary file, with its own bit depth or codec quality",
+          "Manual Render runs a second pass. The queue encodes both formats from one float master with independent quality settings and metadata.",
         ],
         ["Add to project after render", "Imports the rendered files back into the project as new clips"],
       ],
@@ -123,8 +127,8 @@ const doc: DocContent = {
     {
       type: "callout",
       tone: "warn",
-      label: "Placeholders in the current build",
-      text: "OpenStudio 0.1.09 removes the inactive **Resample Quality** dropdown. Project-rate source copies and the render output sample rate are separate controls. Metadata entry and Online render are not offered by the current Render dialog.",
+      label: "Where to change the sample rate",
+      text: "Set the output sample rate in Render. Making a project-rate source copy is a separate option for working with imported audio. Neither action requires a Resample Quality menu.",
     },
     {
       type: "p",
@@ -147,13 +151,24 @@ const doc: DocContent = {
       text: "The region matrix, DDP export, and batch conversion have code and UI, but the project's own feature audit lists them as needing focused release smoke tests and hardware validation before strong claims are made. Check the output before sending it to a plant.",
     },
 
+    {type: "h2", id: "saved-jobs", text: "Leave a render for later"},
+    {type: "p", text: "**Add to Queue** captures the session, mix, media, selections and output paths at that moment. Open **View → Render Queue** and choose **Render N Jobs**. Editing and playback pause until your active project is restored. Changes you make after queuing require a new job."},
+    {type: "p", text: "Up to eight local jobs survive closing a tab or restarting. Each job can retain 2 GiB of collected media, with 8 GiB across the queue. Keep external plugin libraries and licenses available. Check **External resources** and the job error before **Retry**, then start rendering explicitly. Recreate a job if its app build or required media has changed."},
+    {type: "p", text: "Queued outputs require a local drive with hard links, such as NTFS on Windows. Rename an existing destination or pick another name. **Cancel queued render** keeps completed files. In a manual render, **Cancel render** skips later outputs and automatic import. Check the folder for any file already being published."},
+    {type: "h2", id: "video", text: "Export a picture with your mix"},
+    {type: "ol", items: ["Choose **View → Video & Export → Import linked video**. Use a local file up to 8 GiB and one hour. Check the separate picture and source-audio headers. Linked edits follow both. Check sound from the camera before adding a dub.", "In **Export video**, check the range and the stereo 48 kHz mix. For a single complete compatible source up to one hour, original-picture MP4 copy preserves its frame rate and encoded picture.", "For edited SDR, allow up to 30 minutes at Full HD or smaller and up to 60 fps. Larger frames up to 3840 × 2160 in either orientation support up to 60 seconds at 30 fps. Allow space for temporary picture files as well as the destination.", "Eligible static HDR10 HEVC appears in an SDR preview. **Encode edited picture** can write a continuous range from one square-pixel, unrotated progressive source to 10-bit PQ FFV1 Matroska with float PCM. Stay within Full HD, 30 fps and 60 seconds. Check playback on an HDR-capable system that supports FFV1."]},
+    { type: "p", text: `The Windows video runtime includes FFmpeg and FFprobe. For a language-specific mix, source exclusions and SRT delivery, see [Speech & dubbing](${SITE_PATHS.docs}/speech-and-dubbing#deliver).` },
+    {type: "h2", id: "aaf", text: "Exchange audio with another editor"},
+    {type: "p", text: "**File → Export AAF Session…** writes selected audio to a new folder with an embedded PCM24 session, WAV media and a compatibility report. Use 44.1, 48 or 96 kHz. Render transformed clips first. Gain, fades and envelopes are printed without handles. Pan separate left and right mono lanes in the receiving app. Check overlaps and send a reference mix for FX, automation and routing. MIDI, tempo maps and timecode are omitted."},
+    {type: "p", text: "Choose **File → Import → AAF session…** to review missing files, unsupported tracks and lane assignments before inserting. Existing track effects stay active. The adapter needs Python 3.10 or newer. Try a short transfer before committing to a delivery format."},
+    {type: "p", text: "For another OpenStudio user, **File → Project Manager / Media Pool… → Collect audio copy…** writes a separate session with relative media paths and a collection report. Keep the original session and open the copy to confirm the handoff."},
     { type: "h2", id: "project-tools", text: "Archive, MIDI export, batch conversion, and cleanup" },
     {
       type: "kv",
       rows: [
         [
           "Session archive",
-          "**File → Archive Session…** writes a ZIP beside the saved project. Save first: it reads the on-disk project and collects existing top-level audio clip files. It does not rewrite media paths or collect every take, NAM capture, IR, or plugin dependency, so it is not a complete portable session. Extract with a ZIP tool; there is no in-app Unarchive command.",
+          "**File → Archive Session…** saves the current session and asks for a new ZIP filename. Existing ZIPs are retained. It collects the known retained audio inventory, writes relative media paths and includes collection-report.json. Extract into a new folder and open session.osproj. Plugin binaries, opaque plugin-owned resources and NAM/IR assets still need separate transfer; this is not a complete plugin installation. There is no in-app Unarchive command.",
         ],
         [
           "Export MIDI",
@@ -167,7 +182,7 @@ const doc: DocContent = {
           "Clean project directory",
           "**File → Clean Project Directory…** lists files absent from the top-level audio clips’ paths. It does not account for every take, original pitch-edit source, NAM capture, IR, or plugin dependency. Review each entry and back up the folder before deleting; a listed file may still be needed.",
         ],
-        ["Interchange", "RPP/AAF import and RPP/EDL export are not available as supported app workflows. Exchange audio stems or MIDI instead."],
+        ["Interchange", "Development audio AAF import/export uses the reviewed PCM subset above. RPP/EDL/ALS/OMF remain unsupported workflows. Use rendered stems to preserve source-app processing."],
       ],
     },
     {

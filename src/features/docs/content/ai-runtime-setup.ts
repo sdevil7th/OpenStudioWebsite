@@ -4,18 +4,21 @@ import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
-  updated: "2026-11-08",
-  appReference: { commit: "ecb2a1f70fb084f43ecb71ff70054ba2e5e0f8a2", channel: "release", version: "0.1.09" },
+  updated: "2026-12-19",
+  appReference: { commit: "f0ad8a45c52e366ba91d34e003438bcc55b011d4", channel: "development" },
   blocks: [
     {
       type: "p",
       text: `Generation, stem separation, and the larger analysis models are optional in OpenStudio. They are never bundled with the base download and never block launch. This page covers what the **AI Tools** install actually puts on your disk, what each platform can run, and how to start each workflow. The rules it follows are the upstream [runtime dependency contract](${REPO.runtimeContractDoc}) and manual section 18. Shortcuts shown are the OpenStudio default keyboard profile.`,
     },
 
+    { type: "p", text: `For a first song, start with **ACE-Step 1.5 XL Turbo**. To edit recorded sound, choose ACE-Step or Stable Audio. For an original song with a score, try [ACE Music V1 Flash](${SITE_PATHS.docs}/ai-runtime-setup#ace-music-flash). For a spoken part or film cue, see [Speech & dubbing](${SITE_PATHS.docs}/speech-and-dubbing). Flash and the speech workspace are development features.` },
+    {type: "h2", id: "repair", text: "Set up or repair audio generation"},
+    {type: "ol", items: ["Open **AI Tools Setup** from the AI toolbar button. Choose the model, read its terms and check **Recheck local AI**. On Windows, review **Estimated Windows SSD space**. If the model and runtime folders share a drive, count its free space once.", "With an existing Windows installation, select **Original** for Stable Audio 3 Medium or MiniMax Music 3. If offered, **Update audio generation runtime** updates both and reuses their model files. This runtime update needs several GB of space and no Hugging Face token. The old runtime stays selected until validation succeeds. Keep your favorite WAVs because a seed may sound different after an update.", "On Apple silicon with macOS 14 or later, both Original models use a shared managed runtime. If an earlier setup stopped at the downloader on Python 3.9.6, choose **Retry setup** for missing files or **Repair audio generation runtime** for complete models. This leaves system Python, model files and projects in place. A new Stable Audio download still needs Hugging Face access.", "Open **Hardware check** in the generation window. On a Mac with 16 GiB, start with ACE-Step or Stable Audio and keep the model drive connected. Loading all of MiniMax Music 3 Original on Metal requires about 46.7 GiB of available unified memory. Shorter prompts and runtime repair cannot free that much memory."]},
     { type: "h2", id: "model-versions", text: "Original and INT8 model versions" },
     {
       type: "p",
-      text: "Choose a model, then **Original** or **INT8** in **Model version**. A suggestion above the selector explains when lower memory use may help. **AI Tools Setup** lists separate Original and INT8 installation status for ACE-Step, Stable Audio 3 Medium, and MiniMax Music 3. These controls may not be present in an older installed release.",
+      text: "For ACE-Step, Stable Audio or MiniMax, choose a model, then **Original** or **INT8** in **Model version**. A suggestion above the selector explains when lower memory use may help. **AI Tools Setup** lists separate Original and INT8 installation status for ACE-Step, Stable Audio 3 Medium, and MiniMax Music 3. These controls may not be present in an older installed release.",
     },
     {
       type: "p",
@@ -29,9 +32,21 @@ const doc: DocContent = {
       type: "callout",
       tone: "note",
       label: "MiniMax INT8 still needs a capable machine",
-      text: "The app's [local qualification report](https://github.com/sdevil7th/OpenStudio/blob/681fec8/docs/ai-quantization-2026-09-16.md) records generation on an RTX 4080 with 16 GB VRAM and 32 GB system RAM. It does not establish support for every smaller GPU or equivalent audio quality. MiniMax can take minutes per song; its INT8 path also uses about 15 GiB of temporary disk cache for inactive stages and takes longer on first load. Run the app's **Hardware check** for your selected model version and request.",
+      text: "The app's [local qualification report](https://github.com/sdevil7th/OpenStudio/blob/681fec8/docs/ai-quantization-2026-09-16.md) records generation on an RTX 4080 with 16 GB VRAM and 32 GB system RAM. It does not establish support for every smaller GPU or equivalent audio quality. MiniMax can take minutes per song. Older INT8 loaders can also require about 15 GiB of temporary disk cache. Run **Hardware check** for the selected version and request.",
+    },
+    {
+      type: "p",
+      text: "On Windows, compatible NVIDIA GPUs can read Original ACE-Step XL Turbo and Stable Audio 3 Medium weights directly with standard optimization. MiniMax Music 3 Original can use an extra 4.86 GB of prepared weights for staged loading. Setup retains the original files. When **Hardware check** offers **Preload Original after the hardware check**, you can load the model while editing. The selected idle limit applies to that model on this computer. Generation can still take minutes if layers must move between system memory and the GPU.",
+    },
+    {
+      type: "p",
+      text: "With direct INT8 loading, setup prepares the MiniMax audio transformer at its normal BF16 inference precision on supported NVIDIA GPUs. **Hardware check** indicates when saved weights can load directly. Enable **Preload INT8 after the hardware check** to start loading while you edit. **Release after** sets a local idle limit of 2, 10 or 30 minutes. Low memory can release weights sooner. Use **Release idle AI memory** to free the worker yourself.",
     },
 
+    {
+      type: "p",
+      text: "For Stable Audio and MiniMax, **Import Local Model** copies files from the folder you select into managed storage. Windows runtimes and most models use %LOCALAPPDATA%/OpenStudio. ACE-Step uses a separate home-directory cache. Flash has its own **Choose folder** button to select the installation drive.",
+    },
     { type: "h2", id: "what-is-optional", text: "What is optional, and why" },
     {
       type: "p",
@@ -110,9 +125,10 @@ const doc: DocContent = {
     },
 
     { type: "h2", id: "generation-memory", text: "Generation memory and execution options" },
+    { type: "p", text: "With prepared MiniMax Music 3 Original weights on compatible Windows CUDA 12.8 systems, **lossless BF16 packing** means the worker verifies a compact representation of each weight matrix against its original. **BF16 matrix staging** transfers individual matrices at full precision. The number of blocks that can stay on the GPU varies with free memory. Both use your Original model." },
     {
       type: "p",
-      text: "In OpenStudio 0.1.09, ACE-Step, Stable Audio and MiniMax adapt model placement to available memory. **Hardware check** is advisory; the live worker makes the final admission decision, including memory it can reuse. Offloading trades speed for memory and does not make every model practical on every machine. Longer MiniMax requests can require a new placement plan, and its maximum length is a cap rather than a guaranteed song duration.",
+      text: "ACE-Step, Stable Audio and MiniMax adapt model placement to available memory. **Hardware check** is advisory; the live worker makes the final admission decision, including memory it can reuse. Offloading trades speed for memory and does not make every model practical on every machine. Longer MiniMax requests can require a new placement plan, and its maximum length is a cap rather than a guaranteed song duration.",
     },
     {
       type: "p",
@@ -152,7 +168,36 @@ const doc: DocContent = {
       text: "If separation fails, read the dialog's worker error, exit code or last phase; try **CPU only** to isolate a GPU-specific failure, then use **Repair Stem Separation** if the runtime is outdated. Full per-run logs and periodic memory samples require an explicitly launched qualification run.",
     },
 
-    { type: "h2", id: "workflows", text: "The workflows" },
+    { type: "h2", id: "ace-music-flash", text: "ACE Music V1 Flash in the development checkout" },
+    {
+      type: "p",
+      text: "Use [ACE Music](https://acemusic.ai) V1 Flash to start an original song. OpenStudio can install and start the local service or connect to a separate ACE Music app. The Windows check used the official 0.3.0 service. ACE-Step 1.5 XL Turbo remains the default. For variations, inpainting and continuation, choose ACE-Step or Stable Audio.",
+    },
+    {
+      type: "ol",
+      items: [
+        "In **AI Tools Setup**, select **ACE Music V1 Flash**. Review the [Community License and Acceptable Use Policy](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE) and confirm acceptance on this device. On x64 Windows, setup can download a private Python connector (13 MB) if needed. On other systems, if prompted, install the OpenStudio AI runtime or Python 3.10 or later and choose **Recheck**.",
+        "Check **Flash storage**. **Choose folder** selects an existing `ACE-Music` folder or the parent folder to install it in. Allow 25 GB free for fresh setup, or 34 GB on Linux with AMD ROCm, plus room for your songs.",
+        "Choose **Install and start** or **Use existing installation** when offered. Setup checks for a compatible NVIDIA GPU on x64 Windows or Linux, AMD ROCm on x64 Linux, or an Apple silicon Mac. It prepares the runtime and verifies the files. Keep OpenStudio open. The first startup can take several minutes. After **Cancel setup**, use **Retry setup** to reuse completed files. If startup fails, choose **Verify and repair** when available.",
+        "Choose **Insert → New AI Track**, then **Open AI generation parameters** on the track header. Select **ACE Music V1 Flash** under **Model**. Describe an **Instrumental** or use **Lyrics + Style** and select a vocal language. For Hindi, try a second take with the words in Latin letters if pronunciation is unclear. Keep Hindi selected. If a section is missing, try **Compose a score before rendering** under **Melody & chords**.",
+        "Set a target of 1–600 seconds or choose a time selection or section. Leave the seed blank for a new take. Choose tempo, key and meter or use arrangement guidance. **Melody & chords** lets Flash compose a score first or follow your pasted ABC notation, with optional transposition.",
+        "Click **Generate**. OpenStudio starts the installed service automatically if needed. **Preview opening** plays the first few seconds when available. **Cancel** waits up to two minutes for confirmation during model loading. Only a finished 48 kHz stereo WAV enters the project. The actual duration can differ from the target. A selected range limits placement, and **Alternatives & history** keeps the full result available.",
+      ],
+    },
+    {
+      type: "p",
+      text: "**Start Flash** loads the service in advance. In **AI Tools Setup**, use **Stop Flash** to release GPU memory when idle. OpenStudio also stops its service after ten idle minutes, before loading another music model or when you close OpenStudio.",
+    },
+    {
+      type: "p",
+      text: "**Already using the separate app?** After accepting the terms, skip the installation steps. Select V1 Flash in [ACE Music](https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest), keep it open on the same computer and choose **Recheck** in OpenStudio. If another song is active, let it finish first. OpenStudio leaves a separately started service running.",
+    },
+    {
+      type: "p",
+      text: "The local ACE Music library retains the description, lyrics, score and song. For a managed installation, look in `ACE-Music/songs`. **Cancel** can leave a partial song there. Undo in OpenStudio reverses insertion into the timeline. Keep project files, recovery data and local logs private too. They can contain generation settings or song text.",
+    },
+
+    { type: "h2", id: "workflows", text: "Choose a workflow" },
     {
       type: "table",
       head: ["Workflow", "What it does", "Start it from"],
@@ -163,8 +208,13 @@ const doc: DocContent = {
           "An AI track: **Insert** menu, the Command Palette, or `Ctrl+Alt+T` (macOS: `Cmd+Ctrl+T`)",
         ],
         [
+          "**Instrumental**",
+          "Generates a song from a description and optional ABC score with ACE Music V1 Flash in the development checkout.",
+          "An AI track",
+        ],
+        [
           "**Lyrics + Style**",
-          "Generates a song with ACE-Step or MiniMax Music 3.",
+          "Generates a song with ACE-Step, MiniMax Music 3 or the development Flash integration.",
           "An AI track",
         ],
         [
@@ -209,6 +259,13 @@ const doc: DocContent = {
       text: `Generated audio is written as WAV. Variation and inpainting return a full result on a new track, while continuation returns a tail; MiniMax supports lyrics and structured songs rather than source-audio edits. Results become ordinary session material, so the next step is editing, routing, and mixing rather than importing. For stems that means the usual [Mixing & routing](${SITE_PATHS.docs}/mixing-and-routing) tools; for extracted notes, the [piano roll](${SITE_PATHS.docs}/midi-and-piano-roll).`,
     },
 
+    {type: "h2", id: "alternatives", text: "Compare songs and recover separated stems"},
+    {type: "p", text: "Use **Generate for** to target the cursor, an edit time selection or a named section. Where available, include arrangement context to give the model tempo, meter, section and chord information. Check the downbeat yourself before replacing existing audio."},
+    {type: "p", text: "Open **AI Alternatives & History…** from File or View. Name your takes and choose A and B to audition one at a time. Insert a copy at the cursor or keep another reading as a take. Keep the original file if you need the same audio later."},
+    {type: "p", text: "Open **View → Stem Results & History** if you closed the separation dialog. Compare the source and individual stems, then insert the ones you need together. This mutes the source clip and keeps other clips on that track audible. Insert the rest later or replace matching destinations to keep their mixer settings. Undo reverses the set together."},
+    {type: "p", text: "Save the project to keep requests and results. Recover the history of an interrupted job before restarting. Restarting begins a new separation with the saved options. **Remove request (keep files)** leaves the audio on disk."},
+    {type: "h2", id: "local-assistant", text: "Review a suggestion from the Local Assistant"},
+    {type: "p", text: "**View → Local Assistant…** uses an optional local Ollama service at 127.0.0.1:11434. Choose an installed model, select up to eight tracks with at most 16 clips and review the context before sending. This includes names and timings. It excludes audio, media paths, project notes and lyrics. Review suggested names, colors, markers or sections before **Apply reviewed changes**. One Undo reverses the batch."},
     { type: "h2", id: "staying-offline", text: "Staying offline" },
     {
       type: "p",

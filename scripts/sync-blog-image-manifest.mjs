@@ -20,6 +20,15 @@ const dateFormatter = new Intl.DateTimeFormat("en", {
 });
 
 const blogPostSeoOverrides = {
+  "the-take-after-the-wedding": {
+    author: "Sourav Das",
+    dateModified: "2026-12-19",
+    seoDescription:
+      "Sourav shares wedding news and the story of two empty TD-17 recordings that shaped the next OpenStudio release, from monitoring to MIDI and dubbing.",
+    imageAlt:
+      "Illustration of a drummer wearing a gold wedding band, holding a worn stick over an electronic snare in a home studio.",
+    keywords: ["OpenStudio", "recording", "Roland TD-17", "MIDI", "input monitoring", "dubbing"],
+  },
   "a-diwali-gift-for-openstudio": {
     author: "OpenStudio team",
     dateModified: "2026-11-07",

@@ -3,14 +3,12 @@ import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
-  updated: "2026-11-08",
-  appReference: { commit: "ecb2a1f70fb084f43ecb71ff70054ba2e5e0f8a2", channel: "release", version: "0.1.09" },
+  updated: "2026-12-19",
+  appReference: { commit: "f0ad8a45c52e366ba91d34e003438bcc55b011d4", channel: "development" },
   blocks: [
-    { type: "callout", tone: "note", label: "Numeric levels and mixer size in 0.1.09", text: "Click a track or master dB readout to enter a numeric level; Enter or leaving the field commits, Escape cancels, and -inf sets silence. A committed change uses the same volume automation/group and Undo path as the fader. Drag the grip in the mixer header to resize it. The Mixer title, grip, pop-out and close buttons share one row, with separate hit areas. Pointer resizing releases focus and temporary shortcut ownership after drop, Escape, cancellation or blur; it preserves the previous Timeline or Piano Roll context. Tab intentionally focuses the grip for arrows/Home/End. The silence setting now uses exact zero gain in static, automation and offline paths. Its preferred height is retained and clamped so the timeline remains usable." },
-    { type: "callout", tone: "note", label: "Solo Safe", text: "Right-click a track Solo button, use its context menu, or run Toggle Solo Safe on Selected Tracks. A slashed Solo indicator marks a track that remains audible when other tracks are soloed. Solo Safe does not activate global solo and explicit Mute still wins. Enable it on required buses/returns as well; it does not make other source tracks audible. The setting supports Undo/Redo, project save/load, detached mixer synchronization and master rendering. Isolated stems retain their existing isolation policy." },
     {
       type: "p",
-      text: "Mixing happens in the track headers, the mixer panel docked below the arrangement, and automation lanes on the timeline. This page follows the signal from a channel strip through sends and buses to the master, then covers groups, snapshots, automation, and metering. Shortcuts are from the default OpenStudio keyboard profile; `Ctrl` is `Cmd` on macOS.",
+      text: "Build the balance on channel strips, send tracks to a shared effect and use automation to change the mix over time. Shortcuts here use the default OpenStudio profile. On macOS use `Cmd` for `Ctrl`. Check **Options → Keyboard, Mouse & Trackpad** for other profiles.",
     },
 
     { type: "h2", id: "mixer-panel", text: "The mixer panel" },
@@ -26,8 +24,9 @@ const doc: DocContent = {
     },
     {
       type: "p",
-      text: "Each strip shows, top to bottom: track name and colour, a group badge, an **FX** indicator with the effect count (click to open the chain), the sends section, the pan knob, the volume fader with a +12 to -inf dB scale and a gain staging readout, a peak meter updated at 10 Hz, the **S**, **M**, and **R** buttons, and a phase invert toggle. A channel strip EQ modal also exists.",
+      text: "Use **FX** to open the chain and the send controls to route signals. The strip also has pan, level, a peak meter, Solo, Mute, Record Arm and phase inversion. Right-click a strip or track header to open its menu. Navigate with the arrow keys and press Enter to choose.",
     },
+    { type: "p", text: "Resize the mixer by dragging its header grip. For keyboard adjustments, Tab to the grip and use the arrow keys, Home or End. The pop-out button gives the mixer its own window." },
     {
       type: "p",
       text: "The master strip controls the final output volume and pan, shows the master peak meter, and has its own FX chain. It includes master mute; it has no track solo or record arm buttons. **View → Show Master Track in TCP** also shows it in the track control panel.",
@@ -37,10 +36,11 @@ const doc: DocContent = {
     {
       type: "ul",
       items: [
-        "**Volume** runs from -60 dB to +12 dB. Drag the fader or the track header knob; double-click the fader to reset to 0 dB.",
+        "**Volume** — Drag a fader or double-click to reset to 0 dB. Click the dB readout to enter an exact level or `-inf` for silence. Enter or leaving the field commits. Escape cancels.",
         "**Pan** runs from L100 through C to R100 with the selected pan law; equal-power is the default.",
         "**Mute** silences the track output, including soloed and Solo Safe tracks. When any track is soloed, tracks that are neither soloed nor Solo Safe are silenced. Several tracks can be soloed at once.",
-        "Solo and mute can be linked across tracks through a track group.",
+        "To keep a return audible while soloing its source, right-click the return’s **Solo** button and enable **Solo Safe**. The slashed Solo indicator marks protected channels. Mute still wins.",
+        "Use **Toggle Solo Safe on Selected Tracks** for several buses or returns at once.",
       ],
     },
 
@@ -53,8 +53,8 @@ const doc: DocContent = {
       type: "ol",
       items: [
         "Create a bus with **Insert → New Bus/Group Track**.",
-        "On the source track, click the sends area of the channel strip or use its context menu, and pick the bus as the destination.",
-        "Set the send level (0.0 to 1.0). Send pan and phase are available per send.",
+        "On the source track, open the sends area and choose the bus as the destination.",
+        "Choose **Source channels** and set the send level, pan and phase. For a multi-output instrument, match the source pair to the instrument output you assigned.",
         "Choose **Pre-fader** (send level ignores the track fader) or **Post-fader** (send follows it).",
         "Add effects to the bus. Its output feeds the master.",
       ],
@@ -67,7 +67,7 @@ const doc: DocContent = {
     { type: "h2", id: "groups-vca-freeze", text: "Track groups, VCA faders, and freeze" },
     {
       type: "p",
-      text: "A track group links parameters so that moving one member moves them all. Select the tracks with `Ctrl+Click` or `Shift+Click`, right-click, and choose **Create Group from Selected**. The group gets a colour shown on headers and strips. Linked parameters are volume (relative offsets kept), pan, mute, solo, record arm, and FX bypass, adjustable in the group settings. Membership, removal, and deletion live in the channel strip context menu.",
+      text: "Select tracks, right-click and choose **Create Group from Selected**. In **File → Project Manager / Media Pool… → Groups**, edit the name, leader and members. Choose which controls to link, including volume, pan, mute, solo, record arm and FX bypass.",
     },
     {
       type: "p",
@@ -75,7 +75,7 @@ const doc: DocContent = {
     },
     {
       type: "p",
-      text: "Freezing renders a track's FX chain to a temporary audio file so the plugins stop using CPU. Right-click the track and choose **Freeze Track**; a frozen indicator appears on the header. **Unfreeze Track** restores live processing. Lua has `openstudio.freezeTrack` and `openstudio.unfreezeTrack`.",
+      text: "Stop the transport and finish recording before using **Freeze Track**. Freezing renders the track’s processing to a temporary file. **Unfreeze Track** brings the live plugins back. For an instrument sending extra output pairs to separate buses, render those destinations as stems instead of freezing the stereo track.",
     },
 
     { type: "h2", id: "snapshots-and-gain-staging", text: "Mixer snapshots and gain staging" },
@@ -101,6 +101,15 @@ const doc: DocContent = {
       type: "p",
       text: `Input FX are pre-fader, so fader automation does not affect them; track insert FX are also pre-fader. The master receives tracks and buses routed to it. Chains and plugins are covered in [Plugins & scanning](${SITE_PATHS.docs}/plugins-and-scanning).`,
     },
+    { type: "h3", text: "Layer instruments and split effects with FX Rack" },
+    { type: "ol", items: [
+      "Add **OpenStudio FX Rack** from the built-in list on a track, input or master chain. Choose **Serial** to process in order or **Parallel** to mix aligned branches.",
+      "For a keyboard split, use a MIDI or instrument track. Put two stock instruments in parallel branches and give them different note ranges. You can also split by velocity or MIDI channel.",
+      "Set gain and balance for each branch. Map an available control to one of eight macros and choose its range, direction and curve.",
+      "Stop playback and click **Apply rack** to commit the draft in one Undo step. Applying resets voices and tails. Closing the editor discards unapplied changes.",
+    ] },
+    { type: "p", text: "Use **Set** to adjust a macro live from 0 to 1, or **Automate** to create its envelope. **Export applied rack preset** writes an `.osrack` file with the applied settings and macro values. **Import rack preset** recalls them while stopped." },
+    { type: "p", text: "The rack accepts selected stock devices, including Basic Synth, Piano and Drums. Use the outer FX chain for third-party plugins, ARA and JSFX. Each rack supports up to 16 devices across five levels. Child MIDI output stays inside the rack." },
 
     { type: "h2", id: "automation", text: "Automation" },
     {
@@ -109,7 +118,7 @@ const doc: DocContent = {
     },
     {
       type: "p",
-      text: "OpenStudio supports track volume, pan, width, mute and trim; instrument/bus pre-FX controls; MIDI velocity, pitch bend, pressure and CC; send level/pan/mute; master volume/pan/mute/trim; and eligible input, track, instrument, master and monitor FX parameters. Open the envelope panel to select targets. Monitor FX affect listening only and are excluded from export. Testing of these automation and FX-drag behaviors was performed on Windows Debug.",
+      text: "Open the envelope panel on a track or the master and pick a control. You can automate mix levels, pan, width, mute, Trim, sends, MIDI controls and eligible plugin parameters. Monitor FX affect listening only and stay out of exports.",
     },
     {
       type: "shot",
@@ -140,15 +149,15 @@ const doc: DocContent = {
     },
     {
       type: "p",
-      text: "Use track R/W buttons and the envelope panel's Write selector. Write behavior is a project setting; track/master R/W gates remain independent. The Cubase keyboard profile uses `F6` for this panel, `Alt/Option+R` for all-track Read and `Alt/Option+W` for all-track Write. Master has separate R/W controls. **Options → Move Envelopes with Items** decides whether points follow a moved clip. Visible shows a lane independently of Read; Show last touched reveals the last eligible plugin control. Touch return supports immediate release or a 100 ms–5 s ramp to an existing continuous curve. Automation Safe protects a plugin's eligible parameters from recording while retaining Read playback. These settings and monitor FX state are saved with the project. A write pass is one undoable edit. Stop halts audio immediately, then allows open built-in editors up to 1.5 seconds to deliver their final queued edits. If an editor fails to finish, a warning asks you to check the last envelope value before saving.",
+      text: "Enable **Read** for playback and **Write** for capture on the intended track or master. The write behavior applies across the project. **Visible** shows a lane even with Read off. **Options → Move Envelopes with Items** controls whether points travel with a moved clip. A write pass makes one Undo step. If Stop reports an editor timeout, check the last envelope value before saving.",
     },
     {
       type: "p",
-      text: "Native VST3 editor changes, including isolated plugins, and eligible free-plugin controls feed the writer. The fallback instrument exposes 12 scalar/choice controls, and eligible JSFX numeric/choice sliders have stable host IDs; scripts report recordable edits with slider_automate(). CLAP values, gestures and flush are integrated and protocol-tested, but vendor CLAP editors remain unqualified. Parameter rescans refresh metadata and compatible JSFX/CLAP targets retain their lanes; removed or changed targets retain inert points for review. Isolated changes to parameter IDs, automation meaning or audio-bus layout require a worker reload; display-name changes within an unchanged contract refresh normally. Model/IR files, calibration, MIDI mapping, inactive banks and processing configuration remain excluded. VST3/CLAP Read uses SDK sample offsets where supported, including isolated VST3 transport. Output events retain SDK offsets when supplied; ordinary GUI edits use estimated native timestamps and other controls retain block/control-rate delivery. This does not make every mouse gesture sample accurate. Pitch Correct automation concerns its realtime FX; the graphical Pitch Editor modifies the clip's working audio copy.",
+      text: "Use **Show last touched** to reveal an eligible parameter you just moved. **Automation Safe** protects it from recording while allowing Read. Host automation depends on the controls exposed by each plugin. JSFX numeric and choice sliders need `slider_automate()` for script edits. Plugin file selectors, calibration and MIDI maps stay outside automation.",
     },
     {
       type: "p",
-      text: "AmpliTube 5 exposes sixteen assignable DAW parameter slots and bypass. Assign the desired amp or pedal knob in AmpliTube's Automation panel, then select its DAW slot in OpenStudio. Kontakt libraries likewise need host-automation assignments for controls they do not expose automatically; Komplete Kontrol supplies its mapped controls. The installed Kontakt 7/8 layouts exceed the Windows Separate process limits and are rejected in that mode; normal in-app host-parameter Read and JUCE gesture capture passed on empty instances in both FX chains. Loaded libraries and physical vendor-editor controls remain unqualified.",
+      text: "If a knob is missing, check the plugin’s host assignments. In AmpliTube 5, assign it to a DAW slot in the Automation panel and select that slot in OpenStudio. Kontakt libraries may need their own host assignments. Komplete Kontrol exposes its mapped controls.",
     },
     {
       type: "p",
@@ -156,7 +165,7 @@ const doc: DocContent = {
     },
     {
       type: "p",
-      text: "Eligible native and detached plugin-editor controls update a Punched or AutoJoined parameter even when ordinary Write is off; other parameters remain in Read. Stop retains the final queued built-in editor value after Read resumes. If a master/monitor edit cannot capture its resulting state for Undo, OpenStudio restores the previous chain, envelopes and Safe protection. Failed restoration blocks Save. Native FX changes requested during offline export or Freeze wait for the transaction while the window continues processing input. Physical vendor-control testing remains incomplete.",
+      text: "A touched control can update a Punch or AutoJoin pass even when ordinary Write is off. Other controls continue reading. The timing of gestures depends on the plugin. Some VST3 and CLAP controls provide sample offsets, while other values arrive once per audio block.",
     },
     {
       type: "p",
@@ -165,25 +174,26 @@ const doc: DocContent = {
     { type: "h3", text: "Realtime Trim" },
     {
       type: "p",
-      text: "Expand **Realtime Trim** in the track or master envelope panel. Select volume or a track send with **Trim target**. Its −60 to +12 dB offset preserves the base curve; send Trim multiplies the linear send level and also works pre-fader. Stopped changes adjust the saved manual offset. **Arm Trim** records separate Trim lanes while other envelopes remain in Read. Stop restores manual offsets and completes one undoable pass. **Freeze Trim**, while stopped with both lanes in Read, combines the curves and clears Trim. It retains separate curves when the result exceeds the range or point limit. Send coalescing preserves the curved product within 0.00001 linear gain. Choose **Coalesce Trim** while stopped: **Manually**, **After each pass** (merge at Stop within the pass's one Undo), or **On leaving Trim** (merge when disarming while stopped). Policy and manual offsets survive save/reopen; old projects default to manual and 0 dB send Trim.",
+      text: "Choose volume or a send under **Realtime Trim → Trim target**. Adjust the offset while stopped or enable **Arm Trim** to record it separately from the base curve. Stop ends the pass. With both lanes in Read, **Freeze Trim** combines them if the result fits the available range. **Coalesce Trim** can do this manually, after each pass or when leaving Trim.",
     },
     { type: "h3", text: "Audible Preview and Capture" },
     {
       type: "p",
-      text: "Select an eligible audio/FX lane, disarm Write/Trim and expand **Audible Preview & Capture**. **Audition selected envelope** holds a value independently of the curve; adjust Preview and add selected lanes on the same owner. **Capture values**, then stop, select a time range and **Commit captured range** for one undoable fill. **Cancel Preview** restores Read/manual values and retains capture; **Discard capture** clears it. During playback, **Punch Preview** writes only auditioned controls until Stop or **End Punch**, without changing the ordinary Write arm. Safe, Read, lock and target changes end an invalid Punch. It cannot begin during audio recording. One owner can preview up to 64 audio/FX controls; MIDI-controller targets are excluded. Closing, saving, snapshots and export restore auditioned values and finish an active Punch. The pass and its boundary commands share one Undo. Preview/capture are temporary.",
+      text: "Disarm Write and Trim. In **Audible Preview & Capture**, choose **Audition selected envelope** and adjust the value. Add more controls from the same track or master, then choose **Capture values**. While stopped, select a timeline range and choose **Commit captured range**. Use **Cancel Preview** to restore playback without losing the capture. **Discard capture** clears it.",
+    },
+    { type: "p", text: "To write only the controls you are auditioning, choose **Punch Preview** during playback, then **End Punch** or Stop. You cannot start a punch during audio recording. Closing Envelope Manager with the active Close Active Dialog binding (`Esc` by default) also releases Preview." },
+    {
+      type: "p",
+      text: "Open **Writing & AutoJoin** to extend an active pass with **Write to start** or **Write to end**. Enable **AutoJoin latched controls** while stopped. After a Latch, Touch-Latch or Punch pass, restart before its stop point to resume the held values there. Touch alone does not rejoin. A loop must include that point.",
     },
     {
       type: "p",
-      text: "Expand **Writing & AutoJoin** for **Write to start**, **Write to end** and **AutoJoin latched controls**. During transport, boundary commands fill only controls already writing, between the playhead and zero or the last project clip/envelope point. Enable AutoJoin while stopped: after a Latch/Touch-Latch or Punch pass, start before its actual stop point to read the curve until that point, then resume its held values at the native sample boundary. Touch does not rejoin. A touched pending control or changed curve/target/protection invalidates that entry. Playback and recording starts are supported; a loop must contain the join point. The enabled setting is saved, but remembered values are temporary. Up to 128 controls can rejoin. These workflows are implemented in this release. Cross-platform and physical vendor-control qualification remains pending.",
-    },
-    {
-      type: "p",
-      text: "Stopped knob edits are saved as plugin state. Removing an FX removes its lanes; undo restores the plugin, state, lanes and recording protection. Reordering retains lane ownership. Master/monitor FX use persistent instance identities. Their Undo/Redo suspends old envelope routes and resolves saved SDK identities against fresh parameter schemas before Read resumes. Changed controls retain inactive envelopes. Rollback resolves the current stage's SDK identities again before Read resumes. If plugin state or Automation Safe protection cannot be established during rollback, Save is blocked until the original project is reopened. Failed FX loads retain identities, saved state and inert lanes. Stop transport and retry after making the plugin available; successful restoration reattaches compatible targets as an undoable change. Incompatible targets remain unavailable. Saved track/input MIDI Learn controls follow their original FX when missing plugins compress the live chain; unavailable controls survive Save/reopen with their FX settings. Retry preserves CC assignments made while an FX was unavailable. New saves include host parameter identity and meaning where available; legacy mappings use their saved parameter index. Track/input FX, dedicated instruments and master/monitor Automation Safe controls save stable contracts, even without an envelope. Compatible parameter reordering preserves protection. Incompatible protected track/input effects remain unavailable; incompatible protected instruments or restored stages stop project restoration and block Save. Retry recovery preserves protection through Undo/Redo. MIDI Learn restoration verifies native readback. Failed snapshots or incomplete restoration stop saving over the previous project. Track-FX Undo/Redo waits for native operations in order and discards queued work from a replaced project. A CLAP request to clear host references archives old lanes and requires a new lane; Undo cannot reattach cleared references. Clear-all also removes matching MIDI Learn mappings. Rejected saved state is reported, and a missing plugin identity stops saving instead of shifting state onto another slot.",
+      text: "If a track or input FX is missing, restore the plugin, stop transport and retry. Compatible envelopes, MIDI Learn assignments and Safe protection reconnect. Changed controls stay unavailable for review. If restoration fails and Save is blocked, reopen the original project with the compatible plugin installed. For CLAP references explicitly cleared by the plugin, create a new lane.",
     },
 
     {
-      type: "callout", tone: "warn", label: "AmpliTube export qualification",
-      text: "October 6 Windows development checks corrected an exposed AmpliTube parameter resetting after export. Its first cold-instance guitar export still differs from later exports despite preserved controls. Repeated wet output for that installed plugin is not qualified; this is not a claim about every vendor plugin or preset.",
+      type: "callout", tone: "warn", label: "Check your first AmpliTube export",
+      text: "A first export on Windows with a newly loaded AmpliTube instance has differed from later renders with the same settings. Compare the first file with playback and a second export before delivery.",
     },
     { type: "h2", id: "metering", text: "Metering panels" },
     {

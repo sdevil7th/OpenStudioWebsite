@@ -2,31 +2,32 @@ import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
-  updated: "2026-09-16",
-  appReference: { commit: "7f59cff", channel: "development" },
+  updated: "2026-12-19",
+  appReference: { commit: "f0ad8a45c52e366ba91d34e003438bcc55b011d4", channel: "development" },
   blocks: [
     {
       type: "p",
-      text: "OpenStudio ships a Lua scripting engine with native bindings for tracks, transport, FX chains, sends, automation, audio analysis, freeze, and offline render. This page covers the editor, the namespace, a compact API reference, and examples. Project-editing scripts have the synchronization limits described below.",
+      text: "Use a Lua script to check a session’s tempo, print a plugin inventory or measure several audio files in one pass. The examples below use the built-in `openstudio` functions.",
     },
 
     { type: "h2", id: "the-script-editor", text: "The script editor" },
     {
       type: "p",
-      text: "Open **View → Script Editor**. The window has two panes: the editor on top, where you write Lua, and the console below, where output lands.",
+      text: "Open **View → Script Editor**. In a narrow window, choose **Scripts** to show the library. Select an entry in **My Scripts** to load it into the editor. Selecting a file in **Lua Files** runs it immediately, so review unfamiliar code before opening it there.",
     },
     {
       type: "ol",
       items: [
         "Type or paste a script into the editor pane.",
-        "Click **Run**. The script executes against the open project.",
+        "Click **Run**, or press `Ctrl+Enter` (`Cmd+Enter` on macOS) in the default OpenStudio profile. Check **Options → Keyboard, Mouse & Trackpad** for your active binding.",
         "Read results and errors in the console pane.",
         "Use `openstudio.print(...)` anywhere in the script to write your own messages to the console.",
+        "Click **Save** to add a named entry to **My Scripts**. Deleting a saved entry asks for confirmation.",
       ],
     },
     {
       type: "p",
-      text: "Scripts call the native audio engine directly. Track, clip, mixer, and automation edits are not synchronized back into the frontend project state or its undo history, so they may not appear in the UI or survive saving. Use the UI for persistent project edits; keep reusable analysis scripts as files on disk.",
+      text: "Scripts call the native engine directly. Track, clip, mixer and automation changes can be missing from the project window, Undo history and saved file. Test these commands in a disposable session. Make edits you want to keep in the regular project window.",
     },
 
     { type: "h2", id: "the-s13-namespace", text: "The OpenStudio namespace" },
@@ -42,7 +43,7 @@ const doc: DocContent = {
       type: "callout",
       tone: "note",
       label: "Scope of the API",
-      text: "These signatures were checked against the app scripting bindings at the revision shown above. This compact reference covers common DAW operations; the engine also exposes deferred callbacks and a separate `gfx` drawing API.",
+      text: "Pass explicit file paths to analysis and render functions. `openstudio.fileDialog()` raises an error. On Windows, use forward slashes in a Lua path or escape each backslash.",
     },
 
     { type: "h2", id: "a-first-script", text: "A first script" },
@@ -346,7 +347,7 @@ openstudio.print("Native tracks: " .. openstudio.getTrackCount())`,
       type: "table",
       head: ["Function", "Arguments", "Returns", "Description"],
       rows: [
-        ["`openstudio.scanForPlugins()`", "none", "none", "Trigger VST3 plugin scan"],
+        ["`openstudio.scanForPlugins()`", "none", "none", "Start a plugin scan"],
         ["`openstudio.getAvailablePlugins()`", "none", "`table`", "List all scanned plugins"],
       ],
     },
@@ -371,7 +372,7 @@ openstudio.print("Native tracks: " .. openstudio.getTrackCount())`,
     { type: "h2", id: "more-examples", text: "More examples" },
     {
       type: "p",
-      text: "Analysis functions take file paths, not track ids, so they work on any audio on disk. This script measures three files and prints integrated loudness and true peak for each. Adjust the paths for your OS.",
+      text: "To compare three audio files, replace the paths below with files on your computer. Each console line reports integrated loudness and true peak.",
     },
     {
       type: "code",
@@ -379,12 +380,14 @@ openstudio.print("Native tracks: " .. openstudio.getTrackCount())`,
       code: `local files = { "C:/audio/verse.wav", "C:/audio/chorus.wav", "C:/audio/bridge.wav" }
 for _, file in ipairs(files) do
     local stats = openstudio.measureLUFS(file)
-    openstudio.print(file .. ": " .. stats.integrated .. " LUFS, peak " .. stats.truePeak .. " dBTP")
+    if stats then
+        openstudio.print(file .. ": " .. stats.integrated .. " LUFS, peak " .. stats.truePeak .. " dBTP")
+    end
 end`,
     },
     {
       type: "p",
-      text: "Use returned values to inspect the engine without changing the project. For example, list the plugin names returned by the current scan:",
+      text: "Run a plugin scan first, then print the names returned by the current catalogue.",
     },
     {
       type: "code",
@@ -412,7 +415,7 @@ end`,
       type: "callout",
       tone: "note",
       label: "Other extension paths",
-      text: `Lua is one of two supported extension paths; the other is JSFX-style script effects (S13FX) that run inside an FX chain. A native extension SDK is listed under Exploring on the [roadmap](${SITE_PATHS.roadmap}), conditional on demand for a stable ABI.`,
+      text: `For a script that processes audio inside an FX chain, see [Plugins and scanning](${SITE_PATHS.docs}/plugins-and-scanning) for JSFX support.`,
     },
   ],
 };
