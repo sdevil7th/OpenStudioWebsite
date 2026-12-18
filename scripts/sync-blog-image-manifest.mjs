@@ -26,7 +26,7 @@ const blogPostSeoOverrides = {
     seoDescription:
       "Explore the work since OpenStudio 0.1.09, from vocal comping, MIDI grooves and FX Rack to music generation, video scoring, dubbing and render queues.",
     imageAlt:
-      "A vocalist in headphones listens back to a multitrack session in OpenStudio. A handwritten note below the laptop screen reads “keep breath”.",
+      "OpenStudio shows three vocal takes above guitar and bass tracks. A note beneath the screen reads “keep the breath”. Headphones rest beside the laptop.",
     keywords: ["OpenStudio", "music production", "vocal comping", "MIDI", "film scoring", "dubbing", "FX Rack"],
   },
   "a-diwali-gift-for-openstudio": {
