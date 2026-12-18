@@ -32,6 +32,7 @@ const doc: DocContent = {
     { type: "h3", text: "Transport" },
     {
       type: "table",
+      layout: "shortcuts",
       head: ["Action", "Windows / Linux", "macOS"],
       rows: [
         ["Play / Stop", "`Space`", "`Space`"],
@@ -57,6 +58,7 @@ const doc: DocContent = {
     { type: "h3", text: "File" },
     {
       type: "table",
+      layout: "shortcuts",
       head: ["Action", "Windows / Linux", "macOS"],
       rows: [
         ["New Project", "`Ctrl+N`", "`Cmd+N`"],
@@ -76,6 +78,7 @@ const doc: DocContent = {
     { type: "h3", text: "Edit" },
     {
       type: "table",
+      layout: "shortcuts",
       head: ["Action", "Windows / Linux", "macOS"],
       rows: [
         ["Undo", "`Ctrl+Z`", "`Cmd+Z`"],
@@ -102,6 +105,7 @@ const doc: DocContent = {
     { type: "h3", text: "Timeline clip commands" },
     {
       type: "table",
+      layout: "shortcuts",
       head: ["Action", "Windows / Linux", "macOS"],
       rows: [
         ["Join Selected MIDI Clips", "`Ctrl+J`", "`Cmd+J`"],
@@ -119,6 +123,7 @@ const doc: DocContent = {
     { type: "h3", text: "Tools" },
     {
       type: "table",
+      layout: "shortcuts",
       head: ["Tool", "Windows / Linux", "macOS"],
       rows: [
         ["Select Tool", "`V`", "`V`"],
@@ -131,6 +136,7 @@ const doc: DocContent = {
     { type: "h3", text: "Insert" },
     {
       type: "table",
+      layout: "shortcuts",
       head: ["Action", "Windows / Linux", "macOS"],
       rows: [
         ["New Audio Track", "`Ctrl+T`", "`Cmd+T`"],
@@ -147,6 +153,7 @@ const doc: DocContent = {
     { type: "h3", text: "View" },
     {
       type: "table",
+      layout: "shortcuts",
       head: ["Action", "Windows / Linux", "macOS"],
       rows: [
         ["Toggle Mixer", "`Ctrl+M`", "`Cmd+M`"],
@@ -177,6 +184,7 @@ const doc: DocContent = {
     { type: "h3", text: "Navigation" },
     {
       type: "table",
+      layout: "shortcuts",
       head: ["Action", "Windows / Linux", "macOS"],
       rows: [
         ["Next Transient", "`Tab`", "`Tab`"],
@@ -187,6 +195,7 @@ const doc: DocContent = {
     { type: "h3", text: "Options" },
     {
       type: "table",
+      layout: "shortcuts",
       head: ["Action", "Windows / Linux", "macOS"],
       rows: [
         ["Preferences", "`Ctrl+,`", "`Cmd+,`"],
@@ -197,6 +206,7 @@ const doc: DocContent = {
     { type: "h3", text: "MIDI" },
     {
       type: "table",
+      layout: "shortcuts",
       head: ["Action", "Windows / Linux", "macOS"],
       rows: [
         ["Quantize Notes Using Last Settings", "`Q`", "`Q`"],
