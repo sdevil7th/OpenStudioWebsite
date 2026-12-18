@@ -20,14 +20,14 @@ const dateFormatter = new Intl.DateTimeFormat("en", {
 });
 
 const blogPostSeoOverrides = {
-  "the-take-after-the-wedding": {
+  "whats-new-in-openstudio-since-0-1-09": {
     author: "Sourav Das",
     dateModified: "2026-12-19",
     seoDescription:
-      "Sourav shares wedding news and the story of two empty TD-17 recordings that shaped the next OpenStudio release, from monitoring to MIDI and dubbing.",
+      "Explore the work since OpenStudio 0.1.09, from vocal comping, MIDI grooves and FX Rack to music generation, video scoring, dubbing and render queues.",
     imageAlt:
-      "Illustration of a drummer wearing a gold wedding band, holding a worn stick over an electronic snare in a home studio.",
-    keywords: ["OpenStudio", "recording", "Roland TD-17", "MIDI", "input monitoring", "dubbing"],
+      "A recording studio with a vocal microphone and keyboard facing a multitrack arrangement and a film scene of a taxi at night.",
+    keywords: ["OpenStudio", "music production", "vocal comping", "MIDI", "film scoring", "dubbing", "FX Rack"],
   },
   "a-diwali-gift-for-openstudio": {
     author: "OpenStudio team",
