@@ -24,6 +24,16 @@ export default defineConfig({
           // Share the small SVG icon library instead of dozens of tiny network requests.
           if (normalizedId.includes("/node_modules/lucide-react/")) return "icons";
 
+          // These small helpers travel together. Leave route modules, article
+          // bodies, the full repository snapshot and artwork in their own chunks.
+          if (normalizedId.endsWith("/src/components/PageSeo.tsx") ||
+              normalizedId.endsWith("/src/hooks/useSpReveal.ts") ||
+              normalizedId.endsWith("/src/lib/structuredData.ts")) return "page-helpers";
+          if (normalizedId.endsWith("/src/hooks/useGithubSummary.ts") ||
+              normalizedId.endsWith("/shared/github-snapshot.ts")) return "github-stats";
+          if (normalizedId.endsWith("/src/data/blogCategories.ts") ||
+              normalizedId.endsWith("/src/hooks/useContentIntent.ts")) return "content-index";
+
           if (
             normalizedId.includes("/node_modules/react/") ||
             normalizedId.includes("/node_modules/react-dom/") ||

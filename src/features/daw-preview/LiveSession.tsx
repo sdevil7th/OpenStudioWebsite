@@ -1,4 +1,5 @@
-import { useRef } from "react";
+import { memo, useRef } from "react";
+import type { SessionState } from "./types";
 import { ArrangementLanes, arrangementHeight } from "./ArrangementLanes";
 import { BigClockLite } from "./BigClockLite";
 import { MixerPanelLite } from "./MixerPanelLite";
@@ -29,6 +30,24 @@ const LiveSession = ({ className, paused = false }: LiveSessionProps) => {
   const { width: stageWidth, scale } = useStageFit(outerRef, MIN_STAGE_WIDTH);
   const state = useSessionTimeline({ scope: outerRef, enabled: !paused });
 
+  return (
+    <StageFrame
+      className={className}
+      data={{ transport: state.transport }}
+      height={STAGE_HEIGHT}
+      label="OpenStudio session: the transport is playing, a fader is ridden and the vocal is soloed while meters move in the mixer."
+      outerRef={outerRef}
+      scale={scale}
+      width={stageWidth}
+    >
+      <SessionArtwork stageWidth={stageWidth} state={state} />
+    </StageFrame>
+  );
+};
+
+// On narrow screens only the frame scales. Keep the same session subtree
+// until the available lane width or the timeline state actually changes.
+const SessionArtwork = memo(function SessionArtwork({ stageWidth, state }: { stageWidth: number; state: SessionState }) {
   const lanes = TRACKS.map((track, index) => ({
     name: track.name,
     color: track.color,
@@ -44,15 +63,7 @@ const LiveSession = ({ className, paused = false }: LiveSessionProps) => {
   }));
 
   return (
-    <StageFrame
-      className={className}
-      data={{ transport: state.transport }}
-      height={STAGE_HEIGHT}
-      label="OpenStudio session: the transport is playing, a fader is ridden and the vocal is soloed while meters move in the mixer."
-      outerRef={outerRef}
-      scale={scale}
-      width={stageWidth}
-    >
+    <>
       <TransportLite
         transport={state.transport}
         loopEnabled={state.loop}
@@ -107,8 +118,8 @@ const LiveSession = ({ className, paused = false }: LiveSessionProps) => {
           };
         })}
       />
-    </StageFrame>
+    </>
   );
-};
+});
 
 export default LiveSession;

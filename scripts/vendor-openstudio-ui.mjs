@@ -187,6 +187,11 @@ const designAssetHref = (_assets: Record<string, string>, directory: "bodies" | 
         '}: {\n  initialStageSize?: { width: number; height: number };\n  sectionId: RackSectionId;\n  rackSizePercent: number;\n  parameters?: BuiltInParamDescriptor[];',
       ],
       ['const [stageRef, stageSize] = useElementSize<HTMLDivElement>();', 'const [stageRef, stageSize] = useElementSize<HTMLDivElement>(initialStageSize);'],
+      // Host dimensions are never read. Only the inner artboard needs measurement.
+      ['const [hostRef] = useElementSize<HTMLElement>();', 'const hostRef = useRef<HTMLElement>(null);'],
+      // Let the owning stage prioritize its hero over the signal-chain tiles.
+      ['function DesignAssetImage({', 'export const NAMDesignImagePriority = createContext<"auto" | "low">("auto");\n\nfunction DesignAssetImage({'],
+      ['loading="eager"', 'loading="eager"\n      {...{ fetchpriority: useContext(NAMDesignImagePriority) }}'],
       // The site scales the port with a CSS transform; getBoundingClientRect
       // would report the transformed box while layout runs in untransformed
       // pixels. Measure the layout size instead so both agree.
@@ -196,10 +201,10 @@ const designAssetHref = (_assets: Record<string, string>, directory: "bodies" | 
         width: Math.max(1, rect.width),
         height: Math.max(1, rect.height),
       });`,
-        `      setSize({
-        width: Math.max(1, node.offsetWidth),
-        height: Math.max(1, node.offsetHeight),
-      });`,
+        `      const width = node.offsetWidth;
+      const height = node.offsetHeight;
+      if (!width || !height) return;
+      setSize(previous => previous.width === width && previous.height === height ? previous : { width, height });`,
       ],
       [
         `const STUDIO_BACKDROP_URL = new URL(

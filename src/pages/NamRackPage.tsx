@@ -59,14 +59,17 @@ const RACK_BLOCKS = [
 
 const BLOG_SLUGS = ["building-openstudio-nam-rack", "build-guitar-tones-with-openstudio-nam-rack"];
 
-const NamRackPage = () => {
+const ReleaseMeta = () => {
   const platform = usePlatform();
   const release = useReleaseInfo();
-
-  useSpReveal();
-
   const size = platform ? formatBytes(release?.platforms[platform].size) : null;
   const meta = [release ? `v${release.version}` : null, size, "Windows · macOS · Linux"].filter(Boolean).join(" · ");
+  return <div className="sp-mono">{meta}</div>;
+};
+
+const NamRackPage = () => {
+  useSpReveal();
+
   const posts = BLOG_SLUGS.map((slug) => blogPosts.find((post) => post.slug === slug)).filter(
     (post): post is (typeof blogPosts)[number] => Boolean(post),
   );
@@ -94,7 +97,7 @@ const NamRackPage = () => {
               <DownloadCta />
               <ArrowLink to={docPath("nam-rack-setup")}>Set up your first tone</ArrowLink>
             </div>
-            <div className="sp-mono">{meta}</div>
+            <ReleaseMeta />
           </div>
           <Frame hero reveal="media-right">
             <LiveStage

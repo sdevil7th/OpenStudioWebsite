@@ -201,6 +201,7 @@ const buildRelease = fromGithubRelease(generatedLatestRelease, "build");
 let retryAfter = 0;
 let failures = 0;
 let releaseRequest: Promise<ReleaseInfo> | null = null;
+let checksumRequest: Promise<ReleaseInfo> | null = null;
 const readJson = async (url: string) => {
   const response = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(8000) });
   if (!response.ok || !(response.headers.get("content-type") ?? "").includes("json"))
@@ -208,41 +209,48 @@ const readJson = async (url: string) => {
   return response.json() as Promise<unknown>;
 };
 
-export const loadReleaseInfo = () => {
-  if (releaseRequest && retryAfter && Date.now() >= retryAfter) releaseRequest = null;
+export const loadReleaseInfo = (checksums = false) => {
+  if (retryAfter && Date.now() >= retryAfter) {
+    releaseRequest = null;
+    checksumRequest = null;
+  }
   if (!releaseRequest) {
     retryAfter = 0;
-    releaseRequest = Promise.all([
-      readJson("/github/latest-release.json")
-        .then(parseGithubRelease)
-        .catch(() => null),
+    releaseRequest = readJson("/github/latest-release.json")
+      .then(parseGithubRelease)
+      .catch(() => null)
+      .then((live) => {
+        if (!live) {
+          retryAfter = Date.now() + Math.min(300_000, 30_000 * 2 ** Math.min(failures++, 4));
+          return buildRelease;
+        }
+        failures = 0;
+        return fromGithubRelease(live, "github");
+      });
+  }
+  // Only Download displays digests. Reuse the shell's release even on later navigation.
+  if (!checksums) return releaseRequest;
+  if (!checksumRequest) {
+    checksumRequest = Promise.all([
+      releaseRequest,
       readJson(DOWNLOAD_PATHS.releaseMetadataLatest)
         .then(fromManifest)
         .catch(() => null),
-    ]).then(([live, manifest]) => {
-      // The offline value was fetched from GitHub during this build, never maintained by hand.
-      if (!live) {
-        retryAfter = Date.now() + Math.min(300_000, 30_000 * 2 ** Math.min(failures++, 4));
-      } else {
-        retryAfter = 0;
-        failures = 0;
-      }
-      return withManifestChecksums(live ? fromGithubRelease(live, "github") : buildRelease, manifest);
-    });
+    ]).then(([release, manifest]) => withManifestChecksums(release, manifest));
   }
-  return releaseRequest;
+  return checksumRequest;
 };
 
-export const useReleaseInfo = () => {
+export const useReleaseInfo = ({ checksums = false } = {}) => {
   const [release, setRelease] = useState<ReleaseInfo>(buildRelease);
   useEffect(() => {
     let active = true;
-    void loadReleaseInfo().then((info) => {
+    void loadReleaseInfo(checksums).then((info) => {
       if (active) setRelease(info);
     });
     return () => {
       active = false;
     };
-  }, []);
+  }, [checksums]);
   return release;
 };

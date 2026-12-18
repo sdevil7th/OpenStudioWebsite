@@ -2,7 +2,7 @@ import { useMemo, useRef } from "react";
 import { ChevronDown, Minus, Power, Square, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { DawButton } from "../DawButton";
-import { StageFrame, useStageScale } from "../stage/StageFrame";
+import { StageFrame } from "../stage/StageFrame";
 import type { StageProps } from "../stage/LiveStage";
 import { useStageTimeline } from "../stage/useStageTimeline";
 import { EQGraph } from "../vendor/ParametricGraph/EQGraph";
@@ -35,7 +35,6 @@ const formatFreq = (freq: number) => (freq >= 1000 ? `${(freq / 1000).toFixed(fr
 
 const PluginWindowStage = ({ priority, className }: StageProps) => {
   const outerRef = useRef<HTMLDivElement>(null);
-  const scale = useStageScale(outerRef, STAGE_WIDTH);
   const state = useStageTimeline(SPEC, { scope: outerRef, priority, startDelay: 0.6, fps: 24 });
   const sliders = useMemo(() => toSliders(state.bands, state.bypass), [state.bands, state.bypass]);
   const active = state.bands.filter((band) => band.enabled);
@@ -47,7 +46,6 @@ const PluginWindowStage = ({ priority, className }: StageProps) => {
       height={STAGE_HEIGHT}
       label="OpenStudio EQ hosted in its own window: a band is swept up to 1.2 kHz, boosted and narrowed, the plugin is bypassed and compared A/B."
       outerRef={outerRef}
-      scale={scale}
       width={STAGE_WIDTH}
     >
       {/* Native plugin window title bar */}

@@ -12,15 +12,17 @@ import type { DocContent, DocMeta } from "@/features/docs/types";
 import { formatDate } from "@/lib/format";
 import { Kicker } from "@/components/ui/primitives";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { useDocSidebar } from "@/hooks/useDocSidebar";
 import { useSpReveal } from "@/hooks/useSpReveal";
 
 const DocSidebar = ({ current, content }: { current: DocMeta; content: DocContent | null }) => {
   const sidebarExpanded = !useMediaQuery("(max-width: 900px)");
+  const { sidebar, activeSection } = useDocSidebar(content, sidebarExpanded);
   const headings =
     content?.blocks.filter((block): block is Extract<typeof block, { type: "h2" }> => block.type === "h2") ?? [];
 
   return (
-    <aside className="sp-docs-sidebar" data-sp-reveal="rise">
+    <aside ref={sidebar} className="sp-docs-sidebar" data-sp-reveal="rise">
       <details className="sp-docs-group" open={sidebarExpanded || undefined}>
         <summary className="sp-docs-group__summary">
           <Kicker>Documentation</Kicker>
@@ -52,7 +54,12 @@ const DocSidebar = ({ current, content }: { current: DocMeta; content: DocConten
           </summary>
           <div className="sp-docs-group__body sp-docs-toc">
             {headings.map((heading) => (
-              <a key={heading.id} className="sp-docs-toc__link" href={`#${heading.id}`}>
+              <a
+                key={heading.id}
+                aria-current={heading.id === activeSection ? "location" : undefined}
+                className="sp-docs-toc__link"
+                href={`#${heading.id}`}
+              >
                 {heading.text}
               </a>
             ))}

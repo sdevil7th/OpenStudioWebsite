@@ -2,16 +2,26 @@ import { categoryOf } from "@/data/blogCategories";
 import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { Book } from "lucide-react";
 import PageSeo from "@/components/PageSeo";
-import { blogPosts, getBlogIndexJsonLd } from "@/data/blogs";
+import { blogPosts, getBlogIndexJsonLd, getBlogPostBySlug } from "@/data/blogs";
+import { preloadBlogPostContent } from "@/data/blogContent";
+import { useContentIntent } from "@/hooks/useContentIntent";
 import { SITE_PATHS, blogPostPath } from "@/constants/routes";
 import { formatDate } from "@/lib/format";
 import { ArrowLink, Eyebrow } from "@/components/ui/primitives";
 import { useSpReveal } from "@/hooks/useSpReveal";
 
+const warmPost = (path: string) => {
+  const post = getBlogPostBySlug(path.split("/").pop());
+  if (!post || path !== blogPostPath(post.slug)) return;
+  void import("@/pages/BlogPostPage").catch(() => undefined);
+  preloadBlogPostContent(post);
+};
+
 const BlogPage = () => {
   const [featured, ...rest] = blogPosts;
 
   useSpReveal();
+  useContentIntent(warmPost);
 
   return (
     <>

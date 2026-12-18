@@ -27,6 +27,13 @@
       href="/assets/openstudio/fonts/google/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2"
     />
     <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/assets/openstudio/fonts/google/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2"
+    />
+    <link
       rel="stylesheet"
       href="/assets/openstudio/fonts/google-fonts-20260915.css"
       data-openstudio-fonts="true"
@@ -42,6 +49,12 @@
       }
 
       html[data-openstudio-immediate-content] #openstudio-instant-loader {
+        display: none;
+      }
+
+      /* Avoid laying out the fallback while the HTML is streaming behind
+         the loader. The bootstrap moves it out of #root before recovery. */
+      html.js:not([data-openstudio-immediate-content]) #root > [data-static-route-content] {
         display: none;
       }
 

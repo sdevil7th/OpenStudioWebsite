@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { Eraser, MousePointer2, Pencil } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { DawButton } from "../DawButton";
-import { StageFrame, useStageScale } from "../stage/StageFrame";
+import { StageFrame } from "../stage/StageFrame";
 import type { StageProps } from "../stage/LiveStage";
 import { useStageTimeline } from "../stage/useStageTimeline";
 import { TransportLite } from "../TransportLite";
@@ -31,7 +31,6 @@ const rowY = (row: number) => GRID_HEIGHT - (row + 1) * ROW_HEIGHT;
 
 const PianoRollStage = ({ priority, className }: StageProps) => {
   const outerRef = useRef<HTMLDivElement>(null);
-  const scale = useStageScale(outerRef, STAGE_WIDTH);
   const state = useStageTimeline(SPEC, { scope: outerRef, priority, startDelay: 0.6 });
   const playheadX = state.beat * BEAT_WIDTH;
 
@@ -42,7 +41,6 @@ const PianoRollStage = ({ priority, className }: StageProps) => {
       height={STAGE_HEIGHT}
       label="OpenStudio piano roll: a two-bar Rhodes part plays back, a late note is nudged and quantized to the grid, and velocities are raised."
       outerRef={outerRef}
-      scale={scale}
       width={STAGE_WIDTH}
     >
       <TransportLite loopEnabled={state.loop} snapEnabled transport={state.transport} />
