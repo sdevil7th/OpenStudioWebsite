@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { MixerPanelLite } from "../MixerPanelLite";
-import { StageFrame, useStageScale } from "../stage/StageFrame";
+import { StageFrame } from "../stage/StageFrame";
 import type { StageProps } from "../stage/LiveStage";
 import { useStageTimeline } from "../stage/useStageTimeline";
 import { TransportLite } from "../TransportLite";
@@ -12,7 +12,6 @@ const TRANSPORT_HEIGHT = 40;
 
 const MixerStage = ({ priority, className }: StageProps) => {
   const outerRef = useRef<HTMLDivElement>(null);
-  const scale = useStageScale(outerRef, STAGE_WIDTH);
   const state = useStageTimeline(SPEC, { scope: outerRef, priority, startDelay: 0.6 });
 
   return (
@@ -22,7 +21,6 @@ const MixerStage = ({ priority, className }: StageProps) => {
       height={STAGE_HEIGHT}
       label="OpenStudio mixer: meters run on six strips, a fader is ridden, a track is muted and another soloed, a snapshot is recalled."
       outerRef={outerRef}
-      scale={scale}
       width={STAGE_WIDTH}
     >
       <TransportLite loopEnabled={false} snapEnabled transport={state.transport} />

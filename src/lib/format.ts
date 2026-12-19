@@ -68,3 +68,6 @@ export const abbreviateDigest = (digest: string | undefined | null) => {
 
   return digest.length > 16 ? `${digest.slice(0, 8)}…${digest.slice(-6)}` : digest;
 };
+
+export const formatStatsTime = (iso: string) =>
+  `${formatDate(iso)}, ${new Date(iso).toISOString().slice(11, 16)} UTC`;

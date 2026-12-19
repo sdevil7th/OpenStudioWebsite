@@ -1,8 +1,8 @@
 import { useMemo, useRef } from "react";
-import { StageFrame, useStageScale } from "../stage/StageFrame";
+import { StageFrame } from "../stage/StageFrame";
 import type { StageProps } from "../stage/LiveStage";
 import { useStageTimeline } from "../stage/useStageTimeline";
-import { NAMRackDesignPort } from "../vendor/NAMRackDesignPort";
+import { NAMDesignImagePriority, NAMRackDesignPort } from "../vendor/NAMRackDesignPort";
 import { LIBRARY, RIG, RUNTIME, withValues } from "./namRackProps";
 import { parseVariant, specFor } from "./namRackScript";
 
@@ -35,7 +35,6 @@ const LABELS = {
  */
 const NamRackStage = ({ variant, priority, className }: StageProps) => {
   const outerRef = useRef<HTMLDivElement>(null);
-  const scale = useStageScale(outerRef, STAGE_WIDTH);
   const parsed = useMemo(() => parseVariant(variant), [variant]);
   const spec = useMemo(() => specFor(parsed), [parsed]);
   const state = useStageTimeline(spec, {
@@ -60,29 +59,30 @@ const NamRackStage = ({ variant, priority, className }: StageProps) => {
       height={STAGE_HEIGHT}
       label={label}
       outerRef={outerRef}
-      scale={scale}
       width={STAGE_WIDTH}
     >
       <div className="daw-nam-stage" data-crop={crop}>
-        <NAMRackDesignPort
-          initialStageSize={crop ? HARDWARE_CANVAS : TOUR_CANVAS}
-          compareSlot={state.compareSlot}
-          libraryItems={LIBRARY}
-          onCycleSize={noop}
-          onEnterSection={noop}
-          onMaxSize={noop}
-          onOpenAdvancedStage={noop}
-          onOpenLibrary={noop}
-          onOpenTuner={noop}
-          onSaveTone={noop}
-          parameters={parameters}
-          rackSizePercent={crop ? 220 : 140}
-          rig={RIG}
-          runtime={runtime}
-          sectionId={state.section}
-          tuner={state.tuner}
-          tunerOpen={state.tunerOpen}
-        />
+        <NAMDesignImagePriority.Provider value={priority ? "auto" : "low"}>
+          <NAMRackDesignPort
+            initialStageSize={crop ? HARDWARE_CANVAS : TOUR_CANVAS}
+            compareSlot={state.compareSlot}
+            libraryItems={LIBRARY}
+            onCycleSize={noop}
+            onEnterSection={noop}
+            onMaxSize={noop}
+            onOpenAdvancedStage={noop}
+            onOpenLibrary={noop}
+            onOpenTuner={noop}
+            onSaveTone={noop}
+            parameters={parameters}
+            rackSizePercent={crop ? 220 : 140}
+            rig={RIG}
+            runtime={runtime}
+            sectionId={state.section}
+            tuner={state.tuner}
+            tunerOpen={state.tunerOpen}
+          />
+        </NAMDesignImagePriority.Provider>
       </div>
     </StageFrame>
   );
