@@ -1610,6 +1610,50 @@
   font-weight: 600;
 }
 
+.sp-doc-key-platform {
+  display: none;
+}
+
+@media (max-width: 559px) {
+  /* Keep the platform headings available to screen readers as the two
+     bindings move below their action name on narrow screens. */
+  .sp-doc-table[data-layout="shortcuts"] thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .sp-doc-table[data-layout="shortcuts"] tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--sp-hairline);
+    row-gap: 6px;
+    column-gap: 12px;
+    padding: 12px 14px;
+  }
+
+  .sp-doc-table[data-layout="shortcuts"] td {
+    border: 0;
+    min-width: 0;
+    padding: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .sp-doc-table[data-layout="shortcuts"] td:first-child {
+    grid-column: 1 / -1;
+    font-size: 14px;
+  }
+
+  .sp-doc-key-platform {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--sp-mono-muted);
+    font: 500 11px/1.5 "JetBrains Mono", monospace;
+  }
+}
+
 .sp-doc-code {
   background: var(--sp-frame);
   color: #cfd8e6;

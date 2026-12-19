@@ -1,26 +1,22 @@
-import { REPO, SHOTS } from "@/data/siteContent";
+import { SHOTS } from "@/data/siteContent";
 import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
-  updated: "2026-10-04",
-  appReference: { commit: "52cbd7c", channel: "development" },
+  updated: "2026-12-19",
+  appReference: { commit: "f0ad8a45c52e366ba91d34e003438bcc55b011d4", channel: "development" },
   blocks: [
     {
       type: "p",
-      text: `OpenStudio has two ways to fix pitch. The graphical **Pitch Editor** analyses a monophonic audio clip, shows its notes, and lets you reshape them before an offline correction is rendered back into the clip. The built-in real-time pitch corrector is an FX-chain effect for live or immediate corrective work. This page covers both and was checked against the app’s editor and correction code. The [upstream feature list](${REPO.implementedFeatures}) provides additional background.`,
+      text: "For a recorded vocal or solo instrument, use **Edit Pitch** to adjust individual notes. While tracking, add **OpenStudio Pitch Correct** as an effect to hear correction in real time. Check which path you are hearing before comparing takes.",
     },
 
-    {
-      type: "p",
-      text: "The detached-window behavior described here is development work from September 29 on app commit 52cbd7c plus uncommitted changes. It is not a claim about the current downloadable release or untested platforms.",
-    },
-    { type: "p", text: "In the October 4 development checkout, the Pitch Correct plugin opens this existing Edit Pitch session for a chosen eligible audio clip. It checks for active realtime correction along the playback route without silently bypassing effects. The compatible realtime processor offers Legacy Humanize and opt-in Sustained notes; graphical Apply remains a separate operation." },
     { type: "h2", id: "what-it-is", text: "What the Pitch Editor is" },
     {
       type: "p",
-      text: "Open the Pitch Editor for a selected audio clip. Use **Detach** to open its native window, **Focus** to bring it forward, or **Dock** to return it to the main window. Notes, selection, history and pitch zoom survive docking. Closing the native window retains committed edits for reopening the same clip. Pitch scrolling and zoom are independent of the arrangement, and committed edits share the project Undo history. The clip is analysed with a monophonic YIN pitch tracker and segmented into notes. Each note appears as a blob on a piano grid, with the detected pitch contour drawn through it, so you can see at a glance which notes sit on a grid line and which drift sharp or flat. The view zooms and scrolls so a long phrase and a single note are both workable.",
+      text: "Select an audio clip on the timeline and press `P` in the default OpenStudio keyboard profile. The editor shows each detected note on a piano grid, with its pitch contour drawn through it. Zoom in to inspect slides and vibrato. The arrangement keeps its own zoom and scroll position.",
     },
+    { type: "p", text: "Choose **Detach** to work in a separate window, **Focus** to bring it forward or **Dock** to return. Your notes, selection and history travel with the editor. Closing the window keeps committed edits on the clip." },
     {
       type: "shot",
       src: SHOTS.pitchEditor,
@@ -36,7 +32,7 @@ const doc: DocContent = {
     { type: "h2", id: "tools", text: "The tools" },
     {
       type: "p",
-      text: "Six tools cover note selection and movement, contour edits, and splitting.",
+      text: "With the Pitch Editor focused, the default OpenStudio profile uses `V` for Select and `2` through `6` for the remaining tools in the order below.",
     },
     {
       type: "table",
@@ -55,7 +51,7 @@ const doc: DocContent = {
     },
     {
       type: "p",
-      text: "Undo and redo cover every edit in the editor, and the editor keeps an A/B comparison state so you can flip between the analysed original and your edited version by ear as you edit. Keyboard bindings for the editor have their own **Pitch Editor** scope in **Help → Keyboard, Mouse & Trackpad**, so a key that works on the timeline may do something else here.",
+      text: "Use Up or Down to move selected notes by one semitone, or hold Shift for 10-cent steps. `Q` corrects selected notes to scale. `Ctrl+J` merges selected notes (`Cmd+J` on macOS). Check **Help → Keyboard, Mouse & Trackpad** for your current Pitch Editor bindings. Committed edits share the project’s Undo history.",
     },
 
     { type: "h2", id: "snapping", text: "Scale, key, and snapping" },
@@ -73,7 +69,7 @@ const doc: DocContent = {
     { type: "h2", id: "preview-and-render", text: "Preview, HQ render, and apply" },
     {
       type: "p",
-      text: "While you edit, the editor previews the corrected result so you can hear an edit without a full render; scrub preview lets you hear a position under the cursor. Preview is the quick path. For an accurate check, the editor renders in HQ, either a single note or the full clip, and shows which state it is in so you know whether you are hearing the preview engine or the render.",
+      text: "Scrub a phrase to preview your changes. After you finish an edit, OpenStudio schedules the correction render automatically. Watch the status before judging the result on the timeline.",
     },
     {
       type: "ol",
@@ -81,23 +77,26 @@ const doc: DocContent = {
         "Analyse the clip and confirm the notes are segmented the way you expect. Use Split where two notes were merged.",
         "Choose a key and scale, or accept the detected one, and run the correct-pitch macro if the take needs broad tidying.",
         "Adjust individual notes with the Select, Drift, Vibrato, and Trans tools, previewing as you go.",
-        "Compare against the original with A/B at a matched level.",
-        "Wait for the automatic correction render to finish, then audition the updated clip on the timeline.",
+        "Wait for the render to finish. **A** plays the last confirmed correction and **B** auditions the original. Compare at the same listening level, then return to A to keep editing.",
       ],
     },
     {
       type: "p",
-      text: "Edits schedule correction automatically; there is no separate Apply button in this editor. Watch the status message while preview and HQ renders update the clip.",
+      text: "If the render stops or fails, the last confirmed file stays in playback. Choose **Reapply saved pitch edits** to try again. Reopening the editor restores the saved notes without starting another render.",
     },
+    { type: "h2", id: "recall-and-restore", text: "Save, recall and restore original audio" },
+    { type: "p", text: "Save the project to retain committed notes, curves, analysis coverage and the scale/snap settings used at commit time. Unfinished drags are excluded. Reopening restores accepted notes immediately and refreshes the original contour without replacing edits. Retry pitch analysis is available after analysis failure. Saved pending edits may still need rendering before playback contains them." },
+    { type: "p", text: "Restore original audio returns to the pre-correction file and its original trim offset, removing this clip’s saved pitch edits in one project Undo step. Undo brings back the prior corrected file and notes; Redo restores the original again. The audio engine must confirm each switch. Missing files retain the history position and show an error. Source files and prior correction outputs are retained." },
+    { type: "p", text: "Moving a clip preserves relative edits. Source, trim, duration, take and transform changes invalidate the saved source window; undo that change or restore original before editing again. Render/glue reversed, stretched or transposed clips first. Valid edit identities follow relinking and portable media collection; already-stale ones stay stale. External source-file overwrites at the same path are not content-hashed. Sessions are bounded to 4,096 notes and 2 MiB per clip. Correction stays monophonic and pitch-only; this workflow does not add denoise, de-click, de-clip or spectral repair." },
 
     { type: "h2", id: "real-time-corrector", text: "The real-time pitch corrector" },
     {
       type: "p",
-      text: `For live use, or when you want correction to follow whatever is on the track without rendering, add the built-in real-time pitch corrector to the track's FX chain like any other built-in effect (click **FX** on the track header, then add it from the built-in list). It works in the auto-tune style: the incoming signal is tracked and pulled toward the nearest scale note as it plays. It has the same bypass, preset, and chain-order behaviour as the other built-in effects described in [Mixing & routing](${SITE_PATHS.docs}/mixing-and-routing).`,
+      text: "Click **FX** on the track header and add **OpenStudio Pitch Correct**. Choose **Open realtime controls** to set key, scale and Retune. Clicking the slot name instead opens the graphical editor for a recorded clip.",
     },
     {
       type: "p",
-      text: "Use the corrector when you need a result now or the vocal is still being tracked. Use the Pitch Editor when the performance is the final take and you want to decide each note yourself.",
+      text: "Try **Sustained notes** on longer phrases or keep **Legacy Humanize** for earlier sessions. You can also open **Edit Pitch** from the plugin. If another correction is active on the playback route, review it before printing a second correction. The editor leaves your FX switches alone.",
     },
 
     { type: "h2", id: "limits", text: "What it does not do yet" },
@@ -105,7 +104,7 @@ const doc: DocContent = {
       type: "callout",
       tone: "warn",
       label: "Monophonic only",
-      text: "The Pitch Editor's correction path is monophonic: one voice at a time. Polyphonic pitch detection and MIDI extraction exist through Basic Pitch, but polyphonic pitch correction and solo-note resynthesis are not shipped; the upstream feature list marks that component as still stub-like. Chords, double-tracked vocals, and full mixes are outside its scope.",
+      text: "Work on one voice at a time. Chords, doubled vocals and full mixes can confuse the detector. Stereo clips use a mono sum for analysis and retain separate channels in the corrected audio. Graphical correction changes pitch only. Formant and polyphonic editing are unavailable.",
     },
     {
       type: "p",
@@ -113,7 +112,7 @@ const doc: DocContent = {
     },
     {
       type: "p",
-      text: "Upstream is explicit that pitch, formant, and correction quality are judged by listening, not automated diagnostics. Audition the exact build on your material and report artefacts with a short clip attached.",
+      text: "Listen to the whole phrase, especially quiet consonants, note transitions and the ends of held notes. A straight contour can still sound wrong in context.",
     },
   ],
 };

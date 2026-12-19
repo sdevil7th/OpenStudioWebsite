@@ -3,23 +3,10 @@ import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
-  updated: "2026-11-08",
-  appReference: { commit: "ecb2a1f70fb084f43ecb71ff70054ba2e5e0f8a2", channel: "release", version: "0.1.09" },
+  updated: "2026-12-19",
+  appReference: { commit: "f0ad8a45c52e366ba91d34e003438bcc55b011d4", channel: "development" },
   blocks: [
-    {"type": "callout", "tone": "note", "label": "Gesture feedback and cancellation in 0.1.09", "text": "The blue range is a Time selection, with visible start/end/duration and Select clips inside, Set loop and Clear controls. In the OpenStudio Windows mouse profile, Ctrl+drag on empty space creates it, Ctrl+click toggles clip selection, Ctrl+drag on a clip copies, and Ctrl+Shift+drag slips content. Profile overrides still apply. Copy/Slip feedback appears during the gesture; a persistent MIDI Source offset label describes retained source content after the gesture. Cancel, closing the tempo dialog or changing its target also cancels obsolete native analysis; it no longer shares the interactive waveform queue. Project-rate copies recheck the target rate before publication, and every active copy has a named cancel control."},
-    { type: "callout", tone: "note", label: "Live recording waveforms in 0.1.09", text: "Recording waveforms continue refreshing during scrolling, modifier zoom and held ruler gestures. Newly revealed areas may briefly use an earlier preview while current detail arrives. Holding the ruler keeps automatic following paused until the gesture ends. This display improvement does not establish glitch-free hardware recording or electrical alignment." },
-    { type: "callout", tone: "note", label: "Linked crossfades and muted sources in 0.1.09", text: "An existing crossfade can be edited or removed from any member, including a split fragment. Reapplying replaces the affected linked layers together; the editor lists additional partners before applying. Manual fades and gain envelopes remain active. Copied crossfades have independent groups. Project-rate copies, tempo detection and explicit source audition also work while a clip is muted, without unmuting its timeline playback. These editing changes do not establish hardware recording performance or universal tempo accuracy." },
-    { type: "callout", tone: "note", label: "Reliable clip editing and tempo analysis in 0.1.09", text: "Completed audio waveforms now use exact source timing at fractional zoom and retain real cached peaks while zooming. Clip trims stop at mouse release even if the audio engine is still synchronizing. Dropping moved clips on a divider creates compatible tracks there with one Undo; mixed/multiple source rows retain one destination row per source row in source order. Dropping MIDI over audio creates a MIDI track below. New imported tracks follow the source mono/stereo layout; existing target-track layouts stay unchanged. Select overlapping audio clips on one track and use Crossfade Selected Audio Clips (Shift+X in the OpenStudio timeline profile); Edit Selected Crossfade opens the curve controls. Clips remain separate. Contained, nested, coincident and multiple overlaps use editable ownership handoffs with independent gain layers; manual fades and gain envelopes remain active. Detect Tempo in either clip context menu analyzes without changing the project. Alternatively, select one clip, open Help > Command Palette, search for tempo, and run Detect Selected Clip Tempo. Audio compares up to three audible sections with at most 60 seconds of spectral work in total; MIDI uses retained tempo metadata or repeated note grids. Choose a steady range, inspect pulse evidence and half/double/triplet candidates, then audition dry clip audio with a click before Apply Project Tempo. Four/eight-second previews have independent start, phase and accent grouping; MIDI uses simple note guide tones, not the track instrument. Preview uses the WebView/system output, which can differ from the native/ASIO device. Source only lets you tap along; manual beat-interval counting remains available when detection is uncertain. Stop/Close/blur or changing clips cancels preview without moving transport or writing source audio. Automatic downbeat and universal tempo accuracy are not claimed. Applying changes base BPM with Undo and leaves absolute clip positions and tempo markers intact." },
-    { type: "callout", tone: "note", label: "Record, ruler and group copying", text: "OpenStudio defaults use R for Record, with Ctrl/Cmd+R and numpad * retained as aliases. Press Record again to finish. The same transport command covers armed audio, MIDI and instrument tracks and the selected record/loop mode. 1 or Home seeks to absolute project time zero and reveals the beginning. Plain horizontal ruler dragging sets the project/loop range; Shift-drag sets or extends the separate edit selection. Plain vertical ruler dragging changes time zoom (up out, down in), subject to explicit profile/custom actions. Group duplication and drag-copy preserve the whole selected arrangement. Vendor profiles and custom bindings can differ." },
-    { type: "callout", tone: "note", label: "Click-only metronome shortcut", text: "Ctrl+Shift+Space on Windows/Linux or Cmd+Shift+Space on macOS mirrors Play click only / Stop click only, with Metronome Settings open or closed. All 19 built-in keyboard profiles include it; custom overrides can reassign or disable it. The shortcut changes standalone practice only, leaving transport, recording and Enable unchanged. If Enable is on, the click can still follow playback or recording after Stop click only. Plain Space retains transport start/stop." },
-    { type: "callout", tone: "note", label: "Metronome click sounds", text: "Click sounds in Metronome Settings starts collapsed. Regular and Accent independently offer Electronic (original), Woodblock, 808-style cowbell and Mechanical tick, or a custom WAV/AIFF/FLAC/Ogg. The cowbell is an electronic drum-machine sound with a stronger same-pitch accent; use a custom sample for an acoustic cowbell. Play click only auditions the pair. Custom imports inspect the first two seconds, remove DC, select the strongest mono channel, align the first sharp attack peak, match peak level and fade to at most 100 ms. Silent, clipped, invalid, slow-attack and detectable multiple-hit samples are rejected while keeping the previous choice. Automatic detection is limited; audition complex or noisy sources. Prepared copies are saved locally and selections survive project save/load. Include those prepared files when transferring projects; missing copies warn and fall back to the original sound. Regenerate existing rendered click tracks after changing sounds." },
-    { type: "callout", tone: "note", label: "Playhead at high zoom", text: "The ruler marker and vertical playhead line use the same current zoom and scroll values and refresh after zoom or resize, including while transport is stopped. This corrects an intermittent disappearance when the playhead remains inside the visible time range at high zoom." },
-    { type: "callout", tone: "note", label: "Clip click and drag", text: "Clicking a recorded, imported, or MIDI clip preserves its exact placement and trim boundaries, including off-grid clips. Pointer movement below four screen pixels counts as a click. Snapping begins when a drag activates; a click creates no move, trim, copy, or undo entry. The shared timeline handler also uses the main canvas origin when the internal ruler is visible, and Escape cancels an active clip drag before deselection handling." },
-    { type: "callout", tone: "note", label: "Import and timed practice", text: "File > Import > Audio... (Ctrl+I) and MIDI... (Ctrl+Alt+I) open filtered native multi-file choosers. Insert > Media file... accepts either. One file uses a compatible selected track; otherwise imports create tracks at the captured edit cursor. Multiple files use separate tracks and one undo entry per file; MIDI currently merges source tracks into one clip per file. Source audio remains referenced in place. These are OpenStudio-profile defaults (Audio: Cmd+I and MIDI: Cmd+Ctrl+I on macOS); other profiles/custom bindings differ. Metronome Settings now offers Countdown in seconds or Stopwatch at project tempo, Pause/Resume and Reset. Closing the dialog keeps practice running; Play/Record or device loss interrupts it. The timer never stops recording." },
-    {
-      type: "p",
-      text: `Audio recording from input to comped take, then the timeline tools in the order you are likely to reach for them. MIDI has [its own page](${SITE_PATHS.docs}/midi-and-piano-roll). Shortcuts are the OpenStudio default keyboard profile; \`Primary\` (and the \`Ctrl\` below) is \`Ctrl\` on Windows and Linux and \`Cmd\` on macOS.`,
-    },
+    { type: "p", text: `Start with a short test take. Check the signal from each input, listen back and make sure you can hear the same detail you played. For controllers, see [MIDI & piano roll](${SITE_PATHS.docs}/midi-and-piano-roll). The [keyboard and mouse defaults](${SITE_PATHS.docs}/keyboard-shortcuts) here use the OpenStudio profile. Primary means Ctrl on Windows and Linux or Cmd on macOS. Use Cmd for Ctrl unless both platforms are listed.` },
 
     { type: "h2", id: "inputs-arming-monitoring", text: "Inputs, arming, and monitoring" },
     {
@@ -27,31 +14,39 @@ const doc: DocContent = {
       items: [
         "Confirm the device in **View → Audio Settings…**. Its channels are what the track input dropdown offers.",
         "On each track, pick the input in the track header and choose **Stereo** (a channel pair) or **Mono** (one channel).",
-        "Click the red **Record Arm** circle, or press `Ctrl+Shift+R` with track controls or the mixer focused to arm/disarm selected tracks. The transport's Record button stays disabled until at least one track is armed; arm several to record them together.",
-        "Toggle **Monitor** to hear the live input through the track's input FX and track FX, at a delay set by your buffer size.",
+        "Before arming a microphone, use headphones with the speakers off or mute its track to avoid feedback. Muting an audio track also silences its existing clips. Dry recording continues.",
+        "Click the red **Record Arm** circle, or press `Ctrl+Shift+R` with track controls or the mixer focused to arm or disarm selected tracks. Arm several to record them together. By default, arming an audio track lets you hear its input through the effects and mixer while stopped, playing or recording.",
+        "In Automatic, click **Monitor** while armed to silence live input without stopping the recording. Click again to resume. Disarming clears the override. For monitoring independent of arm, enable **Monitor** while disarmed. For a group of selected tracks, run **Toggle Selected Track Input Monitoring** from **Help → Command Palette**.",
       ],
     },
     {
       type: "p",
-      text: `Buffer size, drivers, and the macOS microphone permission are in [Audio setup](${SITE_PATHS.docs}/audio-setup).`,
+      text: "To check the recorded take, disarm the track, turn off any separate input monitoring and unmute the track. When reopening a project, OpenStudio waits for routing and effects before restoring record arm and monitoring. If effects are bypassed during recovery or routing fails, check the signal path before turning them back on.",
+    },
+    {
+      type: "p",
+      text: "For a four-track session, try guitar on mono 1, bass on mono 2, drums on stereo 3/4 and vocals on mono 5. Enable all five inputs, then make a short test recording and check each track. A missing input, including one side of a stereo pair, prevents the take from starting. When the driver reports which inputs are inactive, the message names the affected tracks and input numbers. Choose active inputs or disarm those tracks.",
+    },
+    {
+      type: "p",
+      text: `For live guitar and bass effects with the other inputs monitored at the interface, stop the transport and choose **Manual** under **Options → Preferences → General → Audio input monitoring**. Enable **Monitor** on the guitar and bass tracks and check the interface mix for doubled inputs. See [Audio setup](${SITE_PATHS.docs}/audio-setup#input-monitoring) for all three modes.`,
     },
 
     { type: "h2", id: "recording", text: "Recording, record modes, and loops" },
-    {
-      type: "callout",
-      tone: "note",
-      label: "Preparing a take in 0.1.09",
-      text: "Recording storage is prepared before capture begins. While preparation is pending, the Record button offers **Cancel recording preparation**; Record again or **Stop** cancels it, and Play is disabled until preparation ends. Reduced work at small buffers and updated live waveforms do not qualify every hardware setup: the strict loaded 48 kHz / 8-sample test still misses deadlines. Use a buffer that is reliable for your complete project.",
-    },
+    { type: "p", text: "A fresh recording waits while OpenStudio prepares files and buffers for every armed input. Wait for the recording indicator before you play. **Cancel recording preparation** or **Stop** cancels a pending start. Changing the device or armed inputs during preparation cancels that start too." },
     {
       type: "ol",
       items: [
-        "Position the playhead where recording should begin; `1` or `Home` goes to absolute time zero, independent of the time selection.",
+        "Position the playhead where recording should begin. `1` or `Home` goes to absolute time zero, independent of the time selection.",
         "Press `R`, `Ctrl+R`, numpad `*`, or the transport **Record** button. The status reads `[Recording]`.",
-        "Press Record again, `Space`, or **Stop** to finish; there is no separate stop key in the default profile.",
-        "The new clip appears on the armed track. Audio is written as WAV into `OpenStudio/Audio` inside your Documents folder and referenced by the project.",
+        "Press Record again, `Space`, or **Stop** to finish. There is no separate stop key in the default profile.",
+        "The new clips appear together on the timeline. Audio is written as WAV into `OpenStudio/Audio` inside your Documents folder and referenced by the project.",
       ],
     },
+    { type: "h3", text: "Discard a take without losing the previous one" },
+    { type: "p", text: "Stop selects all new audio and MIDI clips together. With the timeline focused, press `Delete` once to discard the group. One **Undo** restores it. You can press Delete while the take is still being saved. Changing the selection before the clips arrive cancels that request. An incomplete, failed or empty recording requires you to select what you want to delete again." },
+    { type: "p", text: "Turn ripple off to keep later clips in place. With **All Tracks** ripple, simultaneously recorded clips close a single gap. For example, deleting four parallel three-second clips moves the following material three seconds earlier. **Save** waits for the take. Wait for it to appear before switching projects or rendering." },
+    { type: "h3", text: "Choose what happens over existing audio" },
     {
       type: "p",
       text: "**Options → Record Mode** decides what happens when you record over existing material. The mode shows as a transport badge whenever it is not Normal.",
@@ -62,13 +57,12 @@ const doc: DocContent = {
       rows: [
         ["**Normal**", "Creates a new clip on the armed track. Existing clips are preserved."],
         ["**Overdub (Layer)**", "Adds new clips while keeping the existing clips. Loop passes within one recording session are grouped as takes."],
-        ["**Replace**", "Removes existing audio clips that overlap the new recording. It does not trim and preserve their portions outside the recorded range."],
+        ["**Replace**", "Trims editable audio inside the active recording pass and keeps both sides of a longer clip. Locked and protected items stay in place. Check any reported overlap before playback."],
       ],
     },
-    {
-      type: "p",
-      text: "For loop recording, make a time selection and choose **View → Set Loop to Selection**, which also enables looping. Then arm and record. Looping is not punch recording; a separate punch control is not exposed in the current UI.",
-    },
+    { type: "callout", tone: "warn", label: "Undo a Replace take", text: "Deleting the new clip leaves the original recording trimmed. Use **Undo** on the recording action to restore the earlier layout. Check any overlaps with protected clips, active comps or linked picture before you continue." },
+    { type: "p", text: "To loop a section, make a time selection and choose **View → Set Loop to Selection** (`Ctrl+L`). This also enables looping. Arm your tracks and record. In an audio-only loop, OpenStudio writes one continuous source file per armed track. Full and partial passes retain their own offsets. The last pass plays and the others remain available as takes. Stop before adjusting the loop. Keep it at least one audio buffer long." },
+    { type: "p", text: "Scroll or zoom to check the live waveforms. Holding the ruler temporarily pauses automatic following. Allow a moment for newly visible detail to fill in." },
     {
       type: "shot",
       src: SHOTS.recordingSession,
@@ -76,34 +70,50 @@ const doc: DocContent = {
       caption: "An armed, monitored track mid-take.",
     },
 
+    { type: "h3", text: "If a take stops accepting audio" },
+    { type: "p", text: "If you see **Recording storage failed** or an input gap warning, stop recording. Other tracks can keep running after the affected one stops. Listen to the saved portion and check its length. OpenStudio retains the uninterrupted audio up to the first loss. It cannot fill in missed audio." },
+    { type: "p", text: "Check drive space and speed for a storage warning. For an input gap, check the device, enabled channels and buffer. Record a short test across the whole group before trying again. The recording reserve absorbs brief disk delays without adding monitoring latency. It is separate from the audio device buffer." },
+
+    { type: "h2", id: "metronome", text: "Practise with a click" },
+    { type: "p", text: "Use `K` to switch the transport metronome on or off. For independent practice, choose **Options → Metronome Settings… → Play click only** or press `Ctrl+Shift+Space`. Use the same shortcut to stop practice. If the transport metronome is enabled it can still sound during playback and recording." },
+    { type: "p", text: "Open **Click sounds** to choose separate Regular and Accent sounds. Try Woodblock or the 808-style cowbell, or load a short, clean WAV, AIFF, FLAC or Ogg hit. Audition both sounds and include the prepared samples if you move the project. Regenerate rendered click tracks after changing sounds." },
+    { type: "p", text: "Use **Countdown** or **Stopwatch** to time a practice run. Closing settings leaves practice running. Playback, recording or losing the device interrupts it. The timer never stops a recording." },
+
     { type: "h2", id: "takes-and-comping", text: "Takes and comping" },
-    {
-      type: "p",
-      text: "Multiple loop passes within one recording session become takes on one clip. Only the active take plays; switch it from the clip's take menu.",
-    },
+    { type: "p", text: "Select the audio clip and open **Edit → Take Lanes & Comping…**. Loop passes in one session form a stack. Separate sessions usually make separate clips. Use **Implode Clips into Takes** or **Explode Takes to New Tracks** in the Command Palette to change the layout." },
     {
       type: "ol",
       items: [
-        "Record as many takes as you need over the section.",
-        "Run **Edit → Explode Takes to New Tracks** to lay them out on separate tracks. Neither take command has a default key; both are in the Edit menu and Command Palette.",
-        "Split or razor-edit the best pieces from each track.",
-        "Select the pieces and run **Edit → Implode Clips into Takes** to fold them back into one clip.",
+        "Choose **Show timeline lanes** to expand one stack on the track. Drag across a waveform to choose that passage. From **Edit comp / playlists…**, you can also choose a take, enter Start and End in seconds and click **Use range**. **Use all** uses only the available duration of a short take.",
+        "**Audition take** plays the selected source range without clip or track effects, initially at −12 dB. It leaves project playback alone. Choose **Stop audition** when you have heard enough.",
+        "Set **Crossfade** between 0 and 50 ms and choose **Apply crossfade**. Start with 5 ms and listen across the joins. A change cannot extend beyond the available audio.",
+        "Use **Save new playlist** to keep a version. Select the playlist to recall it or **Update playlist** to save your changes explicitly. Up to 16 playlists share the same audio. Renaming or deleting a playlist leaves that audio intact.",
       ],
     },
+    { type: "p", text: "**Flatten comp** leaves ordinary clips on the timeline. To make a single WAV, stop playback and choose **Bounce comp to one file**. It includes clip gain, fades and joins. Track effects still run on playback. Undo brings the separate pieces back. **Restore original takes** returns the source stack." },
+    { type: "p", text: "A comp supports 128 sources and 2,048 regions. Bounce supports up to 30 minutes at 44.1, 48, 88.2 or 96 kHz. Render reversed, speed-adjusted or pitch-shifted material first. Editing comp pieces elsewhere can pause range replacement. Flatten or restore before trying again." },
+
+    { type: "h2", id: "bringing-in-audio", text: "Bring in other recordings" },
+    { type: "p", text: "Set the playhead, then choose **File → Import → Audio…** (`Ctrl+I`) or **Insert → Media file…** for audio or MIDI. One file can go onto a compatible selected track. Multiple files start together on separate tracks, with one Undo per file. Audio remains linked to the source by default." },
+    { type: "p", text: "**View → Media Explorer** lets you preview a file before import. Use Play, Stop and the position slider. The Level control starts at −12 dB. Preview uses the first active output pair and bypasses effects. It stays out of the recording and offline export. **File → Starter Library / Stock Sounds…** can also index your own audio folders, tags and favourites." },
+    { type: "p", text: "For an audio session, choose **File → Import → AAF session…**. Review omitted lanes, relink missing sources and map supported audio onto new or existing tracks. Check the offset and overlaps before insertion. Existing mixer settings and effects stay active. The project tempo, meter and sample rate stay unchanged." },
+    { type: "p", text: `For spoken material, choose **Insert → Text to Speech…**. To record a line against a cue or replace an approved reading, see [Speech & dubbing](${SITE_PATHS.docs}/speech-and-dubbing). [Rendering & export](${SITE_PATHS.docs}/rendering-and-export) covers linked picture, subtitles and delivery.` },
+
+    { type: "p", text: `You can also compare generated performances. In **View → AI Alternatives & History…**, attach a candidate to one unlocked audio clip as an alternate take or place it on a separate track. The current take stays active until you choose the new performance. See [AI Tools setup](${SITE_PATHS.docs}/ai-runtime-setup) for the optional models.` },
 
     { type: "h2", id: "selection-moving-nudging", text: "Selection, moving, and nudging" },
     {
       type: "ul",
       items: [
-        "Click a clip to select it; `Primary`+click adds or removes one. Drag on empty space to marquee-select. `Ctrl+Shift+A` selects every clip, `Esc` clears.",
-        "Click a track header to select the track; `Ctrl+Click` multi-selects, `Shift+Click` selects a range, `Ctrl+A` selects all tracks.",
-        "`Primary`+drag on the timeline background creates an edit time selection; `Shift`+drag on the ruler sets or extends it. It drives selection-based render bounds and editing operations and can be copied to the loop range. Plain horizontal ruler dragging changes the separate project/loop range and leaves the edit selection unchanged.",
+        "Click a clip to select it. `Primary`+click adds or removes one. Drag on empty space to marquee-select. `Ctrl+Shift+A` selects every clip, `Esc` clears.",
+        "Click a track header to select the track. `Ctrl+Click` multi-selects, `Shift+Click` selects a range, `Ctrl+A` selects all tracks.",
+        "`Primary`+drag on the timeline background creates an edit time selection. `Shift`+drag on the ruler sets or extends it. It drives selection-based render bounds and editing operations and can be copied to the loop range. Plain horizontal ruler dragging changes the separate project/loop range and leaves the edit selection unchanged.",
         "Drag a clip to move it in time or to another track. Hold `Alt`/`Option` to bypass snap for one drag, `Primary` to copy instead of move, `Shift` to lock to the first axis you cross.",
         "`Ctrl+X`, `Ctrl+C`, and `Ctrl+V` cut, copy, and paste at the playhead. Multi-clip pastes keep their relative track positions.",
-        "`Ctrl+D` duplicates the selected clips using one offset: the latest selected end minus the earliest selected start. The copied group follows the original while retaining clip spacing across tracks, including selections with unequal durations.",
-        "Hold `Primary` and drag a selected clip to copy the entire clip selection across tracks. A 50% opaque preview follows the pointer while the originals stay in place. Dropping creates one undoable copy operation; cancelling creates none. If new compatible destination tracks are needed, preview and committed copies use the same appended span, preserving source row order and gaps.",
+        "`Ctrl+D` duplicates the selected clips by the time from the earliest selected start to the latest selected end. The copied group follows the original while retaining clip spacing across tracks, including selections with unequal durations.",
+        "Hold `Primary` and drag a selected clip to copy the entire clip selection across tracks. A 50% opaque preview follows the pointer while the originals stay in place. Dropping creates one undoable copy operation. Cancelling creates none. If new compatible destination tracks are needed, preview and committed copies use the same appended span, preserving source row order and gaps.",
         "Hold `Primary` while dragging a selected track header to copy complete selected track rows, including settings, FX and audio/MIDI content. Copying a folder includes its complete subtree, even when children are collapsed. A normal header drag reorders rows.",
-        "Plain vertical dragging from the ruler changes horizontal time zoom: up zooms out and down zooms in. The direction locks after a small threshold. `+` or `=` zooms in and `-` zooms out, including numpad `+`/`-`; `Ctrl++`/`Ctrl+-` remain aliases. Track height is unchanged. Explicit ruler actions in the active mouse profile or custom overrides take priority: selection, loop-range and zoom-range gestures retain their roles, and disabled mappings remain inactive.",
+        "Plain vertical dragging from the ruler changes horizontal time zoom. Up zooms out and down zooms in. The direction locks after a small threshold. `+` or `=` zooms in and `-` zooms out, including numpad `+`/`-`. `Ctrl++`/`Ctrl+-` remain aliases. Track height is unchanged. Explicit ruler actions in the active mouse profile or custom overrides take priority. Selection, loop-range and zoom-range gestures retain their roles, and disabled mappings remain inactive.",
       ],
     },
     {
@@ -117,26 +127,26 @@ const doc: DocContent = {
       ],
     },
 
+    { type: "p", text: "Clicking an off-grid clip leaves its timing unchanged. Snap takes effect once a drag starts. Press `Esc` to cancel. Drop moved clips on a track divider to create compatible tracks there, with a separate destination for each source row." },
+
     { type: "h2", id: "split-trim-slip-fade", text: "Split, trim, slip, and fade" },
     {
       type: "ul",
       items: [
-        "**Split at playhead:** select a clip and press `S`, or **Edit → Split at Cursor**. `B` picks the Split tool for click-to-cut. **Edit → Split at Time Selection** cuts every clip at both selection edges.",
-        "**Trim:** in the Select tool, hover a clip edge until the resize cursor appears and drag. Inward hides content, outward reveals it. The source file is untouched.",
-        "**Slip:** hold `Primary+Shift` and drag inside a clip. The boundaries stay put while the audio slides within them.",
-        "**Fades:** hover the top-left or top-right corner for the handle and drag inward. **Auto-Crossfade** in the main toolbar or View menu crossfades overlapping clips on one track.",
-        "**Gain envelope:** `Shift`+click an audio clip to add a point, drag a point to move it, right-click to remove it.",
+        "To **split at the playhead**, select a clip and press `S`, or **Edit → Split at Playhead**. `B` picks the Split tool for click-to-cut. **Edit → Split at Time Selection** cuts every clip at both selection edges.",
+        "In the Select tool, hover a clip edge until the resize cursor appears and drag. Inward hides content, outward reveals it. The source file is untouched.",
+        "To **slip** the contents, hold `Primary+Shift` and drag inside a clip. The boundaries stay put while the audio slides within them.",
+        "To set **fades**, hover the top-left or top-right corner for the handle and drag inward. **Auto-Crossfade** in the main toolbar or View menu crossfades overlapping clips on one track.",
+        "For the **gain envelope**, `Shift`+click an audio clip to add a point, drag a point to move it, right-click to remove it.",
       ],
     },
-    {
-      type: "p",
-      text: "All of it is undoable with `Ctrl+Z` and redoable with `Ctrl+Shift+Z`. **View → Undo History** (`Ctrl+Alt+Z`; macOS: `Cmd+Ctrl+Z`) lists every operation; click one to jump back to it.",
-    },
+    { type: "p", text: "To crossfade selected audio clips on one track, select overlapping clips and press `Shift+X` on the timeline. Use **Edit Selected Crossfade…** on either side to adjust or remove the linked fade, even after a split. Check the partners listed before applying. Manual fades and gain envelopes stay active. A copied crossfade has its own link." },
+    { type: "p", text: "Use `Ctrl+Z` to undo and `Ctrl+Shift+Z` to redo. Open **View → Undo History** (`Ctrl+Alt+Z` on Windows or Linux, `Cmd+Ctrl+Z` on macOS) to jump between edits. History from an earlier session is for reference only." },
 
     { type: "h2", id: "time-selection-razor-ripple", text: "Time selection, razor, and ripple" },
     {
       type: "p",
-      text: "With a time selection active, the Edit menu offers **Cut within Time Selection**, **Copy within Time Selection**, **Delete within Time Selection** (later clips ripple earlier), **Insert Silence** (later clips push later), **Split at Time Selection**, and **Set Loop to Selection** (`Ctrl+L`).",
+      text: "The blue **Time selection** shows its start, end and duration. Use its controls to select the clips inside, set the loop or clear the selection. **Edit** offers **Cut within Time Selection**, **Copy within Time Selection**, **Delete within Time Selection (Ripple)**, **Insert Silence** and **Split at Time Selection**. Deleting this way closes the gap. Inserting silence pushes later clips back.",
     },
     {
       type: "p",
@@ -166,11 +176,11 @@ const doc: DocContent = {
     {
       type: "ul",
       items: [
-        "`U` toggles clip mute. **Edit → Toggle Clip Lock** stops a clip being moved, resized, or deleted.",
-        "`F2` opens Clip Properties, including per-clip volume in dB. **Edit → Normalize Selected Clips** raises the peak to 0 dB; **Edit → Reverse Clip** reverses the audio.",
-        "`Ctrl+G` groups selected clips so they move and edit together; `Ctrl+Shift+G` ungroups.",
-        "**Edit → Quantize Selected Clips to Grid** snaps clip starts to the grid.",
-        "**Edit → Dynamic Split…** splits a clip at transients or silence; set threshold and minimum duration in the dialog.",
+        "`U` toggles clip mute. **Item → Toggle Clip Lock** stops a clip being moved, resized, or deleted.",
+        "`F2` opens Clip Properties, including per-clip volume in dB. **Edit → Normalize Selected Clips** raises the peak to 0 dB. **Edit → Reverse Clip** reverses the audio.",
+        "`Ctrl+G` groups selected clips so they move and edit together. `Ctrl+Shift+G` ungroups.",
+        "**Edit → Quantize Items to Grid** snaps clip starts to the grid.",
+        "**Edit → Dynamic Split…** splits a clip at transients or silence. Set threshold and minimum duration in the dialog.",
         "With an audio clip selected, `Tab` jumps the playhead to the next transient, `Shift+Tab` to the previous one.",
       ],
     },
@@ -184,6 +194,42 @@ const doc: DocContent = {
       type: "p",
       text: `**View → Region/Marker Manager** lists everything in time order with controls to rename, delete, and jump. Rendering by region is in [Rendering & export](${SITE_PATHS.docs}/rendering-and-export).`,
     },
+    { type: "p", text: "Open **View → Region/Marker Manager → Tempo Map** to add a BPM change at the playhead, seek to an existing one or change its time and value. These changes save with the project and support Undo." },
+    { type: "h3", text: "Find the tempo of a clip" },
+    { type: "p", text: "Select one clip and choose **Item → Detect Selected Clip Tempo…**. Set the range and run **Analyze range**. Compare half, double or triplet candidates with **Audition clip + click**. The short dry preview can use a different output from the ASIO device. If the pulse is unclear, tap along or count beat intervals. Beat one to beat five spans four intervals." },
+    { type: "p", text: "**Apply Project Tempo** sets the base BPM with one Undo. Absolute clip positions and tempo markers stay in place. Listen across sections before applying a single BPM to a changing performance." },
+
+    { type: "h2", id: "warp-and-grooves", text: "Adjust timing inside a clip" },
+    { type: "p", text: "Use **Edit → Quantize Items to Grid** to move whole clips. To move events inside an audio clip, select it and open **Edit → Audio Warp & Grooves…**." },
+    {
+      type: "ol",
+      items: [
+        "Choose **Detect transients** or double-click the source waveform to add a marker. Check that each marker lands on the attack you intend to move. Detection replaces interior markers in the draft.",
+        "Drag target handles in the lower waveform or enter exact source and target times. To use a grid, set Strength and Swing and choose **Quantise markers**. The final target controls the new duration.",
+        "Choose **Apply warp** to hear the changes. It writes a new float WAV and updates the clip in one Undo step. Compare **Audition source** and **Audition current clip** without track effects. The visual draft alone does not change the sound.",
+        "Use **Restore original audio** to return to the retained source. If you have edited the result elsewhere, choose **Use current audio as new source** only when you intend to keep those edits as your starting point.",
+      ],
+    },
+    { type: "p", text: "**Capture timing groove** saves a repeating 16-step timing pattern. On another clip, choose it under **Timing groove** and quantise the markers. The project holds up to 64 grooves. Audio anchors use timing only." },
+    { type: "p", text: "For MIDI, select one clip and open **Edit → Groove Exchange…** in the main window. Capture a groove or import a `.osgroove` file. Preview timing and velocity changes visually. Stop playback before applying. The edit affects fully visible notes in a single source pass and leaves controllers in place. Convert repeated loops to a single pass first. Export a pattern to share it between projects." },
+
+    { type: "h2", id: "clip-launcher", text: "Perform with the Clip Launcher" },
+    {
+      type: "ol",
+      items: [
+        "Open **View → Clip Launcher (Session View)**. Choose **Add lane** and load audio or **Copy selected arrangement clip**. Assign an existing audio, MIDI or Instrument track of the matching type. A copied source is a snapshot. Copy again after editing the original.",
+        "Choose **Loop** or **One shot** and launch a slot or a scene. Launches can start immediately or follow the project meter and tempo map. Empty scene cells stop their lanes. Closing the panel leaves playback running. **Stop all / arrangement** returns to the arrangement immediately.",
+        "Listen to the destination. Active audio replaces arrangement audio on its track while it plays. MIDI plays alongside the existing notes. Use separate channels for independent controllers and expression.",
+        "Choose **Capture performance**, perform, then **Finish capture / stop clips** and **Insert captured arrangement**. Review any partial take before insertion. Mixed insertion uses one Undo. Insert before switching projects or exporting. A live performance by itself stays outside the offline render.",
+      ],
+    },
+    { type: "p", text: "Audio normally plays at source speed. **Audio timing → Tempo stretch** is experimental and requires a single populated audio slot on one lane, 48 kHz output and a mono or stereo source window of 0.1–8 seconds. Set the loop length in quarter notes and the downbeat relative to the trimmed source. Wait for preparation before launching. Editing tempo during a stretched performance or MIDI capture can invalidate the take." },
+
+    { type: "h2", id: "project-versions", text: "Keep sessions and versions organised" },
+    { type: "p", text: "**File → Project Tabs** keeps up to eight independent documents. Stop transport and finish active tasks before changing tabs. Only one tab runs audio at a time. Use **Save Tab Session** to checkpoint the documents and views on this computer. Restore from a single empty workspace and save the recalled projects individually." },
+    { type: "p", text: "In **File → Project Manager / Media Pool…**, search tracks and clips, reveal a track in a closed folder, edit linked groups and find floating plugin windows. In **Media**, choose **Check files** and **Search folder…** or **Locate…**. Confirm each replacement, stop playback and choose **Apply relinks**. One Undo reverses the batch." },
+    { type: "p", text: "Open **View → Project Versions & Review…** to save a named version with its known media. Compare tracks and clips before restoring. The active Save path stays the same and the restored project needs saving. Collect a portable copy to move it. Transfer plugins and their external resources separately. Exchange `.osreview` files for comments and resolve conflicts before merging." },
+    { type: "p", text: "The experimental **Shared placement session** connects two OpenStudio instances on the same Windows computer. Keep the invitation private. Share only the markers, clip details and supported audio you choose. Review changes before choosing **Apply reviewed placements locally** with transport stopped. Each instance keeps its own routing, effects and transport." },
   ],
 };
 

@@ -3,23 +3,15 @@ import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
-  updated: "2026-11-08",
-  appReference: { commit: "ecb2a1f70fb084f43ecb71ff70054ba2e5e0f8a2", channel: "release", version: "0.1.09" },
+  updated: "2026-12-19",
+  appReference: { commit: "f0ad8a45c52e366ba91d34e003438bcc55b011d4", channel: "development" },
   blocks: [
-    { type: "callout", tone: "note", label: "Project-rate source copies in 0.1.09", text: "Imported audio keeps its source sample rate by default. File > Project Settings > Audio import sample rate can instead prepare cached band-limited project-rate float WAV copies within the import's Undo step. A clip's Create [project rate] kHz Project-Rate Copy command also offers progress, Cancel and source Undo/Redo. Originals and clip timing/gain/fades remain intact; cancelled or unavailable optional import conversion uses the original and reports that choice. Playback rate conversion uses cubic interpolation, while export uses its chosen output rate. These paths do not promise bit-identical samples or subjective audio acceptance." },
-    {
-      type: "p",
-      text: `Everything on this page lives in one dialog: **View → Audio Settings…**, also reachable from the gear icon in the main toolbar. Get the driver, sample rate, and buffer size right once and most latency and crackle problems never appear. Shortcuts follow the OpenStudio default keyboard profile.`,
-    },
+    { type: "p", text: "Open **View → Audio Settings…** or click the gear in the main toolbar. Choose the device you want to record from and the output you use to listen. Make a short test recording before the session." },
 
-    {
-      type: "p",
-      text: "An audio-device interruption stops and finalizes the current take. Check the input device and channels before starting another take; recording does not silently continue through a replacement device. Sustained microphone and platform qualification remain separate from this safeguard.",
-    },
     { type: "h2", id: "interfaces-and-drivers", text: "Interfaces and drivers" },
     {
       type: "p",
-      text: "OpenStudio lists the audio devices available through the selected driver backend; compatibility depends on the interface and driver. The number of inputs you can pick on a track header comes straight from the interface's channel count. What matters more than the interface is the driver path you choose in **Audio System**.",
+      text: "Choose a driver that exposes the channels you need. The track header lists inputs available through that driver.",
     },
     {
       type: "kv",
@@ -34,7 +26,7 @@ const doc: DocContent = {
         ],
         [
           "Linux",
-          "ALSA or JACK, depending on your audio setup. The release pipeline builds on Ubuntu 24.04.",
+          "Close other clients before opening direct ALSA. For JACK, start a JACK server or use PipeWire’s JACK compatibility layer. Set the server rate and quantum first, then check the accepted values in Audio Settings.",
         ],
       ],
     },
@@ -49,73 +41,73 @@ const doc: DocContent = {
     },
     {
       type: "p",
-      text: "ASIO is an optional dependency: OpenStudio launches without it and falls back to the system paths, so a missing vendor driver never stops the app from starting.",
+      text: "On Windows you can use WASAPI if your interface has no ASIO driver. Standard Linux builds use ALSA and JACK.",
+    },
+    {
+      type: "callout",
+      tone: "note",
+      label: "Linux ASIO in development",
+      text: "The optional Linux ASIO adapter is available in specially configured source builds. It requires a compatible Linux driver module. Installing the SDK alone will leave the driver list unchanged. The synthetic test driver has no hardware input or output. Windows ASIO drivers do not work with this adapter.",
     },
 
     {
       type: "p",
-      text: "For USB or webcam microphones, select Windows WASAPI or macOS CoreAudio, choose the microphone as Input Device, and select its mono channel on an armed audio track. Grant operating-system microphone permission. A vendor ASIO driver exposes that interface's inputs; an unrelated USB microphone does not become an Audient ASIO input. Mixing a WASAPI input with an ASIO output is not supported by selecting one backend. macOS aggregate devices are configured in Audio MIDI Setup. Verify a real recording with the chosen device pair.",
+      text: "For USB or webcam microphones, select Windows WASAPI or macOS CoreAudio, choose the microphone as Input Device, and select its mono channel on an armed audio track. Grant operating-system microphone permission. A vendor ASIO driver exposes only that interface’s inputs. Mixing a WASAPI input with an ASIO output is not supported by selecting one backend. macOS aggregate devices are configured in Audio MIDI Setup. Verify a real recording with the chosen device pair.",
     },
 
     { type: "h2", id: "choosing-settings", text: "Choosing the settings" },
     {
-      type: "callout",
-      tone: "note",
-      label: "Dependent audio settings",
-      text: "Audio Settings refreshes device options and selects a new device's reported defaults. Inactive ASIO drivers report rates, preferred buffer and supported sizes without starting an audio stream; 8/16-sample options appear when reported. Unavailable inspection shows an error. Apply verifies rate-dependent constraints and refreshes accepted values without closing; OK closes when the requested values are accepted; Cancel discards the draft. On the right of the File/Edit menu row, a compact rate/buffer display describes the running device. Test the selected rate and buffer on your own interface.",
-    },
-    {
-      type: "p",
-      text: "**Active audio** shows the running rate and buffer while **Pending** shows your unapplied choices. For example, choosing 64 samples can leave Active audio at 44,100 Hz / 8 samples until you choose Apply or OK. A supported rate or buffer edit stays pending during discovery on the same device. Check the active values after applying, then test the complete project. If no device is open, the dialog reports that instead of showing zero-valued active settings. This does not qualify a particular buffer as crackle-free.",
-    },
-    {
-      type: "p",
-      text: "A failed query leaves your chosen rate and buffer visible as pending. Use **Retry** or change the selection before applying. If the native driver opens different values from those requested, OpenStudio reports the mismatch and attempts to restore the previous setup; the running-device display reports the actual recovery state. The dialog also handles an apply result that reports success with different accepted values: **OK** stays open, a message shows requested versus accepted values, and the controls show the active settings for review. For example, requesting 16 samples and receiving 8 is made explicit. This feedback does not force driver support or establish that an Audient or other ASIO hardware issue is fixed; verify your interface before recording.",
-    },
-    {
       type: "ol",
       items: [
-        "Open **View → Audio Settings…**.",
-        "Pick an **Audio System**. On Windows choose ASIO where you can.",
-        "With ASIO, pick the **ASIO Driver**. With WASAPI or DirectSound, pick an **Input Device** and an **Output Device** separately.",
-        "Choose a **Sample Rate**. 44100 Hz and 48000 Hz are standard; use whatever your interface runs at natively.",
-        "Set a **Buffer Size**. 256 or 512 samples is the right starting point.",
-        "Click **Apply** to activate the settings.",
+        "Choose the **Audio System**. With ASIO, choose the **ASIO Driver**. Where separate **Input Device** and **Output Device** selectors are available, choose the devices you need. You can set the unused side to **Disabled**, for example when recording without playback.",
+        "Check **Sample Rate** and **Buffer Size** after changing the device or WASAPI mode. The new device can have different defaults. Start with its normal rate, often 44.1 or 48 kHz. Try 256 samples for a first test.",
+        "Compare **Pending** with **Active audio**. The current device keeps running until you choose **Apply** or **OK**. **Cancel** discards your pending choices.",
+        "Click **Apply** and read back the actual rate and buffer. A size offered at a different rate may be unavailable at this one. If the driver accepts different values, review the message and the running settings before recording. **OK** closes the dialog when the request is accepted.",
       ],
     },
-    {
-      type: "p",
-      text: "The audio device sample rate controls recording and playback. Imported files keep their original rate by default; the project-rate copy policy is described above. Playback converts source rates in real time. Offline rendering can target a different rate from the render dialog.",
-    },
+    { type: "h3", text: "If the device changes or goes missing" },
+    { type: "p", text: "Stop recording before changing the device or opening the ASIO driver panel. Apply any pending changes first. If the device list changes or a query fails, check your cables and use **Retry** to refresh the choices. If audio is unavailable, reconnect and select the device, then choose **Apply** to restart it." },
+    { type: "p", text: "A driver error or restart can interrupt a take. OpenStudio stops recording and finalises the retained portion at its original rate. Check the saved clip, input channels and meters before starting another take. Switching devices cannot recover missed audio." },
+    { type: "h3", text: "When a file and the project use different rates" },
+    { type: "p", text: "The device rate governs recording and playback. Imported audio keeps its source rate by default and OpenStudio converts it during playback. For cached WAV copies, choose **File → Project Settings → Audio import sample rate**. On an existing clip, use **Create [project rate] kHz Project-Rate Copy**. The original stays intact and Undo restores the prior source. If the import conversion is cancelled or unavailable, OpenStudio reports the fallback to the original. Rendering has its own output rate." },
 
     { type: "h2", id: "buffer-size-and-latency", text: "Buffer size and latency" },
     {
       type: "p",
-      text: "The buffer is how much audio the engine processes per callback. A smaller buffer means the sound reaches your ears sooner and the CPU has less time to do the work; a larger buffer is safer and later. Monitoring latency also depends on sample rate, the driver and interface, and latency introduced by plugins. Choose and test the buffer before recording.",
+      text: "A buffer is one block of audio. Smaller blocks give your computer less time to finish the same effects chain. At 48 kHz a 16-sample block lasts about 0.33 ms and a 128-sample block about 2.67 ms. **Driver latency** lists input and output separately from **One processing buffer**. The actual delay you hear also depends on your interface, routing and plugins.",
     },
     {
       type: "table",
-      head: ["Buffer", "Use it when"],
+      head: ["Buffer in samples", "When to try it"],
       rows: [
-        ["128", "Lowest monitoring latency; only if the machine keeps up without crackle"],
-        ["256", "The starting point for recording sessions"],
-        ["512", "A safe starting point on a busier project, or the first step up when 256 crackles"],
-        ["1024", "Sessions with many tracks and plugins where monitoring latency does not matter"],
+        ["8–64", "Only on a driver that offers it. Test every armed track with all monitoring effects active."],
+        ["128", "Try this if playing through a software amp feels late at 256."],
+        ["256", "Start here for general recording and playback."],
+        ["512–1024", "Try a larger block for mixing or when a busy session starts clicking."],
       ],
     },
-    {
-      type: "p",
-      text: "The pattern that works: record at 128 or 256, then raise the buffer to 512 or 1024 once the tracking is done and the plugin count grows. Freezing heavy tracks (right-click → **Freeze Track**) is the other lever when a small buffer starts to crackle.",
-    },
+    { type: "p", text: "Try both a quiet section and the busiest part of the song. If the signal breaks up, raise the buffer one step and repeat. Freeze tracks you no longer need to edit. Several live NAM Racks at 16 samples can still overload the system, even when a short test succeeds." },
 
     { type: "h2", id: "input-monitoring", text: "Input monitoring" },
     {
       type: "p",
-      text: "Arm a track and toggle **Monitor** on its header to hear the live input. The signal passes through the track's full chain, input FX and track FX included, before it reaches the output, which is what lets you hear a NAM Rack tone or a compressor while you play. Monitoring latency also includes driver buffering, interface conversion, and any plugin latency.",
+      text: "Stop playback and recording before changing **Options → Preferences → General → Audio input monitoring**. This preference applies across projects on this computer. It leaves MIDI routing, track settings and your interface mixer unchanged.",
+    },
+    {
+      type: "ul",
+      items: [
+        "**Automatic (when armed)** is the default. Arm an audio track to hear it through the effects and mixer, even while stopped. Click **Monitor** while armed to silence or resume the software return. Disarming clears that override. Turn on **Monitor** while disarmed for a separate continuous return.",
+        "**Manual (Monitor button)** lets you arm several tracks and listen through OpenStudio only on tracks where you enable **Monitor** (the headphones button).",
+        "**Direct (audio interface)** leaves live monitoring to your interface, even if **Monitor** is on. Set up the mix there. Recorded clips still play through OpenStudio. Live inputs bypass software effects such as NAM Rack. Use Automatic or Manual for live amp audition. Direct disables the software Monitor control on audio tracks.",
+      ],
     },
     {
       type: "p",
-      text: "Set the buffer before you record, not after. Leave headroom when setting input levels and aim for peaks around −12 to −6 dB on the track meter.",
+      text: "Use headphones with speakers off to avoid microphone feedback. An armed audio track still records and shows its dry input level when software monitoring is off. If you hear a delayed second copy of your performance, check whether both OpenStudio and your interface mixer are playing the live input.",
+    },
+    {
+      type: "p",
+      text: "Set the buffer before you record. The driver, interface and plugins affect monitoring latency. Leave headroom and aim for dry input peaks around −12 to −6 dB.",
     },
 
     { type: "h2", id: "macos-microphone-permission", text: "macOS microphone permission" },
@@ -150,35 +142,25 @@ const doc: DocContent = {
     { type: "h2", id: "fixing-latency-and-crackle", text: "Fixing latency and crackle" },
     {
       type: "p",
-      text: "Latency and crackle pull in opposite directions on the same control, so treat them together. Too late to play against: go smaller. Pops and clicks: go bigger.",
+      text: "Start with a dry track and a short recording. Compare the live return, the recorded file and an older clip. That helps separate input, playback and effect problems.",
     },
     {
       type: "table",
-      head: ["Symptom", "Try, in order"],
+      head: ["Symptom", "What to check"],
       rows: [
-        [
-          "Noticeable delay between playing and hearing it",
-          "Switch to ASIO on Windows; lower the buffer to 128 or 256; close other audio apps competing for the device; if that crackles, step the buffer back up until it is stable",
-        ],
-        [
-          "Pops, clicks, or crackle during playback or recording",
-          "Raise the buffer to 512 or 1024; freeze CPU-heavy tracks; reduce active plugins; close background apps; update the interface driver",
-        ],
-        [
-          "Playback shows Playing but nothing is heard",
-          "Confirm the output device in Audio Settings; check the interface is on; check mute, solo, and master volume; on ASIO make sure no other app holds the driver exclusively",
-        ],
+        ["Live playing feels late", "Use the interface driver. Lower the buffer one step at a time. Bypass high-latency plugins on the track and master, then compare."],
+        ["Pops with several effects active", "Raise the buffer and freeze CPU-heavy playback tracks. Close other audio clients. Check for a current interface driver."],
+        ["Breaks when seeking through large sessions", "Try replaying the section. Check that the source drive is connected, awake and keeping up with the session."],
+        ["Transport runs silently", "Check the active output, track routing, mute, solo, master level and hardware mixer. Close applications holding the device exclusively."],
+        ["Clips play but the armed input is silent", "Check the dry meter first. If it moves, check the monitoring mode, Monitor button and track mute. If it stays still, check the selected channel and input device."],
       ],
     },
-    {
-      type: "p",
-      text: `The NAM Rack's own click and noise behaviour at small buffers is still listed as a release audition item upstream, so if the rack crackles at 128 where a plain track does not, that is worth reporting on [the issue tracker](${REPO.issues}) rather than a setting to fight. More symptoms are indexed in [Troubleshooting](${SITE_PATHS.docs}/troubleshooting).`,
-    },
+    { type: "p", text: `If one rack reliably changes the result, include the driver, accepted rate and buffer, track count and effect settings in an [issue report](${REPO.issues}). See [Troubleshooting](${SITE_PATHS.docs}/troubleshooting) for more checks.` },
 
     { type: "h2", id: "signal-flow", text: "Signal flow" },
     {
       type: "p",
-      text: "Knowing where in the chain each stage sits explains most surprises: why an input EQ ignores fader automation, why a post-fader send drops with the fader, why the master FX chain sees everything.",
+      text: "Follow a monitored input from the selected channel to the speakers. The audio file captures the dry input.",
     },
     {
       type: "code",

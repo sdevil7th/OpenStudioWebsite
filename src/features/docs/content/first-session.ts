@@ -3,13 +3,12 @@ import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
-  updated: "2026-11-08",
-  appReference: { commit: "ecb2a1f70fb084f43ecb71ff70054ba2e5e0f8a2", channel: "release", version: "0.1.09" },
+  updated: "2026-12-19",
+  appReference: { commit: "f0ad8a45c52e366ba91d34e003438bcc55b011d4", channel: "development" },
   blocks: [
-    { type: "callout", tone: "note", label: "Session editing shortcuts", text: "With the OpenStudio keyboard profile, R starts recording, 1/Home returns to the project start, and +/=/− changes the time zoom. Ctrl/Cmd+R and numpad * also start recording. Plain horizontal ruler drags set the project/loop range; Shift-drag sets or extends the separate edit time selection. Plain vertical drags zoom out upward and in downward, with explicit profile/custom actions taking priority. Ctrl/Cmd+D duplicates clips as one arrangement with their spacing intact; Ctrl/Cmd-drag copies the entire clip selection with a 50% opaque preview, or complete selected track rows when started from a track header, including collapsed children when copying a folder. Piano Roll Ctrl/Cmd-drag holds pitch and Shift-drag holds time. NAM Rack's Octaver Fuzz adds independently switched fuzz and three voices. Other keyboard and mouse profiles can use different bindings." },
     {
       type: "p",
-      text: `One continuous session: a guitar part through the NAM Rack, a MIDI drum part, two edits, a quick mix, and a rendered file. It assumes you have finished [Getting started](${SITE_PATHS.docs}/getting-started) and can hear playback. Shortcuts are the OpenStudio default keyboard profile; \`Ctrl\` means \`Cmd\` on macOS.`,
+      text: `Record a guitar riff through NAM Rack, build a drum groove around it and export the mix. Start with [Getting started](${SITE_PATHS.docs}/getting-started) if you have yet to hear playback. This walkthrough uses the development build and the default OpenStudio keyboard profile. Use \`Cmd\` for \`Ctrl\` on macOS unless a different shortcut is shown.`,
     },
 
     { type: "h2", id: "set-the-tempo", text: "Set the tempo and save" },
@@ -17,15 +16,19 @@ const doc: DocContent = {
       type: "ol",
       items: [
         "Click the **BPM** field in the transport bar and type a tempo, or tap `T` in time with the song. Set the **Time Signature** beside it if the song is not in 4/4.",
-        "The metronome icon enables the click during playback/recording. The gear opens Metronome Settings for sounds, accents and volume. **Play click only / Stop click only** also has `Ctrl+Shift+Space` (macOS: `Cmd+Shift+Space`) in all 19 built-in keyboard profiles, with the dialog open or closed. It changes standalone practice without changing transport or Enable. Expand **Click sounds** for four built-ins or a prepared custom sample; select **Electronic (original)** to restore the original tone. **Practice timer** offers Countdown or Stopwatch.",
-        "Press `Ctrl+S` and choose a folder. Recorded WAV files go into `OpenStudio/Audio` inside your Documents folder and are referenced by the project; saving does not copy them beside the `.osproj`. Keep those files with your backups.",
+        "Turn on the metronome. To practise before recording, press `Ctrl+Shift+Space` to play the click on its own. Press the same shortcut to stop it. Open the metronome gear to change the click sound, accents and volume.",
+        "Save with `Ctrl+S`. OpenStudio stores recorded WAVs in `Documents/OpenStudio/Audio` by default. Back up the recordings along with your `.osproj` file.",
       ],
+    },
+    {
+      type: "p",
+      text: "Setting up the whole band? Choose **Insert → Insert Multiple Tracks...** and enter a count from 1 to 128. Select a type for a suggested name or keep your own prefix. One Undo removes the batch.",
     },
 
     { type: "h2", id: "record-guitar", text: "Record guitar through the NAM Rack" },
     {
       type: "p",
-      text: "The NAM Rack is the built-in guitar and bass workspace: Neural Amp Modeler A1/A2 captures, a pedalboard, a cabinet IR stage, and post effects, sitting in the track's FX chain so you hear the tone while you play.",
+      text: "Use headphones while setting up the inputs. The track records the dry guitar signal, so you can change the pedal, amp and cabinet settings after the take.",
     },
     {
       type: "ol",
@@ -34,14 +37,14 @@ const doc: DocContent = {
         "Click **FX** on the track header, add **OpenStudio NAM Rack**, select the live instrument input inside the rack, and choose the **Guitar** or **Bass** profile.",
         "Load a local `.nam` file, or connect TONE3000 and open a tone pack. In a multi-capture pack, click **View Captures**, pick the exact child, **Audition** it, then **Use**.",
         "Check the topology badge. **RAW / AMP ONLY** needs a cabinet IR in the Cab stage; **CAB EMBEDDED** is a full rig and bypasses it.",
-        "Set the input trim, then open the tuner and tune. It listens to the dry input and adds no latency.",
-        "Click the record-arm circle and turn on **Monitor**. Aim for input peaks around −12 to −6 dB.",
-        "Press `R`, play, and press Record again or `Space` to finish. `Ctrl+R` and numpad `*` also record; `1` or `Home` returns to absolute project start. The take lands as a clip at the playhead.",
+        "Set the input trim, then open the tuner. It listens to the dry input.",
+        "With the default Automatic monitoring, click the record-arm circle to hear the guitar through the amp, even while stopped. Check the dry level at your interface and aim for input peaks around −12 to −6 dB.",
+        "Press `R`, play, and press Record again or `Space` to finish. `Ctrl+R` and numpad `*` also record. Wait for the new take to appear selected on the timeline. Press `Delete` to discard it. Use `1` or `Home` to return to the project start.",
       ],
     },
     {
       type: "p",
-      text: "If live monitoring crackles, check the actual driver buffer in Settings and increase it before judging the guitar tone. Two armed NAM Racks share the same audio-callback deadline. Settings reports a rejected request or a driver opening at a different sample rate or buffer size, then attempt to restore the previous configuration. The selected value alone does not prove what the driver accepted. Changing only rate or buffer preserves an explicitly disabled input or output. If the ASIO control panel cannot restart the device, Settings shows the actual closed state and an error; reselect the same driver and Apply to try recovery. The driver label also works for input-only operation. A larger buffer adds monitoring latency and still needs testing with your exact interface and Rack settings.",
+      text: "If the guitar crackles, stop recording and check the buffer your driver actually opened in Audio Settings. Raise it one step and repeat the same passage. Test with all the tracks you intend to monitor. A larger buffer gives the computer more time and adds monitoring delay.",
     },
     {
       type: "shot",
@@ -51,7 +54,7 @@ const doc: DocContent = {
     },
     {
       type: "p",
-      text: `For takes, set a loop range, enable loop, and record several passes in one recording session. Overdub keeps existing clips when you record over them; it does not fold separate recording sessions into one take stack. Comping is in [Recording & editing](${SITE_PATHS.docs}/recording-and-editing), the rack in [NAM Rack setup](${SITE_PATHS.docs}/nam-rack-setup).`,
+      text: `For several takes, drag horizontally on the ruler to set the project range, enable looping and record several passes in one session. Shift-drag sets the separate edit time selection. See [Recording & editing](${SITE_PATHS.docs}/recording-and-editing) for comping and [NAM Rack setup](${SITE_PATHS.docs}/nam-rack-setup) for pedals and amp settings.`,
     },
     {
       type: "callout",
@@ -64,29 +67,30 @@ const doc: DocContent = {
     {
       type: "ol",
       items: [
-        "Press `Ctrl+Shift+I` for an instrument track. The Plugin Browser opens; pick a VST3 drum instrument (click **Scan** first if the list is empty).",
-        "To play it in: choose your controller in the track header's MIDI input dropdown, arm, enable monitoring, press `R`, and play. No controller? `Alt+B` (macOS: `Ctrl+B`) opens the on-screen keyboard.",
-        "To draw it: select the instrument track, choose **Insert → Empty MIDI Clip**, then double-click the clip to open the Piano Roll, choose the **Draw** tool, and click in the grid. Row is pitch, column is time; drag to set length.",
-        "For a step-entered pattern, enable **Step Input** in the Piano Roll toolbar, pick a step size, and press `C` through `B` to insert notes.",
-        "Tighten timing with **MIDI → Quantize Notes…**; `Q` reapplies the same settings later. Drag bars in the velocity lane to set how hard each hit plays.",
+        "Disarm the guitar track. Stop playback and move the playhead to the start of the riff. Choose **View → Drum Editor & Step Sequencer...** and click **Create drum track** to add OpenStudio Drums.",
+        "Set **Steps** to 16 and choose a straight sixteenth-note grid. Try kick on steps 1 and 9, snare on 5 and 13, and hi-hat on every other step. Click each cell or move with the arrow keys and press `Enter`.",
+        "Choose **Preview pattern** to hear the drums alone. Soften alternating hi-hat hits with **Velocity**. Try a little **Swing (%)**. Use **Save pattern** to keep the pattern in this project.",
+        "Choose **Use playhead**, set **Repeats** to cover the riff and click **Insert as MIDI**. Play the arrangement to hear both parts together. To revisit the pattern, select its clip and choose **Edit → Edit Selected Drum Pattern...**.",
+        "Prefer to play the part? Skip insertion, select the kit or keyboard in the drum track’s MIDI input selector and arm it. Check the input meter before pressing `R`. Press `Space` to finish and double-click the clip to edit the notes in the Piano Roll.",
+        "To tighten selected notes in the Piano Roll, choose **Quantize preset** and click **Apply**. Press `Q` to repeat the last settings.",
       ],
     },
     {
       type: "callout",
       tone: "note",
-      label: "Drum editor",
-      text: `The Drum Editor action exists, but a mounted drum-grid editor is not in the current build. Use the Piano Roll for drum notes. More in [MIDI & piano roll](${SITE_PATHS.docs}/midi-and-piano-roll).`,
+      label: "Make a variation",
+      text: `The **Chance (%)** setting gives you different hits when you choose **New variation**. A clip keeps the decisions you heard in preview. After manual note or trim edits, use **Insert copy as MIDI** to keep both versions. See [MIDI & piano roll](${SITE_PATHS.docs}/midi-and-piano-roll).`,
     },
 
     { type: "h2", id: "tidy-the-take", text: "Tidy the take" },
     {
       type: "p",
-      text: "Three edits cover most first sessions. All are non-destructive and undoable with `Ctrl+Z`; `Ctrl+Alt+Z` (macOS: `Cmd+Ctrl+Z`) opens the undo history.",
+      text: "Undo an edit with `Ctrl+Z`. Open the history with `Ctrl+Alt+Z` (`Cmd+Ctrl+Z` on macOS). Choose the audio clip on its own before editing so you leave the drum part in place.",
     },
     {
       type: "ol",
       items: [
-        "**Split.** Select the clip, put the playhead where the mistake starts, press `S`; repeat at the end and press `Delete` on the middle piece. `B` switches to the Split tool.",
+        "**Split.** Select the audio clip, put the playhead where the mistake starts and press `S`. Repeat at the end. Select the middle piece and press `Delete`.",
         "**Trim.** Hover a clip edge until the resize cursor appears and drag inward to hide the count-in, or outward to reveal audio you trimmed away.",
         "**Fade.** Hover the top-left or top-right corner and drag the handle inward. **Auto-Crossfade** in the main toolbar crossfades overlapping clips on one track automatically.",
       ],
@@ -96,7 +100,7 @@ const doc: DocContent = {
     {
       type: "ol",
       items: [
-        "Press `Ctrl+M` for the mixer. Each strip has a fader (−60 to +12 dB), pan, a peak meter, and **S**, **M**, **R** buttons; double-click a fader for 0 dB.",
+        "Press `Ctrl+M` to open the mixer. Double-click a fader to return it to 0 dB.",
         "Start with every fader at unity and pull down whatever is loudest first, watching the master meter on the left.",
         "Select the guitar and drum tracks and choose **Insert → Create Bus from Selected Tracks**. OpenStudio makes a bus with a send from each track.",
         "Click the bus's **FX** button and add **OpenStudio Reverb**. In each strip's sends area, set the level and pick pre- or post-fader.",
@@ -120,8 +124,8 @@ const doc: DocContent = {
       items: [
         "Press `Ctrl+Alt+R` (macOS: `Cmd+Ctrl+R`) or open **File → Render…**.",
         "Set **Source** to **Master mix** and **Bounds** to **Entire project**.",
-        "Choose a folder and a file name; `$project` and `$date` are replaced at render time.",
-        "Pick **WAV** and a bit depth. Add a **Tail** in milliseconds if the reverb rings past the last clip.",
+        "Choose a folder and a file name. Use `$project` or `$date` to include the project name or date.",
+        "Choose **WAV** and a bit depth. Add a **Tail** in milliseconds if the reverb rings past the last clip. Enable **Embed file metadata** to add a title and artist.",
         "Turn on **Add to project after render** if you want the bounce back on the timeline, then render. **Add to Queue** parks the job in **View → Render Queue** instead.",
       ],
     },
@@ -129,7 +133,7 @@ const doc: DocContent = {
       type: "callout",
       tone: "warn",
       label: "MP3 and OGG",
-      text: `OpenStudio 0.1.09 encodes OGG Vorbis with its built-in encoder. MP3 encoding and final sample-rate conversion use FFmpeg. Windows bundles it. On macOS and Linux these operations need a system \`ffmpeg\` on your \`PATH\`. Stems, regions, and DDP are in [Rendering & export](${SITE_PATHS.docs}/rendering-and-export).`,
+      text: `OpenStudio includes an OGG Vorbis encoder. MP3 encoding and final sample-rate conversion use FFmpeg. Windows packages include it. On macOS and Linux, check that \`ffmpeg\` is on your \`PATH\`. See [Rendering & export](${SITE_PATHS.docs}/rendering-and-export) for stems, regions and DDP.`,
     },
 
     { type: "h2", id: "where-next", text: "Where next" },

@@ -3,10 +3,9 @@ import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
-  updated: "2026-10-24",
-  appReference: { commit: "1b5ba4b70df39665a4d61cdcd6d6dd6eb64b0861", channel: "development" },
+  updated: "2026-12-19",
+  appReference: { commit: "f0ad8a45c52e366ba91d34e003438bcc55b011d4", channel: "development" },
   blocks: [
-    { type: "callout", tone: "note", label: "Development checkout: Octaver Fuzz", text: "Unreleased development changes reviewed October 24, 2026 at app commit 1b5ba4b7 add independent fuzz to the renamed Octaver Fuzz pedal. Its wider olive enclosure has Down / Up / Direct and Fuzz / Tone / Level knob rows, a Vintage / Sustain / Gated Voice selector, and separate Octave and Fuzz switches with LEDs. Fuzz runs after the octave blend and before EQ Boost (PRE EQ), including when Octave is bypassed. The Clean knob sits beside Voice on the pedal and remains available in Device Controls. Existing controls and saved parameter IDs are retained. Older projects, presets, baselines and Compare snapshots without fuzz fields load with fuzz off and keep the exact octave/direct bypass signal; saved active fuzz tones from earlier development builds may sound different after these refinements. This is development behavior, not a released feature or an audition-approved audio-quality claim." },
     {
       type: "p",
       text: `**OpenStudio NAM Rack** is the built-in guitar and bass workspace: Neural Amp Modeler A1 and A2 pedal, amp, and full-rig captures in the track's FX chain, a native pedalboard in front, a cabinet IR and studio effects behind, and the whole tone saved as a preset or with the project. There is no paid tier; third-party captures and IRs keep their creators' licenses. The engineering contract is the [upstream NAM Rack guide](${REPO.namRackDoc}); this page is the setup path.`,
@@ -24,44 +23,34 @@ const doc: DocContent = {
       type: "ol",
       items: [
         "Click **FX** on the guitar track and add **OpenStudio NAM Rack** from the built-in effects list.",
-        "Select the live instrument input on the track header and enable **Monitor** or arm the track.",
+        `Pick the instrument input on the track header. Arm the track to hear the rack and record the dry input with the default Automatic monitoring. In Manual mode, enable **Monitor**. If you hear only the dry instrument, check [Audio input monitoring](${SITE_PATHS.docs}/audio-setup#input-monitoring) and your interface mix. Direct mode bypasses the rack for live inputs.`,
         "Choose **Guitar** or **Bass**.",
         "Set the interface gain once so it never clips, set input trim, and tune.",
       ],
     },
     {
       type: "p",
-      text: "The profile is a voicing selector, not a preset. It changes only hidden tracking and frequency behaviour: EQ Boost band centres (120 Hz to 12 kHz for Guitar, 50 Hz to 10 kHz for Bass), Octaver tracking down to B0/E1, the drive stages' low-end handling, and the Graphic EQ's 65 Hz band, which becomes a low shelf. It never rewrites a visible control value or swaps a capture or IR.",
+      text: "The instrument profile changes octave tracking, drive voicing and EQ frequencies. Bass extends tracking to low strings and turns the 65 Hz band into a low shelf. If the Gate threshold still matches the previous profile’s default, switching sets it to −65 dB for Bass or −80 dB for Guitar. Your capture, cabinet IR and manual EQ cuts stay in place.",
     },
     {
       type: "p",
       text: "The tuner observes the dry hardware input without joining the audible chain, so it adds no latency and needs neither record arm nor monitoring. It covers 27.5 to 1320 Hz, B0/E1 bass through upper guitar.",
     },
+    { type: "p", text: "Open **Signal chain** and select a stage to jump to its controls. For Gate, Pedal Capture, Room, Mod or Delay, this opens **Device controls**. Press `Esc` to return. In a short window, scroll the device area above the bottom row. In high contrast, a filled dot marks the active oversampling setting." },
 
     { type: "h2", id: "live-monitoring-performance", text: "Several live NAM Rack tracks" },
+    { type: "p", text: "Independent NAM Rack tracks can share the work across CPU cores. Adding another effect, instrument, sidechain or send can change which tracks run in parallel. OpenStudio keeps the selected drive quality. Recordings use the dry input before FX, so a gap in live monitoring can sound different from the recorded take." },
+    { type: "h3", text: "If you hear crackles or distortion" },
     {
-      type: "callout",
-      tone: "note",
-      label: "Multicore monitoring — development checkout",
-      text: "Reviewed October 24, 2026 against app commit 1b5ba4b7. With at least two eligible audio tracks, OpenStudio automatically processes independent NAM Rack tracks across CPU cores. The helper count follows physical CPU cores minus one, capped at 127; the main audio callback also processes tracks. This is unreleased behavior.",
+      type: "ol",
+      items: [
+        "Replay the loudest section with all instruments. Check the interface input first. If only the master clips, lower the track faders to keep the amp drive intact.",
+        "**Output peaks reduced recently** means the rack softened peaks before the fader. Lower the rack’s **Output** in small steps. For a tail that builds up, compare with **Pad** off, then with Reverb off. Let the tails fade between passes.",
+        "**Overload** means processing missed a deadline. Open **Buffer** where available, or use [Audio Settings](/docs/audio-setup). Try a larger buffer with the same drive quality. Apply the change and verify **Active audio** before repeating the passage.",
+        "Play the dry take with the rack bypassed, then compare the processed playback and an export. This helps separate a recorded input problem from a live processing overload.",
+      ],
     },
-    {
-      type: "p",
-      text: "An eligible track has only NAM Rack effects in its input and track FX chains, with no instrument, ARA, sends or sidechain connections. Tracks with other effects or routing keep their existing serial processing; independent NAM tracks can still use multiple cores in the same project. Each rack keeps its effect order and selected quality. The scheduler adds zero buffering samples; device and effect latency still apply.",
-    },
-    {
-      type: "p",
-      text: "Raw recording stays before FX and uses separate audio storage, so an unfinished NAM job does not stop its recording tap. Monitoring can still drop during an overload. Unrelated tracks on the serial path continue processing and routing. Live input also now mixes with incoming sends while transport is stopped, preserving both contributions.",
-    },
-    {
-      type: "p",
-      text: `Four armed and monitored NAM Rack tracks at **16 samples**, and the **8-sample** stretch target, are still **not qualified as stable**. Check your complete preset, captures, IRs and active pedals on your interface; extra cores do not guarantee that buffer size. If monitoring crackles or the rack reports **Overload**, open Audio Settings, using the rack's **Buffer** button when available, and follow the [Audio setup](${SITE_PATHS.docs}/audio-setup) guide. The development dialog distinguishes **Active audio** from **Pending** rate/buffer edits: choose Apply or OK, then confirm the active buffer before testing. Choose a buffer that stays reliable with every track enabled.`,
-    },
-
-    {
-      type: "p",
-      text: "In the October 23 development checkout, **Output peaks reduced recently** means NAM Rack softened loud output peaks. Lower **Output** if you want less compression on loud notes. After three seconds without new activity, the message becomes neutral **Earlier output peaks were reduced** history. This is separate from **Overload**, which reports missed processing work, and from emergency safety muting. The full message wraps and is keyboard accessible.",
-    },
+    { type: "callout", tone: "warn", label: "Check the whole session", text: "Four monitored racks at 48 kHz and 16 samples with 4× drive have missed deadlines in extended tests. Neither 8 nor 16 samples is a reliable starting assumption. Test all active tracks, captures and pedals together before recording." },
 
     { type: "h2", id: "load-a-capture", text: "Load a capture" },
     {
@@ -82,8 +71,8 @@ const doc: DocContent = {
     {
       type: "callout",
       tone: "note",
-      label: "TONE3000 design update — development checkout",
-      text: "Reviewed October 8, 2026 against OpenStudio development commit b482852; this is not a shipped-release claim. The library shows the official logo, signed-in avatar and username, creator avatars, artwork, format, and creator description. The account avatar uses initials when no image is available. A compact **Browse** button followed by the T3K logo stays in the responsive header, with **Browse TONE3000** as its accessible name. Compact controls leave more height for the scrolling list; creator, license, instrument and character filters still apply to loaded results. In compact views, open **Selected · details & actions** for the selected tone and capture controls; loading captures opens it automatically. Narrow hosts let you scroll horizontally through all six library tabs. **Favorites**, **Created**, and **Downloaded** are online account collections; **Installed**, **Local Favorites**, and result stars remain local. Loaded tones retain source attribution and artwork when available. A real authenticated Select round trip and TONE3000 review remain release acceptance checks.",
+      label: "Find a tone on a small screen",
+      text: "Scroll across the library tabs and expand **Selected · details & actions** to reach the capture controls. Filter by creator, license, instrument or character. **Favorites**, **Created** and **Downloaded** belong to your TONE3000 account. **Installed**, **Local Favorites** and the stars on results are local.",
     },
     {
       type: "table",
@@ -144,11 +133,11 @@ const doc: DocContent = {
     { type: "h2", id: "pedalboard", text: "The pedalboard, before the amp" },
     {
       type: "p",
-      text: "Everything on the Pedals page changes what reaches the capture, so it shapes the distortion itself, not just the final balance. The order is fixed:",
+      text: "The pedals feed the capture in a fixed order. The Gate listens to the clean input and attenuates the signal after the pedals and models, before the cabinet and time effects.",
     },
     {
       type: "code",
-      code: "Input trim -> Gate -> Compressor -> Octaver Fuzz\n  -> EQ Boost (PRE EQ) -> Precision Drive -> Distortion\n  -> optional Pedal NAM capture -> Amp or Full-Rig NAM capture",
+      code: "Input trim -> Compressor -> Octaver Fuzz -> EQ Boost (PRE EQ)\n  -> Precision Drive -> Distortion -> optional Pedal NAM\n  -> Amp or Full-Rig NAM -> Gate attenuation",
     },
     {
       type: "table",
@@ -156,7 +145,7 @@ const doc: DocContent = {
       rows: [
         [
           "**Gate**",
-          "Threshold and Release before gain raises the noise floor. Set Threshold during a noisy pause, then lower it until sustained notes end naturally.",
+          "Set Threshold just above the idle noise. Adjust Release in Device controls so held notes fade without cutting off.",
         ],
         [
           "**Compressor**",
@@ -185,8 +174,10 @@ const doc: DocContent = {
       ],
     },
     {
-      type: "p",
-      text: "At bright Tone settings, Sustain now retains a 15% low-frequency contribution. Sustain's fixed level makeup follows Fuzz and Tone, strongest around the centre of Tone and tapering to zero at both ends. All three wet voices share a headroom trim before Clean Blend; the clean contribution keeps its level. Voice levels still depend on the source material and Tone position, so adjust Level when comparing sounds, especially at the Tone extremes. Combining octave voices uses a headroom pad derived from the mix controls only in the fuzz clipping and sag path; the clean blend and gate detector keep their incoming level, and octave tracking stays before fuzz. In Bass mode, Gated has a longer detector release, separate opening/closing thresholds and a short hold before closing. Guitar keeps its previous gate behavior and sag timing. The same pedal controls select these behaviors.",
+      type: "callout",
+      tone: "note",
+      label: "Development checkout: Octaver Fuzz",
+      text: "Start with **Octave** off to hear Fuzz alone. Compare Vintage, Sustain and Gated at matching levels. Then add Down or Up and blend in Direct. Gated holds the tail longer in Bass mode. Older presets without a fuzz setting open with Fuzz off.",
     },
     {
       type: "p",
@@ -194,23 +185,23 @@ const doc: DocContent = {
     },
     {
       type: "p",
-      text: "The unreleased October 18 refinements make Fuzz follow the interface CAL reference used by the native drive stages, while preserving the raw Clean Blend contribution. Set CAL from your interface specification; use Input trim and pedal Level for creative gain. Guitar/Vintage also has a bounded internal coupling change, so earlier active development tones may sound different. Compare Fuzz alone, with Drive, with Distortion and with both through your chosen amp and cabinet at the same playback volume. Exact-file tone preference and two-track hardware performance remain unqualified; these changes are not an audition-approved sound or crackle fix.",
+      text: "Set **CAL** from your interface specification. Use Input trim for creative gain. When stacking Fuzz, Drive and Distortion, lower one pedal’s Level to hear how hard it drives the next stage.",
     },
 
     {
       type: "p",
-      text: "The pedal's **Clean** knob supports drag, keyboard adjustment and Undo. Press Enter on the focused knob or right-click it for exact percentage entry; Escape cancels and double-click resets. While Fuzz is bypassed, the chosen blend is saved for when you engage it. Clean includes any active Direct, Down and Up voices. **Level** controls the whole blend before PRE EQ → Drive → Distortion → Pedal Capture → Amp, so raising Level drives those later stages harder. At 100% Clean and 0 dB Level, Fuzz passes its incoming mixture unchanged; the later gain stages still process it. The header's **OS / DRIVE** setting applies to Precision Drive and Distortion across all NAM Rack instances, not to Fuzz or NAM captures.",
+      text: "**Clean** blends the signal entering Fuzz, including the octave voices. Press Enter on the knob or right-click for an exact percentage. Escape cancels and double-click resets. **Level** changes the whole mixture before PRE EQ. With 100% Clean and 0 dB Level, you can compare the incoming mixture through the same amp.",
     },
 
     {
       type: "p",
-      text: "The October 23 development refinement reduces lower/mid Fuzz excitation in Vintage and Sustain while retaining their maximum-gain endpoint; Gated is unchanged. Moderate settings amplify less input noise but also give quieter late sustain. For a sustained, scooped sound in the direction of the Swollen Pickle reference, select Sustain and adjust through your amp and cabinet; OpenStudio is not a circuit replica or a matching-knob model. When stacking Fuzz, Drive and Distortion, use pedal Level to control excitation into the next stage. Set the rack Gate above the actual idle input noise, then adjust Release in Device Controls to preserve note endings. It detects the clean input and attenuates after the pedals/models, before cabinet and time effects. A threshold below the input noise leaves it open. No hidden gate is added; full-gain stacks can still amplify hiss strongly.",
+      text: "The header’s **OS / DRIVE** choice applies to Precision Drive and Distortion across NAM Rack instances. Changing it leaves Fuzz and NAM capture processing alone.",
     },
 
     { type: "h2", id: "after-the-amp", text: "After the amp" },
     {
       type: "p",
-      text: "After Cabinet Space the post section is reorderable: **Graphic EQ**, **Modulator**, **Stereo Delay**, and **Reverb** in the order you choose, then output trim, a safety guard, and the meters. A disabled Delay keeps its existing tail draining; changing its controls while off takes effect when you engage it again. The October 18 development optimizations skip unnecessary work only after the disabled Delay has no tail; hardware performance and tone still need qualification.",
+      text: "After Cabinet Space, arrange **Graphic EQ**, **Modulator**, **Stereo Delay** and **Reverb** in the order you want. Output trim, the peak guard and meters follow. Switching Delay off lets its tail drain. Edits to the disabled delay take effect the next time you enable it.",
     },
     {
       type: "p",
@@ -238,7 +229,7 @@ const doc: DocContent = {
     },
     {
       type: "p",
-      text: "In the October 22 development checkout, **Preset Library → Profile review** lists presets whose instrument label disagrees with the saved Guitar/Bass profile. The collection is available in either instrument mode, and each affected row shows both values. Loading the original preserves its saved profile. If the label was intended, choose **Create Bass copy…** or **Create Guitar copy…** in the selected preset's details or its row's **Actions** menu; use Actions in compact windows. Review the explanation, choose a unique name, and confirm **Create copy**. The independent copy gets the chosen active profile and matching label while retaining the other saved settings. Profile changes affect voicing and EQ frequencies, so audition the result. The original and current rack remain unchanged; the copy is not loaded automatically. Select its instrument mode to find and load it later. Existing names are not overwritten, and failures appear in the library.",
+      text: "Use **Preset Library → Profile review** to find a mismatch between a preset’s label and saved profile. Loading the original preserves its sound settings. To try the other profile, open **Actions**, choose **Create Bass copy…** or **Create Guitar copy…**, give it a new name and confirm **Create copy**. Switch profiles to find the copy and load it yourself. Making the copy leaves your current rack and the original preset untouched.",
     },
     {
       type: "ul",

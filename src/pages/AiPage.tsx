@@ -197,7 +197,7 @@ const AiPage = () => {
               and Song Sections.
             </p>
             <p className="sp-body max-w-[440px] mb-[16px]">
-              The models run through a diffusers pipeline. In our ACE-Step benchmark that path came in almost three
+              These three models use Diffusers. In our ACE-Step benchmark that path came in almost three
               times faster than the equivalent ComfyUI graph.
             </p>
             <ArrowLink to={blogPostPath("ace-step-diffusers-almost-3x-faster")}>Read the benchmark</ArrowLink>
@@ -252,6 +252,11 @@ const AiPage = () => {
           Licence access and hardware support depend on the model. Intel Macs can
           run the base app, but the managed AI runtime currently targets Apple silicon.
         </HonestCallout>
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <span className="sp-body">In development</span>
+          <ArrowLink to={`${docPath("ai-runtime-setup")}#ace-music-flash`}>Set up ACE Music V1 Flash</ArrowLink>
+          <ArrowLink to={docPath("speech-and-dubbing")}>Record a voice and dub a scene</ArrowLink>
+        </div>
       </div>
 
       <div className="sp-container mt-6">

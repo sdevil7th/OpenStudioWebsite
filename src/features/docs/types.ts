@@ -14,7 +14,7 @@ export type DocBlock =
   | { type: "p"; text: string }
   | { type: "ul"; items: string[] }
   | { type: "ol"; items: string[] }
-  | { type: "table"; head: string[]; rows: string[][] }
+  | { type: "table"; head: string[]; rows: string[][]; layout?: "shortcuts" }
   | { type: "code"; lang?: string; code: string }
   | { type: "callout"; tone: "warn" | "note" | "good"; label: string; text: string }
   | { type: "shot"; src: string; alt: string; caption?: string }

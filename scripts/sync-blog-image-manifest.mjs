@@ -20,6 +20,16 @@ const dateFormatter = new Intl.DateTimeFormat("en", {
 });
 
 const blogPostSeoOverrides = {
+  "whats-new-in-openstudio-since-0-1-09": {
+    author: "Sourav Das",
+    dateModified: "2026-12-19",
+    seoDescription:
+      "Explore the work since OpenStudio 0.1.09, from vocal comping, MIDI grooves and FX Rack to music generation, video scoring, dubbing and render queues.",
+    imageAlt:
+      "A yellow Kolkata taxi leaves three colorful audio waveforms on a rain-soaked road by Howrah Bridge at dusk.",
+    imagePosition: "75% 50%",
+    keywords: ["OpenStudio", "music production", "vocal comping", "MIDI", "film scoring", "dubbing", "FX Rack"],
+  },
   "a-diwali-gift-for-openstudio": {
     author: "OpenStudio team",
     dateModified: "2026-11-07",
@@ -290,6 +300,7 @@ const createBlogIndex = async (images) => {
           ...(image ? { image } : {}),
           ...(image ? { imageAlt: override?.imageAlt ?? `${title} social share image` } : {}),
           ...(override?.imageFit ? { imageFit: override.imageFit } : {}),
+          ...(override?.imagePosition ? { imagePosition: override.imagePosition } : {}),
           ...(override?.keywords ? { keywords: override.keywords } : {}),
           seoDescription: override?.seoDescription ?? truncateSummary(dek, 160),
           seoTitle: getSeoTitle(title, override?.seoTitle),

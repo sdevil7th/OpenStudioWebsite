@@ -82,6 +82,13 @@ export const DOCS: DocMeta[] = [
     sourceUrl: REPO.implementedFeatures,
   },
   {
+    slug: "speech-and-dubbing",
+    title: "Speech & dubbing",
+    summary: "Record a voice reference, direct a line, compare takes and export a dub against picture.",
+    group: "working",
+    sourceUrl: REPO.manual,
+  },
+  {
     slug: "rendering-and-export",
     title: "Rendering & export",
     summary: "Sources, bounds, formats, stems, the render queue, and project archiving.",
