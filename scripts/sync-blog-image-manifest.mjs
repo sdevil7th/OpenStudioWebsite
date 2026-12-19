@@ -26,7 +26,8 @@ const blogPostSeoOverrides = {
     seoDescription:
       "Explore the work since OpenStudio 0.1.09, from vocal comping, MIDI grooves and FX Rack to music generation, video scoring, dubbing and render queues.",
     imageAlt:
-      "OpenStudio shows three vocal takes above guitar and bass tracks. A note beneath the screen reads “keep the breath”. Headphones rest beside the laptop.",
+      "A yellow Kolkata taxi leaves three colorful audio waveforms on a rain-soaked road by Howrah Bridge at dusk.",
+    imagePosition: "75% 50%",
     keywords: ["OpenStudio", "music production", "vocal comping", "MIDI", "film scoring", "dubbing", "FX Rack"],
   },
   "a-diwali-gift-for-openstudio": {
@@ -299,6 +300,7 @@ const createBlogIndex = async (images) => {
           ...(image ? { image } : {}),
           ...(image ? { imageAlt: override?.imageAlt ?? `${title} social share image` } : {}),
           ...(override?.imageFit ? { imageFit: override.imageFit } : {}),
+          ...(override?.imagePosition ? { imagePosition: override.imagePosition } : {}),
           ...(override?.keywords ? { keywords: override.keywords } : {}),
           seoDescription: override?.seoDescription ?? truncateSummary(dek, 160),
           seoTitle: getSeoTitle(title, override?.seoTitle),

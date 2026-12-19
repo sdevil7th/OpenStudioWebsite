@@ -41,6 +41,7 @@ const BlogPage = () => {
                 sizes="(max-width: 640px) calc(100vw - 42px), (max-width: 900px) calc(100vw - 70px), (max-width: 1240px) calc((100vw - 70px) * 0.575), 673px"
                 alt={featured.imageAlt ?? featured.title}
                 src={featured.image}
+                style={{ objectPosition: featured.imagePosition }}
               />
             ) : null}
             <div className="p-[32px_34px] flex flex-col justify-center">
@@ -74,6 +75,7 @@ const BlogPage = () => {
                   alt={post.imageAlt ?? post.title}
                   loading="lazy"
                   src={post.image}
+                  style={{ objectPosition: post.imagePosition }}
                 />
               ) : null}
               <div className="p-[20px_22px_22px] flex flex-col gap-[9px] flex-1">
