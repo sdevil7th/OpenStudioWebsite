@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { chromium, devices } from "playwright";
 import { preview } from "vite";
+import { statsEndpoint } from "./helpers/github-stats.mjs";
 
 const read = path => JSON.parse(readFileSync(new URL("../dist/" + path, import.meta.url), "utf8"));
 const manifest = read(".vite/manifest.json");
@@ -27,7 +28,7 @@ test("production route payloads and phone actions", { timeout: 90_000 }, async t
       await page.route("https://**/*", route => route.abort());
       const updated = { ...summary, fetchedAt: new Date(Date.parse(summary.fetchedAt) + 60000).toISOString(),
         latestRelease: { tagName: "v9.8.7" } };
-      await page.route("**/public-github-stats/github/summary.json", route => route.fulfill({ json: updated }));
+      await page.route(statsEndpoint(base, "summary"), route => route.fulfill({ json: updated }));
       await page.goto(base);
       await ready(page);
       const hero = page.locator(".sp-hero-stack");
@@ -65,7 +66,7 @@ test("production route payloads and phone actions", { timeout: 90_000 }, async t
         assert.equal(await shortcut.getAttribute("href"), await page.locator("#" + id)
           .getByRole("link", { name: "Download for " + label, exact: true }).getAttribute("href"));
       }
-      await page.route("**/public-github-stats/github/repository.json", route => route.fulfill({ json: snapshot }));
+      await page.route(statsEndpoint(base, "repository"), route => route.fulfill({ json: snapshot }));
       await page.goto(base + "releases/");
       await ready(page);
       assert.equal(count("/github/repository.json"), 1);

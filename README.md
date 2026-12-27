@@ -331,7 +331,9 @@ Illustrative AI runtime manifest shape (example versions, hashes and sizes below
 }
 ```
 
-Home, Community and Releases read public statistics from GitHub. Every six hours, a workflow checks the desktop repository and publishes validated statistics to the `public-github-stats` branch. Home and Community load only `github/summary.json`. Releases uses the full `github/repository.json` history. Each page shows when its data was collected. Returning visitors can see their last validated snapshot across reloads, including when a refresh fails. Release download totals count desktop app packages. The download page and updater manifests use the validated website deployment. Only the download page fetches `/releases/latest.json` for checksums. See [how the stats refresh works](docs/api-abuse-protection.md).
+Home, Community and Releases show GitHub statistics and the time they were collected. Home and Community load only `github/summary.json`. Releases uses the full `github/repository.json` history. The build checks both files on the `public-github-stats` branch before using its six-hour refreshes. If the branch is unavailable or either file fails validation, browsers check the website's own static files. In that mode new figures arrive with website deployments. A later build automatically selects the public branch when both files pass validation. Returning visitors retain their newest validated snapshot across reloads.
+
+Release download totals count desktop app packages. The download page and updater manifests use the validated website deployment. Only the download page fetches `/releases/latest.json` for checksums. See [how the stats refresh works](docs/api-abuse-protection.md).
 
 ## Environment Variables And Secrets
 

@@ -1,7 +1,7 @@
+import { githubStatsBase } from "@/data/generatedGithubSummary";
 import type { GithubRepoSnapshot } from "../../shared/github-snapshot";
 
 export const STATS_REFRESH_MS = 6 * 60 * 60_000;
-const baseUrl = "https://raw.githubusercontent.com/sdevil7th/OpenStudioWebsite/public-github-stats/github";
 
 type Collection = Pick<GithubRepoSnapshot, "fullName" | "fetchedAt">;
 
@@ -43,7 +43,7 @@ export function createGithubCache<T extends Collection>(
 
   const refresh = async () => {
     try {
-      const response = await fetch(`${baseUrl}/${kind}.json`, {
+      const response = await fetch(`${githubStatsBase}/${kind}.json`, {
         signal: AbortSignal.timeout(8000),
         headers: { Accept: "application/json" },
       });

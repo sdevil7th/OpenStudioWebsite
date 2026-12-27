@@ -20,3 +20,13 @@ Record the date, starting revision, changed behavior, checks, failures and follo
 - `npm run verify:perf` failed on Home in both profiles. All measured timing and layout budgets passed, but the existing remote [GitHub statistics summary](https://raw.githubusercontent.com/sdevil7th/OpenStudioWebsite/public-github-stats/github/summary.json) returned 404. The other eight route/profile checks passed. `git ls-remote origin refs/heads/public-github-stats` returned no matching branch. The bundled fallback and the HTTP error gate remain in place. Verify the separate statistics publishing workflow before rollout. See `output/review/studio/perf.json`.
 
 **Outstanding.** The launch flag remains off. Confirm deployed CDN headers, DNS, TLS, endpoint availability, physical devices, accessibility and recovery before activation. Editor and creator development is tracked separately in the application repository. Browser checks here used simulated device signals.
+
+## 2026-12-27 · Statistics refresh follow-up
+
+**Starting point.** At `cd31d6f`, the Home performance failure above came from an unconditional link to the separate statistics branch. The remote advertised `main` and no `public-github-stats` head. Anonymous requests for both branch files and the workflow path on `main` returned 404.
+
+**Change.** The existing GitHub synchronization step now checks both public files anonymously against the configured repository and expected schemas. When either check fails, a build warning identifies the issue and refreshes use the website's existing static files. The normal collector, local cache, six-hour deadlines, offline fallback, installer data and performance budgets remain intact. [Source selection and limitations](api-abuse-protection.md#github-statistics).
+
+**Evidence.** With Studio disabled, the production build warned about the missing public file and selected `/github`. Build, lint, all 265 website tests and all ten unmodified performance checks passed. The 22 local HTTP comparisons and the hashes of seven update feeds, redirect rules and download catalog still matched the pre-implementation build. Chromium at widths 390, 768 and 1440 retrieved the actual static summary once across Home and Community, loaded history only on Releases and retained it after an offline refresh. See `output/review/studio/stats/` for `full.log`, `perf.json`, `cold.log` and `http-checks.log`.
+
+**Remaining.** The public branch remains absent. Statistics can change with website deployments in this mode. After the scheduled workflow publishes both files, a subsequent website build can enable independent refreshes. No remote changes, new services, deployments or fees.

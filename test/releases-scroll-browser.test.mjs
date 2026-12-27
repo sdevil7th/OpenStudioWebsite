@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { preview } from "vite";
+import { statsEndpoint } from "./helpers/github-stats.mjs";
 
 const snapshot = JSON.parse(readFileSync(new URL("../public/github/repository.json", import.meta.url), "utf8"));
 const desktop = snapshot.releases.filter(release => /^v\d/.test(release.tagName));
@@ -216,7 +217,8 @@ test("delayed release data registers new cards and reveals notes taller than the
           localStorage.setItem("openstudio.analytics-consent.v1", JSON.stringify({ choice: "rejected", time: Date.now() }));
           if (noObserver) delete window.IntersectionObserver;
         }, entry.noObserver ?? false);
-        await context.route("**/github/repository.json", async route => {
+        const endpoint = statsEndpoint(server.resolvedUrls.local[0], "repository");
+        await context.route(endpoint, async route => {
           await gate;
           await route.fulfill(entry.failedResponse
             ? { status: 503, body: "Unavailable" }
@@ -226,7 +228,7 @@ test("delayed release data registers new cards and reveals notes taller than the
         await openReleases(page, server.resolvedUrls.local[0], entry.navigation);
         // Ensure classification has already happened before the response arrives.
         await waitForReveal(page, desktop[0].tagName);
-        const response = page.waitForResponse(response => new URL(response.url()).pathname.endsWith("/public-github-stats/github/repository.json"));
+        const response = page.waitForResponse(response => endpoint(new URL(response.url())));
         release();
         assert.equal((await response).status(), entry.failedResponse ? 503 : 200);
         if (entry.failedResponse) {

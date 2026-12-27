@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { createServer, preview } from "vite";
+import { statsEndpoint } from "./helpers/github-stats.mjs";
 
 const published = JSON.parse(readFileSync(new URL("../public/github/latest-release.json", import.meta.url), "utf8"));
 const supportName = "OpenStudio-9.8.7-linux-x86_64-with-support.tar.gz";
@@ -146,7 +147,7 @@ test("Releases promotes the deployed installer while newer GitHub assets survive
     await page.clock.setFixedTime(new Date(snapshot.fetchedAt));
     const base = server.resolvedUrls.local[0];
     let offline = false;
-    const endpoint = "**/public-github-stats/github/repository.json";
+    const endpoint = statsEndpoint(base, "repository");
     await page.route(endpoint, route => route.fulfill(offline ? { status: 503 } : { json: updated }));
     await page.goto(base + "releases");
     const card = tag => page.locator(`.sp-card[id="${tag}"]`);
@@ -172,7 +173,7 @@ test("Releases promotes the deployed installer while newer GitHub assets survive
 
     offline = true;
     await page.clock.setFixedTime(new Date(Date.parse(snapshot.fetchedAt) + 7 * 60 * 60_000));
-    const failedRefresh = page.waitForResponse(endpoint);
+    const failedRefresh = page.waitForResponse(response => endpoint(new URL(response.url())));
     await page.goto(base + "releases");
     assert.equal((await failedRefresh).status(), 503);
     await upcoming.waitFor();

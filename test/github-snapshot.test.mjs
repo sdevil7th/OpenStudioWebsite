@@ -5,6 +5,43 @@ import { createServer } from "vite";
 
 const published = JSON.parse(readFileSync(new URL("../public/github/repository.json", import.meta.url), "utf8"));
 
+test("build selects the public statistics only after verifying both anonymous feeds", async () => {
+  const vite = await createServer({ logLevel: "silent", server: { middlewareMode: true, ws: false } });
+  try {
+    const { selectGithubStatsSource } = await vite.ssrLoadModule("/shared/github-stats-source.ts");
+    const summary = JSON.parse(readFileSync(new URL("../public/github/summary.json", import.meta.url), "utf8"));
+    const base = "https://raw.githubusercontent.com/sdevil7th/OpenStudioWebsite/public-github-stats/github";
+    const requested = [];
+    const ready = await selectGithubStatsSource(published.fullName, async (url, options) => {
+      requested.push(url);
+      assert.ok(options.signal instanceof AbortSignal);
+      assert.equal(options.redirect, "error");
+      assert.equal(options.headers, undefined, "never forward a build token");
+      return Response.json(url.endsWith("/summary.json") ? summary : published);
+    });
+    assert.deepEqual(requested.sort(), [base + "/repository.json", base + "/summary.json"]);
+    assert.deepEqual(ready, { baseUrl: base });
+
+    for (const [file, failure] of [
+      ["summary", () => new Response(null, { status: 404 })],
+      ["repository", () => new Response(null, { status: 503 })],
+      ["summary", () => new Response("invalid JSON")],
+      ["summary", () => Response.json({ ...summary, fullName: "other/repo" })],
+      ["repository", () => Response.json({ ...published, releases: [] })],
+      ["repository", () => { throw new Error("Timed out"); }],
+    ]) {
+      const result = await selectGithubStatsSource(published.fullName, async url => {
+        if (url.endsWith(`/${file}.json`)) return failure();
+        return Response.json(url.endsWith("/summary.json") ? summary : published);
+      });
+      assert.equal(result.baseUrl, "/github");
+      assert.ok(result.warning);
+    }
+  } finally {
+    await vite.close();
+  }
+});
+
 test("a visible subscriber refreshes at response expiry and retries at the backoff deadline", async t => {
   const vite = await createServer({ logLevel: "silent", server: { middlewareMode: true } });
   const doc = new EventTarget();
