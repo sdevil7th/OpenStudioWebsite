@@ -29,6 +29,8 @@ The application plan is in `OpenStudio/docs/platform/README.md` on the matching 
 
 For a new website route, change [canonical paths](../src/constants/routes.ts), [client routing](../src/App.tsx), [prerendering](../src/prerender.tsx), route metadata and [Netlify rules](../netlify.toml) together. Preserve old aliases and real HTTP 404 plus noindex on unknown pages. Keep the existing [source structure](source-structure.md), type checks, Tailwind conventions, published branding and lazy routes. Do not import the app's React build, runtime or audio assets into this site.
 
+The [private test guide](studio-preview.md) covers device checks, backup and recovery, local release kits and rollback. Keep it outside the public guide catalog while the editor and creator workflows are in development.
+
 ## Verify the optional Studio entry
 
 The only enabled value is the literal string `true` for `VITE_STUDIO_ENABLED`. The destination is fixed at `https://studio.openstudio.org.in/`. The website never loads editor code, checks its availability, or forwards page parameters. Visitors follow a regular link with no referrer. Existing Netlify routing and download endpoints remain independent. There is no local `/studio` route.

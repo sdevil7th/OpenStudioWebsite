@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { createServer, loadEnv, preview } from "vite";
@@ -7,6 +7,19 @@ import { LINUX_APPCAST_PATH, RELEASE_PUBLISH_INPUT_PATHS } from "../scripts/rele
 
 const destination = "https://studio.openstudio.org.in/";
 const enabled = loadEnv("production", process.cwd(), "VITE_STUDIO_ENABLED").VITE_STUDIO_ENABLED === "true";
+
+test("editor opt-in never publishes a creator destination or an unreviewed guide", async () => {
+  const pages = (await readdir("dist", { recursive: true })).filter(path => path.endsWith(".html"));
+  assert.ok(pages.includes("index.html"));
+  for (const path of pages) {
+    const html = await readFile(`dist/${path}`, "utf8");
+    assert.doesNotMatch(html, /community\.openstudio\.org\.in|\/docs\/studio-preview\b/i, path);
+    if (!enabled) assert.doesNotMatch(html, /studio\.openstudio\.org\.in/i, path);
+    for (const [, href] of html.matchAll(/href="(https:\/\/studio\.openstudio\.org\.in[^"]*)"/gi)) {
+      assert.equal(href, destination, path);
+    }
+  }
+});
 
 test("only the literal build opt-in exposes the fixed Studio destination", async () => {
   const original = process.env.VITE_STUDIO_ENABLED;
@@ -45,9 +58,11 @@ test("public appcasts and manifests are served byte-for-byte and Studio adds no 
     assert.equal(response.status, 200, path);
     assert.deepEqual(Buffer.from(await response.arrayBuffer()), await readFile(`public/${path}`), path);
   }
-  const unknown = await fetch(new URL("studio", base), { redirect: "error" });
-  assert.equal(unknown.status, 404);
-  assert.match(await unknown.text(), /name="robots" content="noindex/);
+  for (const path of ["studio", "docs/studio-preview", "community/releases/example"]) {
+    const unknown = await fetch(new URL(path, base), { redirect: "error" });
+    assert.equal(unknown.status, 404, path);
+    assert.match(await unknown.text(), /name="robots" content="noindex/);
+  }
 });
 
 test("the built website keeps browser and desktop entry points separate", { timeout: 60_000 }, async (t) => {

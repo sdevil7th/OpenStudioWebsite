@@ -1,0 +1,39 @@
+# Studio preview and release kits
+
+**Maintainer draft · 27 December 2026.** The application source reference is OpenStudio `bd4e8b4` for release kits and `fd04e11` for the disconnected moderation prototype. These development commits are on `codex/web-mobile-platform`. This page lives outside the public guide catalog. It does not announce a release, a live community service or a supported device list.
+
+## Device walkthrough for an invited test
+
+Use only an approved test origin or a development build, a disposable recording and public text cleared for testing. Do not enter account credentials or open an irreplaceable session. Confirm the app build and origin before using any instructions below.
+
+| Device | First session | Check before leaving |
+|---|---|---|
+| Browser on a computer | Open Studio in a secure context. Import a short audio clip or choose Record. Allow microphone access when prompted. Stop and listen back. | Wait for a successful local save. Download an editable project ZIP and reopen it. Verify offline reload after the app has finished caching. |
+| iPhone and iPad | In Safari use Share → Add to Home Screen if available. Start the test from that icon. Try portrait and landscape. On iPad resize the window while stopped. | Confirm that the playhead, selected clip and controls remain usable. Test reopening from the same icon. Check the actual downloaded file in Files. |
+| Android phone and tablet | Test a reviewed Android build separately from the browser app. Record a take in Studio. If the build offers Quick recorder, save a second take there and bring it into the editor. | Check microphone denial, device rotation and interrupted capture. Verify the selected document destination and reopen the exported file. Record whether the host and picker support JSON kits. |
+
+Browser profiles, standalone installations and native apps can have different storage. A saved workspace can disappear if site data is removed or the device evicts browser storage. Export a backup before switching browsers, changing origins, installing a separate client or replacing a project. Keep the app foregrounded while recording. Use headphones for overdubs. Test monitoring, latency and input routing separately on each device.
+
+## Choose the correct file
+
+- **Stereo mix** gives a listener an audio file. Check playback and levels before sharing.
+- **Editable project** keeps source recordings, including audio hidden by trims. Keep this ZIP private unless every source is intended for the recipient.
+- **Return to desktop** is for a collected desktop project and a matching reference mix rendered from time zero. Verify alignment. Keep the reference track locked, add a new take, then select the unchanged collected descriptor when returning. Extract the result into a duplicate of the collection. Confirm that the original desktop tracks and effects remain and that the new take plays once. A mismatch should stop the return.
+- **Export release kit** downloads public metadata and a listening link. It does not contain music or a project. Anyone who obtains the file can read and redistribute the fields.
+
+## Try a release with a second listener
+
+1. Open **Artist preview → My release**. Enter a stage name, title and a public SoundCloud track or YouTube video link. Include credits and tags only when approved. Check the link's audience on the hosting service. Studio cannot determine whether a link is public or unlisted.
+2. Save the preview, read the card and confirm permission. Export the kit. Check `openstudio-release.json` before sending it yourself. No public listing is created. Changing the form should require a refreshed preview and fresh confirmation.
+3. On the listener's device, open **Discover → Import kit**. Review the file, then choose **Add to library**. The maximum file size is 8 KiB. Search by title, artist, credits or tags. Follow an artist, add a release to Playlist or write a private comment. Copying a listening URL does not play it.
+4. Test a report on the imported card. It should disappear from discovery until the listener dismisses the report in **Safety** or removes the kit. Blocking hides kits with that artist name. Unverified names can collide. Local actions do not notify artists, hosting services or moderators.
+5. **Unpublish preview** hides the creator's local card and keeps the draft. It cannot recall a downloaded file, remove another listener's copy or take down an external song. **Safety → Delete artist data** removes the local draft, library, comments, follows, playlist, blocks and reports after confirmation. Confirm that the music workspace survives.
+
+The prototype moderation store is disabled and has no public transport or identity service. Keep public posting, public comments and public reporting unavailable. Before enabling them, verify a staffed escalation route, identity checks, retention, appeals, deletion, traffic limits and hard spending controls. A local report is never an abuse or copyright filing.
+
+## Launch and rollback
+
+- Keep `VITE_STUDIO_ENABLED` unset or false by default. [Review the launch checks](studio-platform.md#verify-the-optional-studio-entry). The opt-in enables the single approved editor destination only. It grants no permission to register services, change DNS, expose an API or publish this guide.
+- Before a release, replace the development references with the exact reviewed build and verify every label and device step. Capture results for first install, offline reopening, permission failure, data export and recovery. Confirm free capacity, TLS, headers and service-worker updates on the intended origin. Verify the website's existing installer redirects, appcasts, manifests, navigation and genuine 404s.
+- If editor launch fails, stop invitations and rebuild the website with the flag disabled and the same validated release inputs. Confirm link removal across prerendered pages and browser navigation. Keep the original editor origin reachable for recovery. Removing a link does not update existing installed apps.
+- If the editor itself regresses, restore a previously reviewed build only after checking that it can read the current workspace format. Otherwise provide a compatible recovery build on the same origin. Never clear user storage during rollback. Verify an offline reopen, export and desktop return with a disposable session. Record the build identifiers, symptoms, affected clients and disposition in the [work log](studio-work-log.md).
