@@ -60,3 +60,7 @@ Updated the private preview guide from website commit 6f55f19. Recorded the Goog
 ## 2026-12-27 · development build 33a7468
 
 Updated the private walkthrough from website commit 5e11259. Separated direct Google Drive and Hugging Face sign-in from the optional computer companion. Documented per-project consent, codes, synchronization on reopen, Android network constraints, retained history and the remaining authorization and hardware gates. The app's offline update and rollback rehearsal used fb82948 as the prior build. All four disabled-launcher website checks passed, including byte comparisons for appcasts and manifests. See output/review/studio/direct/entry.log. No public guide, release file, redirect, hosting, identity, credential or billing changes.
+
+## 2026-12-27 · Owner-only Google Drive pilot
+
+Added a stand-alone project sync privacy supplement and maintainer guidance at 48fd183. Passed 18 script-free offline layout checks across Chromium, Firefox and WebKit at six widths each. See output/review/studio/privacy-pilot/layout.log. The application stages the reviewed notice on the separate Studio origin. Its local Pages check returned the exact bytes with no-store and noindex at /privacy. The consent link uses that path. The Netlify site, public launcher, product metadata, DNS and payment settings remain unchanged. No live sign-in or public privacy deployment is claimed.
