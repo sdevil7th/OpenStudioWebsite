@@ -1,6 +1,6 @@
 # OpenStudio web and mobile launch plan
 
-**Planning only · 27 December 2026.** Keep [openstudio.org.in](https://openstudio.org.in) and its current website on Netlify. Preserve Studio Paper styling, performance and the updater contracts in the [README](../README.md) and [release instructions](../RELEASE_SYNC.md). No deployment, DNS change, account enrollment or product availability is implied.
+**Development · 27 December 2026.** The local W0 checks and W1 entry points are implemented behind a build flag. [Work log](studio-work-log.md). Keep [openstudio.org.in](https://openstudio.org.in) and its current website on Netlify. Preserve Studio Paper styling, performance and the updater contracts in the [README](../README.md) and [release instructions](../RELEASE_SYNC.md). No deployment, DNS change, account enrollment or product availability is implied.
 
 The application plan is in `OpenStudio/docs/platform/README.md` on the matching `codex/web-mobile-platform` branch. This website branch starts at `codex/december-studio-guides` commit `884e955`. Reconcile any later guide edits from that parent before editing the same pages. Coordinate through versioned links and an approved release checklist. The website must keep building without a sibling application checkout.
 
@@ -28,6 +28,22 @@ The application plan is in `OpenStudio/docs/platform/README.md` on the matching 
 | W4 · public launch | Update the existing [community page](../src/pages/CommunityPage.tsx) with a curated example and a link to the separate experience after moderation approval. Add new website routes only where needed. | Check mobile navigation, keyboard order, accessible names, touch spacing, dark and light presentation where supported, reduced motion and no new eager animation or editor downloads. |
 
 For a new website route, change [canonical paths](../src/constants/routes.ts), [client routing](../src/App.tsx), [prerendering](../src/prerender.tsx), route metadata and [Netlify rules](../netlify.toml) together. Preserve old aliases and real HTTP 404 plus noindex on unknown pages. Keep the existing [source structure](source-structure.md), type checks, Tailwind conventions, published branding and lazy routes. Do not import the app's React build, runtime or audio assets into this site.
+
+## Verify the optional Studio entry
+
+The only enabled value is the literal string `true` for `VITE_STUDIO_ENABLED`. The destination is fixed at `https://studio.openstudio.org.in/`. The website never loads editor code, checks its availability, or forwards page parameters. Visitors follow a regular link with no referrer. Existing Netlify routing and download endpoints remain independent. There is no local `/studio` route.
+
+For an isolated local build with access to the normal release inputs, run these checks from the website root. Keep the flag consistent across the client build, prerendering and tests. The examples use POSIX shell syntax.
+
+```sh
+VITE_STUDIO_ENABLED=true npm run build
+VITE_STUDIO_ENABLED=true node --test --test-concurrency=1 test/studio-entry.test.mjs test/download-routing.test.mjs test/github-release-browser.test.mjs test/docs-navigation-browser.test.mjs
+VITE_STUDIO_ENABLED=false npm run build
+VITE_STUDIO_ENABLED=false npm test
+npm run lint
+```
+
+Keep the public build disabled until the editor origin, installation and recovery workflows pass their release gates. Roll back by disabling the flag and rebuilding with the validated current appcasts and manifests. This removes entry links while leaving local editor projects at their own origin. Do not replace the editor with a redirect.
 
 ## Isolation and rollout checks
 

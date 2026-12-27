@@ -4,9 +4,9 @@ import PageSeo from "@/components/PageSeo";
 import { downloadUpgradeNote, systemRequirementMatrix } from "@/data/downloads";
 import { REPO } from "@/data/siteContent";
 import { SITE_PATHS, docPath } from "@/constants/routes";
-import { SITE_URL } from "@/constants/site";
+import { SITE_URL, STUDIO_URL } from "@/constants/site";
 import { abbreviateDigest, formatBytes, formatLongDate } from "@/lib/format";
-import { ArrowLink, Cta, DownloadCta, Eyebrow, GradIcon, WarnCallout } from "@/components/ui/primitives";
+import { ArrowLink, Cta, DownloadCta, Eyebrow, GradIcon, StudioCta, WarnCallout } from "@/components/ui/primitives";
 import { orderPlatforms, PLATFORMS, PLATFORM_ORDER, usePlatform, type PlatformId } from "@/hooks/usePlatform";
 import { useReleaseInfo, type PlatformArtifact } from "@/hooks/useReleaseInfo";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
@@ -79,9 +79,14 @@ const CopyDownloadLink = () => {
   return (
     <div>
       <p className="text-[15px] -mt-[4px] mb-[14px]">Open this page on your computer to install the app.</p>
-      <button type="button" className="sp-btn w-full" onClick={copy} onBlur={() => {
-        if (result === "copied") setResult(null);
-      }}>
+      <button
+        type="button"
+        className={STUDIO_URL ? "sp-btn sp-btn--outline w-full justify-center" : "sp-btn w-full"}
+        onClick={copy}
+        onBlur={() => {
+          if (result === "copied") setResult(null);
+        }}
+      >
         <Copy aria-hidden="true" size={17} strokeWidth={1.7} />
         <span aria-live="polite">{result === "copied" ? "Link copied" : "Copy desktop download link"}</span>
       </button>
@@ -136,6 +141,7 @@ const DownloadPage = () => {
         </p>
         {phone ? (
           <>
+            <StudioCta primary className="w-full justify-center mb-5" />
             <CopyDownloadLink />
             <div className="grid grid-cols-3 gap-2 mt-3 mb-[18px]">
               {PLATFORM_ORDER.map((id) => (
@@ -153,13 +159,18 @@ const DownloadPage = () => {
         ) : (
           <div className="flex items-center gap-[16px] flex-wrap mb-[12px]">
             {detected ? (
-              <DownloadCta direct withSize />
+              <>
+                <DownloadCta direct withSize />
+                <StudioCta />
+              </>
+            ) : STUDIO_URL ? (
+              <StudioCta primary />
             ) : (
               <Cta href={artifactFor(primary.id)?.directUrl ?? primary.href} icon={Download}>
                 Download for {primary.label}
               </Cta>
             )}
-            {others.map((entry) => (
+            {(STUDIO_URL && !detected ? platforms : others).map((entry) => (
               <Cta
                 key={entry.id}
                 href={artifactFor(entry.id)?.directUrl ?? entry.href}

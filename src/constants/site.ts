@@ -3,6 +3,9 @@ import { withVersionQuery } from "../../shared/asset-image-plan";
 
 export const SITE_NAME = "OpenStudio";
 export const SITE_URL = "https://openstudio.org.in";
+// The build can opt into this one destination. User input and runtime config
+// cannot substitute a different host, path, or query string.
+export const STUDIO_URL = import.meta.env.VITE_STUDIO_ENABLED === "true" ? "https://studio.openstudio.org.in/" : null;
 export const SITE_DESCRIPTION =
   "Free, open source DAW for Windows, macOS, and Linux — music production software with stem separation, pitch editing, MIDI instruments, plugin hosting, audio editing, and mixing.";
 export const SITE_TAGLINE = "The synthetic atmosphere for serious production workflows.";

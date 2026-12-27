@@ -24,8 +24,9 @@ import { getPrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useGithubSummary } from "@/hooks/useGithubSummary";
 import { REPO } from "@/data/siteContent";
 import { SITE_PATHS, docPath } from "@/constants/routes";
+import { STUDIO_URL } from "@/constants/site";
 import { formatStatsTime, formatBytes, formatCount, formatDate } from "@/lib/format";
-import { ArrowLink, Cta, DownloadCta, Eyebrow, Frame, GradIcon, Kicker } from "@/components/ui/primitives";
+import { ArrowLink, Cta, DownloadCta, Eyebrow, Frame, GradIcon, Kicker, StudioCta } from "@/components/ui/primitives";
 import { LiveStage, type StageSelection } from "@/features/daw-preview/stage/LiveStage";
 import HeroAuraBackdrop from "@/components/HeroAuraBackdrop";
 import LiveSession from "@/features/daw-preview/LiveSession";
@@ -410,6 +411,7 @@ const OpenSource = () => {
 
 const HomePage = () => {
   useSpReveal();
+  const platform = usePlatform();
   useFooterLead(useMemo(() => <GetStartedLead />, []));
 
   return (
@@ -441,7 +443,17 @@ const HomePage = () => {
               </ErrorBoundary>
             </Frame>
             <div className="flex items-center justify-center gap-[16px] flex-wrap mt-[2px] mb-[22px] sm:mt-[32px] min-[641px]:mt-[44px] sm:mb-[12px]" data-sp-reveal="hero">
-              <DownloadCta />
+              {STUDIO_URL && !platform ? (
+                <>
+                  <StudioCta primary />
+                  <DownloadCta variant="outline" />
+                </>
+              ) : (
+                <>
+                  <DownloadCta />
+                  <StudioCta />
+                </>
+              )}
               <ArrowLink to={SITE_PATHS.features} tone="plain">
                 See all features
               </ArrowLink>

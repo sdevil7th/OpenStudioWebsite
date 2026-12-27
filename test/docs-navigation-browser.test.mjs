@@ -72,6 +72,12 @@ test("documentation navigation follows the reader without moving the article or 
       link.getBoundingClientRect().top >= link.closest("aside").getBoundingClientRect().top - 1));
 
     await page.setViewportSize({ width: 390, height: 844 });
+    // The URL already has this fragment. Wait for the responsive sidebar
+    // to finish collapsing before a possible same-document navigation.
+    await page.waitForFunction(() => {
+      const groups = document.querySelectorAll(".sp-docs-sidebar details");
+      return groups.length === 2 && [...groups].every((group) => !group.open);
+    });
     await visit("/docs/keyboard-shortcuts#input-profiles");
     await page.waitForFunction(() => Math.abs(document.getElementById("input-profiles").getBoundingClientRect().top - 84) < 2);
     assert.equal(await page.locator(".sp-docs-sidebar details[open]").count(), 0);

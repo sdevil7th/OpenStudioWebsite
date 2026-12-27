@@ -13,6 +13,7 @@ interface Window {
 }
 
 interface ImportMetaEnv {
+  readonly VITE_STUDIO_ENABLED?: "true" | "false";
   readonly VITE_ANALYTICS_ENABLED?: "true" | "false";
   readonly VITE_CLARITY_PROJECT_ID?: string;
   readonly VITE_GA_MEASUREMENT_ID?: string;

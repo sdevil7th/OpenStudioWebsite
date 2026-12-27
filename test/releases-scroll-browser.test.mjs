@@ -157,6 +157,10 @@ test("release scrolling reveals every card and keeps the desktop version rail us
           await checkHighlightedVersion(page, desktop.at(-1).tagName);
           assert.equal(await current.locator("..").getAttribute("href"), badgeLink,
             "CURRENT stays on the published release when another version is selected");
+          // Native fragment navigation can finish a frame before the router's
+          // useHashScroll callback. Let that navigation settle before simulating
+          // the reader's next scroll, particularly with reduced motion.
+          await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
           // Manual scrolling must take over even while the URL still points to the clicked release.
           await page.locator(cardSelector(desktop[1].tagName)).evaluate(element =>
             element.scrollIntoView({ behavior: "instant", block: "start" }));

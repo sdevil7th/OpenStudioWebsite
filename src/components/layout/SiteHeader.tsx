@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { Download, Menu, X } from "lucide-react";
+import { ArrowUpRight, Download, Menu, X } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { SITE_NAME } from "@/constants/site";
+import { SITE_NAME, STUDIO_URL } from "@/constants/site";
 import { SITE_PATHS } from "@/constants/routes";
 import { OPENSTUDIO_MARK } from "@/data/siteContent";
 import { formatBytes } from "@/lib/format";
@@ -18,6 +18,13 @@ const NAV_ITEMS = [
   { label: "Community", to: SITE_PATHS.community },
 ];
 const MOBILE_NAV_ITEMS = [...NAV_ITEMS, { label: "Releases", to: SITE_PATHS.releases }];
+
+const StudioNavLink = () => STUDIO_URL ? (
+  <a className="sp-nav__link min-h-11 whitespace-nowrap max-[900px]:text-[15px]" href={STUDIO_URL} rel="noreferrer">
+    Open Studio
+    <ArrowUpRight aria-hidden="true" size={15} strokeWidth={1.8} />
+  </a>
+) : null;
 
 const SiteHeader = () => {
   const desktop = useMediaQuery("(min-width: 901px)");
@@ -50,12 +57,12 @@ const SiteHeader = () => {
   return (
     <header className="sp-nav">
       <div className="sp-container sp-nav__inner gap-5 max-[360px]:gap-2">
-        <div className="flex items-center gap-[34px] min-w-0">
+        <div className={`flex items-center min-w-0 ${STUDIO_URL ? "gap-3 lg:gap-[34px]" : "gap-[34px]"}`}>
           <Link className="flex shrink-0 items-center gap-[9px]" to={SITE_PATHS.home}>
             <img className="w-[26px] h-[26px] block" alt={SITE_NAME} src={OPENSTUDIO_MARK} />
             <span className="[font:700_16px/1_'Space_Grotesk',_sans-serif] tracking-[-0.02em]">{SITE_NAME}</span>
           </Link>
-          <nav aria-label="Primary" className="sp-nav__links">
+          <nav aria-label="Primary" className={STUDIO_URL ? "sp-nav__links whitespace-nowrap max-[1099px]:gap-3" : "sp-nav__links"}>
             {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}
@@ -65,10 +72,13 @@ const SiteHeader = () => {
                 {item.label}
               </NavLink>
             ))}
+            <StudioNavLink />
           </nav>
         </div>
         <div className="sp-nav__actions gap-[13px] max-[360px]:gap-2">
-          {meta ? <span className="sp-mono sp-nav__meta max-[1100px]:hidden">{meta}</span> : null}
+          {meta ? (
+            <span className={`sp-mono sp-nav__meta ${STUDIO_URL ? "max-[1240px]:hidden" : "max-[1100px]:hidden"}`}>{meta}</span>
+          ) : null}
           <Link className="sp-btn sp-btn--sm sp-nav__download max-[360px]:px-2" to={SITE_PATHS.download}>
             <Download aria-hidden="true" size={16} strokeWidth={1.8} />
             <span className="sp-btn__label sp-nav__label--long">
@@ -91,6 +101,7 @@ const SiteHeader = () => {
       </div>
       {open ? (
         <nav id="sp-mobile-navigation" aria-label="Primary mobile" className="sp-nav__mobile">
+          <StudioNavLink />
           {MOBILE_NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}

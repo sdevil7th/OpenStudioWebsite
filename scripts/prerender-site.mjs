@@ -151,6 +151,8 @@ export async function generateStaticSeo({ root = repoRoot } = {}) {
   ]);
   const vite = await createServer({
     root,
+    // Match the client build's .env.production, including the Studio link gate.
+    mode: "production",
     configFile: false,
     appType: "custom",
     logLevel: "error",

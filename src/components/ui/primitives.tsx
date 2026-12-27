@@ -1,10 +1,11 @@
 import { ResponsiveImage } from "@/components/ResponsiveImage";
 import type { ComponentType, PointerEvent, ReactNode } from "react";
 import { Fragment } from "react";
-import { ArrowRight, Download, Info, ShieldCheck, TriangleAlert, type LucideProps } from "lucide-react";
+import { ArrowRight, Download, Globe, Info, ShieldCheck, TriangleAlert, type LucideProps } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { SITE_PATHS } from "@/constants/routes";
+import { STUDIO_URL } from "@/constants/site";
 import { formatBytes } from "@/lib/format";
 import { PLATFORMS, usePlatform } from "@/hooks/usePlatform";
 import { useReleaseInfo } from "@/hooks/useReleaseInfo";
@@ -129,6 +130,12 @@ export const Cta = ({ children, to, href, icon: Icon, variant = "primary", class
     </a>
   );
 };
+
+export const StudioCta = ({ className, primary }: { className?: string; primary?: boolean }) => STUDIO_URL ? (
+  <Cta className={className} href={STUDIO_URL} icon={Globe} variant={primary ? "primary" : "outline"}>
+    Open Studio<span className="sr-only"> in your browser</span>
+  </Cta>
+) : null;
 
 type ArrowLinkProps = LinkDestination & {
   children: ReactNode;
