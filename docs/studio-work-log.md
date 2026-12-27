@@ -44,3 +44,7 @@ Record the date, starting revision, changed behavior, checks, failures and follo
 ## 2026-12-27 · private build reference
 
 Updated the internal device guide from e7b1ccb to identify application build 6dbe900 and its editor, backup and model boundaries. Kept the page outside the public catalog. Rechecked all four Studio entry, route and release-contract tests against the disabled website build. No public link, redirect, metadata or hosting change.
+
+## 2026-12-27 · offline build 3964892
+
+Checked the app source and the private device guide. Updated long-session limits, range and punch checks, monitoring and MIDI, automatic Android folder backup, release page export and the new rollback boundary. Reviewed the public-release contracts. All four Studio entry, opt-in and route checks passed against the disabled website build. Local evidence is in output/review/studio/engine/entry.log. No marketing, appcast, redirect, domain, billing or deployment change.
