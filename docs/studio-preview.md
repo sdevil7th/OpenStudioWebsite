@@ -1,6 +1,15 @@
 # Studio preview and release kits
 
-**Maintainer draft · 27 December 2026.** The integrated development build is OpenStudio `60736b4`. Individual source references are `bd4e8b4` for release kits and `fd04e11` for the disconnected moderation prototype. These development commits are on `codex/web-mobile-platform`. This page lives outside the public guide catalog. It does not announce a release, a live community service or a supported device list.
+**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `24f9084` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+
+### Local development checkpoints
+
+- On a computer or wide tablet try the File, Edit, Item, Track and Options menus and keyboard commands. On a phone open the compact menu, tap a clip and use **More edits**. Check that the clock and Record remain reachable in portrait and landscape.
+- In **Metronome settings**, set a meter, change the accents and hit sounds and run **Play click only**. Check the timer. Save with **Done** and reopen. The monitor click stays out of exported mixes. Render a click track for an audible export.
+- Use **Clip properties** to set gain, mute and linear fades. Crossfade overlapping ends across two tracks. Split during a fade and check that it continues across the cut. Audition **Alternate takes**, recall a mix snapshot and compare the reopened ZIP and WAV. In **Export a time range**, select the active loop or punch range, clip bounds or a named region. A range mix includes every audible track in that interval. Check original desktop sessions separately.
+- In **Instruments & drums**, choose a starter sound and make a chord using **Edit notes**. The portable instrument uses the desktop factory settings with a different mono renderer. Check that a printed rack preserves dry audio, relink any missing local rig files and compare playback after reopening. Live NAM support remains limited.
+- For a private sync test, choose a provider default for future sessions, create a project offline and reconnect. Test **New local session** separately. The managed Drive format is an opt-in for new destinations. Retired versions move to trash. Remote Hugging Face files remain intact. Use only synthetic test data. The ordinary offline APK cannot connect to the restricted web pilot.
+- Compare local harmonic and percussive parts before adding them. BS-RoFormer and eligible DeFormer runs need a paired desktop and appropriate models. **Private collaboration** sends an encrypted file with selected tracks. Review returned takes privately. **Credits, rights & splits** keeps a local draft with a separate export. An invited community requires a separately started local host. None of these steps releases music to the public.
 
 ## Private test scope
 

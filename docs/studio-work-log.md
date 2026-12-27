@@ -80,3 +80,9 @@ OpenStudio 22a770e restored an earlier Drive revision after a fresh login in Chr
 Reviewed the privacy notice against OpenStudio `60736b4`. The temporary browser confirmation cookie now covers both providers. The separate pilot deployment served the pinned notice `995d8c5db99f`. All 18 script-free checks passed at six viewport widths in Chromium, Firefox and WebKit. All four website compatibility checks passed in `output/review/studio/hf-live/entry.log`. The main Netlify site, public launcher, DNS and updater feeds were unchanged.
 
 The approved personal Free profile completed live sign-in without organization access. Automatic saves, two forced access renewals, reconnection, earlier-version recovery and sign-out passed on one Mac in Chrome. The app log records the retained disposable versions and test limits. The native Android origin and general sign-in remain disabled. No paid service or billing change.
+
+## 28 December 2026 · Private development guide
+
+App source `24f9084`, website base `0a93644`. Updated the private [walkthrough](studio-preview.md) to distinguish local work from the live pilot. Added desktop controls and metronome, non-destructive clip settings, alternate takes, range mixes, instrument starters, personal storage defaults, managed Drive history, private collaboration, stems and split sheets. The private room runs on a local computer. The hosted site, its public documentation, downloads and billing are unchanged.
+
+Four Studio entry tests passed with the public flag disabled. They cover the explicit opt-in, release metadata, download routing and separation of the creator and Studio surfaces. No site build or deployment was needed for private Markdown changes.
