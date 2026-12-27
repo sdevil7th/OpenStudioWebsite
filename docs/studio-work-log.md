@@ -86,3 +86,5 @@ The approved personal Free profile completed live sign-in without organization a
 App source `24f9084`, website base `0a93644`. Updated the private [walkthrough](studio-preview.md) to distinguish local work from the live pilot. Added desktop controls and metronome, non-destructive clip settings, alternate takes, range mixes, instrument starters, personal storage defaults, managed Drive history, private collaboration, stems and split sheets. The private room runs on a local computer. The hosted site, its public documentation, downloads and billing are unchanged.
 
 Four Studio entry tests passed with the public flag disabled. They cover the explicit opt-in, release metadata, download routing and separation of the creator and Studio surfaces. No site build or deployment was needed for private Markdown changes.
+
+Follow-up · App `bce4d17` prevents the provider list from refreshing while signing out, after a repeat WebKit simulation exposed an intermittent prompt. Updated the private guide reference. The live pilot build remains unchanged.
