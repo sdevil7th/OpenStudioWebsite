@@ -48,3 +48,7 @@ Updated the internal device guide from e7b1ccb to identify application build 6db
 ## 2026-12-27 · offline build 3964892
 
 Checked the app source and the private device guide. Updated long-session limits, range and punch checks, monitoring and MIDI, automatic Android folder backup, release page export and the new rollback boundary. Reviewed the public-release contracts. All four Studio entry, opt-in and route checks passed against the disabled website build. Local evidence is in output/review/studio/engine/entry.log. No marketing, appcast, redirect, domain, billing or deployment change.
+
+## 2026-12-27 · offline build f60662d
+
+Updated the private walkthrough from website commit 9c665db. Added stereo input, Android routing, mixer group export, MIDI and longer local transcription, user-mirrored folders, single-job encrypted stem exchange and listener feedback. Checked the app source and recorded separate hardware and model gates. The local website build with the Studio opt-in disabled passed all four entry, route and release file checks. See output/review/studio/continuation/entry.log. No changes to public copy, launch settings, redirects, product metadata, hosting, enrollment or billing.
