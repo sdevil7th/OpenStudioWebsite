@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Project sync privacy · OpenStudio pilot</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { color-scheme: light; }
+    body {
+      margin: 0;
+      background: linear-gradient(168deg, #f6f8ff, #fbf6ff 30%, #eefcfa 64%, #f7f8fa);
+      font: 1rem/1.65 "Space Grotesk", system-ui, sans-serif;
+      color: #3a4e6a;
+      overflow-wrap: anywhere;
+    }
+    main { width: min(100%, 48rem); margin: auto; padding: 1.5rem clamp(1.25rem, 4vw, 2rem) 4rem; }
+    header, section { border-bottom: 1px solid rgb(80 0 255 / 16%); padding-block: 1.8rem; }
+    .byline { display: flex; flex-wrap: wrap; gap: .4rem 1rem; justify-content: space-between; align-items: baseline; }
+    .byline b { color: #131b26; font-size: 1.25rem; letter-spacing: -.035em; }
+    .byline span { color: #007a63; font: 600 .8rem/1.6 ui-monospace, monospace; }
+    h1, h2 { color: #131b26; line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; margin: 0; }
+    h1 { margin-top: 1.4rem; font-size: clamp(2.3rem, 6vw, 3.5rem); }
+    h2 { font-size: clamp(1.55rem, 3.6vw, 2rem); }
+    p, ol, ul, footer { margin: 1rem 0 0; }
+    header p { font-size: 1.125rem; }
+    ol, ul { padding-left: 1.35rem; }
+    li + li { margin-top: .8rem; }
+    strong { color: #131b26; }
+    a, li::marker { color: #3e00e3; }
+    a { text-underline-offset: .18em; }
+    a:focus-visible { outline: .18rem solid #5000ff; outline-offset: .15rem; }
+    code { font: .9em ui-monospace, monospace; }
+    footer { font-size: .95rem; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="byline"><b>OpenStudio</b><span>Private pilot · <time datetime="2026-12-27">27 Dec 2026</time></span></div>
+    <h1>Project sync privacy</h1>
+    <p>You can record, edit and export without connecting an account. If you choose sync, Studio encrypts the selected project on your device and sends it directly to your own storage.</p>
+    <p>Use a disposable project you have permission to store. The pilot may offer only one provider at a time. You can <a href="#controls">stop sync or remove access</a> at any time.</p>
+  </header>
+  <section>
+    <h2>What you share</h2>
+    <p>Connecting an account lets Studio check access and find your Studio projects. Choose <strong>Start automatic sync</strong> to send a project. Opening an existing cloud project also connects it for editing. Changes save locally first and can upload after you reconnect, including in the background on Android.</p>
+    <p>Synced versions include project details and <strong>complete recordings, even parts hidden by trims</strong>. Your provider can see account and file identifiers, sizes, timing and network activity. The OpenStudio sign-in service receives neither your audio nor your project recovery code.</p>
+    <p>Keep the recovery code somewhere safe outside Studio. Anyone with the encrypted files and that code can read the project. We cannot reset the code. Studio remembers keys on this device to open projects again. Local working files may be unencrypted.</p>
+  </section>
+  <section>
+    <h2>Google Drive</h2>
+    <p>The <a href="https://developers.google.com/workspace/drive/api/guides/api-specific-auth">drive.file permission</a> covers files Studio creates or you explicitly share with it. Studio checks your account identifier, space usage, file names, permissions, sizes, versions and checksums to find, save and verify private working projects in My Drive. It reads and adds encrypted files. It does not share or delete them or back up your library.</p>
+    <p>OpenStudio’s use and transfer of data received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the <a href="https://developers.google.com/terms/api-services-user-data-policy#additional_requirements_for_specific_api_scopes">Limited Use requirements</a> and the <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy#limited-use">Google Workspace user data policy</a>.</p>
+    <p>We use Google data only for the sync features you choose. We never sell it or use it for advertising, lending or AI training. We limit transfers to providing sync with your consent, security and legal obligations. People may access specific data only with your explicit permission or when necessary for security or legal compliance.</p>
+  </section>
+  <section>
+    <h2>Hugging Face</h2>
+    <p>When available, this option uses a private Storage Bucket in your personal account. The <a href="https://huggingface.co/docs/hub/oauth#currently-supported-scopes">requested permissions</a> identify your account and profile (<code>openid</code>, <code>profile</code>), allow access to repositories Studio creates (<code>contribute-repos</code>) and check payment eligibility (<code>read-billing</code>). Billing visibility can extend to organizations you authorize. Leave organizations unselected.</p>
+    <p>Studio pauses if it cannot confirm a free personal account without payment capability. Your files must meet the <a href="https://huggingface.co/content-policy">Hugging Face content policy</a>.</p>
+  </section>
+  <section>
+    <h2>Sign-in and retention</h2>
+    <p>Enter passwords only at your provider. Use only the eight-digit code shown on your own device. Pairing ends after ten minutes or five wrong attempts. A temporary browser cookie lasts up to ten minutes.</p>
+    <p>Cloudflare hosts OpenStudio’s sign-in service. It processes your IP address for rate limits. It stores the provider, app origin, hashed identifiers, connection state and timestamps. It encrypts sign-in codes and authorization tokens at rest. Tokens let Studio access permitted data and renew access. Your device stores an encrypted session and short-lived access token.</p>
+    <p>Server access expires 30 days after the last successful token exchange or renewal. Using sync can extend this period. Cleanup runs every 30 minutes when available, removing up to 1,000 expired records per run. Deletion can take longer during outages. Deleted records can remain in <a href="https://developers.cloudflare.com/d1/reference/time-travel/">Cloudflare’s free database recovery history</a> for up to seven days. Issued tokens may remain usable until expiry or revocation.</p>
+    <p>Local and cloud projects outlast sign-in. Studio keeps earlier cloud versions until you remove the project through your provider. Sync pauses at 512 versions, 1,152 MiB or an earlier service or storage limit. Studio never buys capacity or upgrades your plan.</p>
+  </section>
+  <section id="controls">
+    <h2>Stop sync or delete data</h2>
+    <ol>
+      <li>Save a separate export before deleting anything. In <strong>Project library &amp; backup</strong>, select <strong>Stop syncing this project</strong> on each connected device. This keeps your files.</li>
+      <li>Under <strong>Google Drive &amp; Hugging Face</strong>, choose your provider and <strong>Sign out</strong> on each device. This clears that local connection and requests deletion of its server grant. Studio also attempts to revoke the Hugging Face token pair.</li>
+      <li>To withdraw access completely, including after losing a device or a failed sign-out, remove OpenStudio under <a href="https://myaccount.google.com/connections">Google connections</a> or <a href="https://huggingface.co/settings/connected-applications">Hugging Face connected applications</a>. Google revocation affects other devices using the same app.</li>
+      <li>Delete the project folder or bucket at the provider and check its trash and retention settings. To remove local copies and remembered access, clear Studio’s site or app data on that device. <strong>This erases other local projects and unsent edits too.</strong> Remove exported files separately.</li>
+    </ol>
+  </section>
+  <footer>
+    <p>This notice supplements the <a href="https://openstudio.org.in/privacy">OpenStudio privacy policy</a> for the web and mobile pilot. See also <a href="https://policies.google.com/privacy">Google privacy</a>, <a href="https://huggingface.co/privacy">Hugging Face privacy</a> and <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy</a>.</p>
+    <p>For access, correction or deletion requests, contact Sourav Das at <a href="mailto:support@openstudio.org.in">support@openstudio.org.in</a>. Never send recordings, passwords, tokens or recovery codes.</p>
+  </footer>
+</main>
+</body>
+</html>
