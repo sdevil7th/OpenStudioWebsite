@@ -52,3 +52,7 @@ Checked the app source and the private device guide. Updated long-session limits
 ## 2026-12-27 · offline build f60662d
 
 Updated the private walkthrough from website commit 9c665db. Added stereo input, Android routing, mixer group export, MIDI and longer local transcription, user-mirrored folders, single-job encrypted stem exchange and listener feedback. Checked the app source and recorded separate hardware and model gates. The local website build with the Studio opt-in disabled passed all four entry, route and release file checks. See output/review/studio/continuation/entry.log. No changes to public copy, launch settings, redirects, product metadata, hosting, enrollment or billing.
+
+## 2026-12-27 · development build fb82948
+
+Updated the private preview guide from website commit 6f55f19. Recorded the Google Drive working-project and private Hugging Face bucket setup, separate folder permissions, automatic pickup, version choices, conflict decisions and limits. Added longer synthetic transcription evidence and timed feedback checks. Live sign-in, billing status, hardware and unattended sync remain distinct gates. The four Studio entry, opt-in, route and public file checks passed on the existing disabled build. See output/review/studio/providers/entry.log. No public copy, release metadata, hosting settings, deployment, subscriptions or credentials changed.
