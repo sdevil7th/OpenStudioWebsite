@@ -64,3 +64,9 @@ Updated the private walkthrough from website commit 5e11259. Separated direct Go
 ## 2026-12-27 · Owner-only Google Drive pilot
 
 Added a stand-alone project sync privacy supplement and maintainer guidance at 48fd183. Passed 18 script-free offline layout checks across Chromium, Firefox and WebKit at six widths each. See output/review/studio/privacy-pilot/layout.log. The application stages the reviewed notice on the separate Studio origin. Its local Pages check returned the exact bytes with no-store and noindex at /privacy. The consent link uses that path. The Netlify site, public launcher, product metadata, DNS and payment settings remain unchanged. No live sign-in or public privacy deployment is claimed.
+
+## 2026-12-27 · Sign-in simplification for the private pilot
+
+Reviewed the temporary cookie notice and fallback code instructions for the Google web sign-in change in the sibling Studio worktree (editor 5b5c6d5). All four website launcher and compatibility checks passed in output/review/studio/activation/entry.log. The new separate pilot deployment served the pinned notice on its assigned Pages hostname with no-store and noindex. A live provider round trip still requires the custom hosts and the approved pilot account. The production Netlify website, public launcher, appcasts and redirects have not changed.
+
+After verifying assigned Pages hosts, added only auth.openstudio.org.in and studio.openstudio.org.in CNAMEs in the existing Netlify DNS zone. Verified all six prior record lines remained present, both new targets matched on all four authoritative nameservers and the main site returned 200. No nameserver or main site deployment change.

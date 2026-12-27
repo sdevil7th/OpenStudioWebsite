@@ -64,7 +64,7 @@
   </section>
   <section>
     <h2>Sign-in and retention</h2>
-    <p>Enter passwords only at your provider. Use only the eight-digit code shown on your own device. Pairing ends after ten minutes or five wrong attempts. A temporary browser cookie lasts up to ten minutes.</p>
+    <p>Enter passwords only at your provider. Temporary cookies let Studio confirm a Google request in the same browser and complete sign-in with the provider. They last up to ten minutes. If asked for a code, use only the eight digits shown on your own device. Pairing ends after ten minutes or five wrong attempts.</p>
     <p>Cloudflare hosts OpenStudio’s sign-in service. It processes your IP address for rate limits. It stores the provider, app origin, hashed identifiers, connection state and timestamps. It encrypts sign-in codes and authorization tokens at rest. Tokens let Studio access permitted data and renew access. Your device stores an encrypted session and short-lived access token.</p>
     <p>Server access expires 30 days after the last successful token exchange or renewal. Using sync can extend this period. Cleanup runs every 30 minutes when available, removing up to 1,000 expired records per run. Deletion can take longer during outages. Deleted records can remain in <a href="https://developers.cloudflare.com/d1/reference/time-travel/">Cloudflare’s free database recovery history</a> for up to seven days. Issued tokens may remain usable until expiry or revocation.</p>
     <p>Local and cloud projects outlast sign-in. Studio keeps earlier cloud versions until you remove the project through your provider. Sync pauses at 512 versions, 1,152 MiB or an earlier service or storage limit. Studio never buys capacity or upgrades your plan.</p>
