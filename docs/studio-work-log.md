@@ -56,3 +56,7 @@ Updated the private walkthrough from website commit 9c665db. Added stereo input,
 ## 2026-12-27 · development build fb82948
 
 Updated the private preview guide from website commit 6f55f19. Recorded the Google Drive working-project and private Hugging Face bucket setup, separate folder permissions, automatic pickup, version choices, conflict decisions and limits. Added longer synthetic transcription evidence and timed feedback checks. Live sign-in, billing status, hardware and unattended sync remain distinct gates. The four Studio entry, opt-in, route and public file checks passed on the existing disabled build. See output/review/studio/providers/entry.log. No public copy, release metadata, hosting settings, deployment, subscriptions or credentials changed.
+
+## 2026-12-27 · development build 33a7468
+
+Updated the private walkthrough from website commit 5e11259. Separated direct Google Drive and Hugging Face sign-in from the optional computer companion. Documented per-project consent, codes, synchronization on reopen, Android network constraints, retained history and the remaining authorization and hardware gates. The app's offline update and rollback rehearsal used fb82948 as the prior build. All four disabled-launcher website checks passed, including byte comparisons for appcasts and manifests. See output/review/studio/direct/entry.log. No public guide, release file, redirect, hosting, identity, credential or billing changes.
