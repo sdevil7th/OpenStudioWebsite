@@ -124,7 +124,16 @@ const SiteFooter = ({ lead }: { lead: ReactNode | null }) => {
             {released ? ` · released ${released}` : ""}
           </span>
           <span>
-            <button className="underline underline-offset-4" onClick={openPrivacyChoices} type="button">
+            <button
+              className="underline underline-offset-4"
+              onClick={event => {
+                // Safari can leave focus on the body after a click. Give the
+                // dialog the correct control to return to when it closes.
+                event.currentTarget.focus({ preventScroll: true });
+                openPrivacyChoices();
+              }}
+              type="button"
+            >
               Privacy choices
             </button>{" "}
             &middot; <a href={DOWNLOAD_PATHS.releaseMetadataLatest}>/releases/latest.json</a> ·{" "}

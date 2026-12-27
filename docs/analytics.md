@@ -115,7 +115,7 @@ context. It intercepts provider uploads before they leave the browser and preven
 installer navigation, so it does not add test traffic to reports or download
 binaries. It checks initial consent, actual collection requests, exactly one view
 per client navigation (including Back), referrers, engagement page attribution,
-and all three installer click events. It fails if analytics are disabled, provider
+and one click per installer (Windows, macOS, Linux DEB and optional AppImage). It fails if analytics are disabled, provider
 scripts are blocked, or duplicate/missing events occur. Allow about a minute.
 
 Run this on an analytics-enabled deployment after changes to routing, consent or

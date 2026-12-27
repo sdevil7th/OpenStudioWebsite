@@ -1,5 +1,5 @@
-import { selectReleaseAsset } from "./release-assets";
-import { fetchGithubContributors } from "./github-contributors";
+import { selectReleaseAsset } from "./release-assets.ts";
+import { fetchGithubContributors } from "./github-contributors.ts";
 export type GithubPlatform = "windows" | "macos" | "linux";
 
 import type { GithubReleaseSummary, GithubRepoSnapshot } from "./github-snapshot";
@@ -162,6 +162,17 @@ const normalizeRelease = (release: GithubReleaseResponse): GithubReleaseSummary 
 export const isDesktopAppRelease = (release: Pick<GithubReleaseSummary, "tagName">) =>
   /^v\d/.test(release.tagName);
 
+const fetchPublishedReleases = async (token?: string) => {
+  const releases: GithubReleaseResponse[] = [];
+  for (let page = 1; ; page++) {
+    const result = await fetchGithubJson<GithubReleaseResponse[]>(
+      `${GITHUB_API_BASE}/releases?per_page=100&page=${page}`, token,
+    );
+    releases.push(...result.data);
+    if (!result.headers.get("link")?.includes('rel="next"')) return normalizeReleases(releases);
+  }
+};
+
 const normalizeReleases = (releases: GithubReleaseResponse[]): GithubReleaseSummary[] =>
   releases
     .map(normalizeRelease)
@@ -186,20 +197,23 @@ export const fetchLatestGithubRelease = async (token?: string): Promise<GithubRe
 
   const release = normalizeRelease((await response.json()) as GithubReleaseResponse);
   if (release && isDesktopAppRelease(release) && !release.isPrerelease) return release;
-  const published = await fetchGithubJson<GithubReleaseResponse[]>(`${GITHUB_API_BASE}/releases?per_page=100`, token);
-  return normalizeReleases(published.data).find(entry => isDesktopAppRelease(entry) && !entry.isPrerelease) ?? null;
+  const published = await fetchPublishedReleases(token);
+  return published.find(entry => isDesktopAppRelease(entry) && !entry.isPrerelease) ?? null;
 };
 
 export const fetchGithubRepoSnapshot = async (token?: string): Promise<GithubRepoSnapshot> => {
-  const [repoResult, contributorsResult, languagesResult, releasesResult, commitCount] = await Promise.all([
+  const [repoResult, contributorsResult, languagesResult, releases, commitCount, issues] = await Promise.all([
     fetchGithubJson<GithubRepoResponse>(GITHUB_API_BASE, token),
     fetchGithubContributors(GITHUB_REPOSITORY_URL),
     fetchGithubJson<Record<string, number>>(`${GITHUB_API_BASE}/languages`, token),
-    fetchGithubJson<GithubReleaseResponse[]>(`${GITHUB_API_BASE}/releases?per_page=100`, token),
+    fetchPublishedReleases(token),
     parseCommitCount(token),
+    fetchGithubJson<{ total_count: number; incomplete_results: boolean }>(
+      `https://api.github.com/search/issues?q=${encodeURIComponent(`repo:${GITHUB_REPO_SLUG} is:issue is:open`)}&per_page=1`, token,
+    ),
   ]);
 
-  const releases = normalizeReleases(releasesResult.data);
+  if (issues.data.incomplete_results) throw new Error("Incomplete GitHub issue count.");
   const latestRelease = releases.find((release) => isDesktopAppRelease(release) && !release.isPrerelease) ?? null;
 
   return {
@@ -226,7 +240,7 @@ export const fetchGithubRepoSnapshot = async (token?: string): Promise<GithubRep
     stats: {
       stars: repoResult.data.stargazers_count,
       forks: repoResult.data.forks_count,
-      openIssues: repoResult.data.open_issues_count,
+      openIssues: issues.data.total_count,
       watchers: repoResult.data.subscribers_count ?? repoResult.data.watchers_count,
       commitCount,
       contributorCount: contributorsResult.count,

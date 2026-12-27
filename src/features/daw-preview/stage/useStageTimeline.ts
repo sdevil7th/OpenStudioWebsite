@@ -1,4 +1,4 @@
-import { type RefObject, useEffect, useState } from "react";
+import { type RefObject, useEffect, useMemo, useState } from "react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { loadGsap } from "@/lib/animationRuntime";
 import { scheduleAfterInitialLoad } from "@/lib/initialLoad";
@@ -54,12 +54,13 @@ export const useStageTimeline = <TState,>(
 ): TState => {
   const prefersReducedMotion = usePrefersReducedMotion();
   const animate = enabled && !prefersReducedMotion;
-  const [state, setState] = useState<TState>(() => (animate ? spec.initial() : spec.static()));
+  const initialFrame = useMemo(() => (animate ? spec.initial() : spec.static()), [animate, spec]);
+  const [state, setState] = useState<TState>(() => initialFrame);
 
   useEffect(() => {
     if (!animate) {
       if (scope.current) scope.current.dataset.stagePlaying = "false";
-      setState(spec.static());
+      setState(() => initialFrame);
       return;
     }
 
@@ -172,7 +173,7 @@ export const useStageTimeline = <TState,>(
       timeline?.kill();
       element.dataset.stagePlaying = "false";
     };
-  }, [animate, scope, spec, startDelay, fps, priority]);
+  }, [animate, scope, spec, startDelay, fps, priority, initialFrame]);
 
   return state;
 };
