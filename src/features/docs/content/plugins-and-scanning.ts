@@ -3,8 +3,8 @@ import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
-  updated: "2026-12-19",
-  appReference: { commit: "f0ad8a45c52e366ba91d34e003438bcc55b011d4", channel: "development" },
+  updated: "2026-12-28",
+  appReference: { commit: "4c8ee7827e9285a9fdfee2e09ac74b934884032c", channel: "development" },
   blocks: [
     {
       type: "p",
@@ -71,8 +71,18 @@ const doc: DocContent = {
 
     { type: "h2", id: "formats-and-scan-paths", text: "Formats and scan paths" },
     {
+      type: "callout",
+      tone: "warn",
+      label: "Development preview for Mac projects",
+      text: "The 0.1.10 release candidate disables AU and AUv3 hosting and adds Mac CLAP bundle support. Before switching, keep the previous app, back up the project and its media, render tracks that use Audio Units with their effects, and save the vendor presets.",
+    },
+    {
       type: "p",
-      text: "Use a 64-bit VST3, CLAP or LV2 plugin supported by your build. Open **Folders** in the Plugin Browser to see supported formats and active locations. The examples below are common locations.",
+      text: "Install a 64-bit VST3, CLAP or LV2 plugin built for your operating system and processor. Select an audio track for effects or an instrument track for instruments. Choose **Track → Open Plug-in Browser for Selected Track**. Open **Folders** to see supported formats and active locations.",
+    },
+    {
+      type: "p",
+      text: "If an older project uses an Audio Unit, the development build keeps the unavailable plugin’s identity, saved state and automation. Add a compatible version separately and check each preset, route and automation assignment. OpenStudio cannot translate AU settings automatically.",
     },
     {
       type: "p",
@@ -93,6 +103,7 @@ const doc: DocContent = {
       caption: "Scanned plugins listed by manufacturer and category beside the track's chain.",
     },
 
+    { type: "p", text: "On Mac, install the complete `.clap` bundle in a search folder such as `~/Library/Audio/Plug-Ins/CLAP`. Scan the folder containing the bundle. Each plugin inside it gets a separate listing. If **Scan details** reports a missing executable, reinstall the whole bundle from its vendor." },
     { type: "p", text: "CLAP supports one compatible MIDI 1 or MPE note port per direction. When a plugin supplies MIDI output, it replaces the incoming stream, so a filter can intentionally silence notes. MIDI 2, native-note-only input and multiple independent note ports are unsupported. Reload after an audio port layout change. Set an explicit export tail for delay or reverb. A plugin that requires real-time processing can reject offline export." },
     { type: "h2", id: "adding-and-editing", text: "Adding a plugin, editors, presets, and A/B" },
     {
@@ -123,6 +134,25 @@ const doc: DocContent = {
       text: "To save a preset, set the parameters, click the preset save icon in the FX Chain panel, and name it. Load one from the plugin's preset browser. Plugin state is also stored in the project. For VST3 plugins, A/B comparison gives you two independent slots: set up A, switch to B, adjust, and toggle between them to compare by ear.",
     },
 
+    { type: "h3", text: "Run a plugin in a separate process" },
+    {
+      type: "p",
+      text: "A separate worker lets the rest of the project keep running if a plugin crashes. OpenStudio 0.1.09 offered this on Windows. The development build also offers it on Mac and Linux. Workers have your account’s file access, so use only plugins you trust.",
+    },
+    {
+      type: "ol",
+      items: [
+        "Select a track and choose **Track → Open Plug-in Browser for Selected Track**. Select **Separate process (crash protection)** and check the added latency.",
+        "Choose **Add**. To use another chain, close the browser after setting the preference and choose **Add** in that chain’s **Available Plugins** list.",
+        "Open the loaded effect’s editor and choose **Open isolated native editor** for the vendor’s controls.",
+        "If the plugin stops responding, choose **Restart worker** in its editor. The worker restores its last confirmed state. Recent changes may be lost.",
+      ],
+    },
+    {
+      type: "p",
+      text: "The checkbox saves a preference for that plugin on this computer. It applies on the next load, including when you reopen a project. Existing instances keep their current mode. Separate process supports up to 32 active audio channels, 16 buses per direction and 8,192 parameters. Reload after a bus layout change. Clear the checkbox before loading a larger layout or using ARA.",
+    },
+
     { type: "h2", id: "bypass-reorder-safe-mode", text: "Bypass, reordering, and safe mode" },
     {
       type: "ul",
@@ -133,10 +163,20 @@ const doc: DocContent = {
       ],
     },
 
+    { type: "h3", text: "Recover unavailable effects" },
+    {
+      type: "p",
+      text: "Save a copy with **File → Save Project As…**. If two instances of the same effect appear in a chain, the release candidate keeps their settings and automation separate, including when an effect is unavailable. Check each instance after reopening the copy.",
+    },
+    {
+      type: "p",
+      text: "Restore the original plugin and its resources, then stop playback. Select the track and run **Open Selected Track Envelope Manager** from the Command Palette. Choose **Retry FX** for the missing effect. Listen to the track and check its automation before saving. For an Audio Unit, use the earlier Mac build to render a reference or add a supported format separately.",
+    },
+
     { type: "h2", id: "bridges-ara-sidechain", text: "32-bit bridge, ARA2, and sidechain" },
     {
       type: "p",
-      text: "Sidechain routing into plugins is supported for plugins that take a sidechain input. For an ARA-capable plugin in a track FX chain, the app attempts to initialize ARA, attach the track’s audio clips, and open its editor. This depends on an ARA-enabled build and a compatible plugin; compatibility is not guaranteed for every ARA editor.",
+      text: "Route a sidechain to a plugin that accepts a sidechain input. For ARA, clear **Separate process (crash protection)** before loading a compatible VST3 plugin in a track FX chain. An ARA-enabled build attempts to initialize ARA, attach the track’s audio clips and open its editor. Compatibility varies by plugin.",
     },
     {
       type: "callout",

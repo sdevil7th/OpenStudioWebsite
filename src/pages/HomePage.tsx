@@ -64,9 +64,9 @@ const SLIDES: Slide[] = [
     tab: "Local AI",
     eyebrow: "Optional · Local · Offline after setup",
     title: "Generate, separate, and vary audio without leaving the project.",
-    copy: "ACE-Step and Stable Audio 3 turn a prompt into a clip, extend or vary what is already on the timeline, and BS Roformer pulls a mix apart into six stems. MiniMax Music 3 adds lyrics and structured songs. Processing runs locally after setup.",
+    copy: "ACE-Step and Stable Audio 3 turn a prompt into a clip, extend or vary what is already on the timeline, and BS-RoFormer SW separates a mix into six tracks. MiniMax Music 3 adds lyrics and structured songs. Processing runs locally after setup.",
     chips: [
-      "BS Roformer stems",
+      "BS-RoFormer SW",
       "ACE-Step",
       "Stable Audio 3",
       "MiniMax Music 3",
@@ -449,9 +449,8 @@ const HomePage = () => {
             <div className="sp-hero-stack__copy max-sm:order-2 sm:mt-0" data-sp-reveal="hero">
               <HeroMeta />
               <p className="sp-lede text-[17px] leading-[1.6] max-w-[640px] mb-[16px]">
-                Multitrack recording, MIDI, a full mixer, VST3/CLAP/LV2 hosting, graphical pitch editing, local AI
-                generation and stem separation, and a Neural Amp Modeler guitar rig. All of it is in the base app, on
-                Windows, macOS, and Linux.
+                Record, edit and mix on Windows, macOS and Linux. Work with MIDI, plugins, pitch editing and the
+                built-in NAM guitar rig. Add local music generation and stem separation when you need them.
               </p>
             </div>
           </div>
@@ -526,11 +525,11 @@ const HomePage = () => {
             <Eyebrow icon={Cpu}>Optional · Local · Offline after setup</Eyebrow>
             <h2 className="sp-h2 leading-[1.12]">Generate, separate, and vary, all on your machine.</h2>
             <p className="sp-body mb-[14px]">
-              Set up each model from AI Tools inside the app. ACE-Step and Stable Audio 3 generate, extend, and vary
-              audio from a prompt; BS Roformer separates vocals, drums, bass, guitar, piano, and other.
+              Choose a model in AI Tools. Try ACE-Step or Stable Audio 3 for a new part, or use BS-RoFormer SW
+              to separate a recording into vocals, drums, bass, guitar, piano and other sounds.
             </p>
             <p className="sp-body mb-[16px]">
-              Nothing is bundled into the base installer and nothing is sent to a server.
+              Setup downloads the files you choose. Once installed, these models process your audio locally.
             </p>
             <ArrowLink to={SITE_PATHS.ai}>How the AI tools work</ArrowLink>
           </div>

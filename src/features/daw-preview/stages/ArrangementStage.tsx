@@ -17,7 +17,7 @@ const HEADER_WIDTH = TRACK_HEADER_WIDTH;
 const LABELS: Record<ArrangementVariant, string> = {
   default: "OpenStudio arrangement: a clip is split with the razor, dragged to the grid, and the section is looped.",
   recording: "OpenStudio arrangement: a vocal take is punched in over four bars while the band plays.",
-  stems: "OpenStudio arrangement: BS Roformer separates a full mix and six stems arrive as new tracks.",
+  stems: "OpenStudio arrangement: BS-RoFormer SW separates a full mix and six stems arrive as new tracks.",
 };
 
 const ArrangementStage = ({ variant = "default", priority, className }: StageProps) => {

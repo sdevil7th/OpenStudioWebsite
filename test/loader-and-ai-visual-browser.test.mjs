@@ -131,7 +131,7 @@ test("production loader artwork and AI layouts", { timeout: 120_000 }, async (t)
     });
 
     for (const width of [390, 768, 900, 901, 1440]) {
-      await t.test(`${width}px AI setup cards retain spacing and the table scrolls within its card`, async () => {
+      await t.test(`${width}px AI setup cards retain spacing and both model lists fit their cards`, async () => {
         const context = await newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
         try {
           const page = await context.newPage();
@@ -167,8 +167,19 @@ test("production loader artwork and AI layouts", { timeout: 120_000 }, async (t)
           assert.equal(statuses.filter((text) => text === "Guided setup · Diffusers").length, 3);
           assert.doesNotMatch(await page.locator("#sp-main").innerText(), /next (desktop )?release/i);
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
-          if (width < 900) {
-            assert.ok(await table.evaluate((e) => e.parentElement.scrollWidth > e.parentElement.clientWidth));
+          const upcoming = page.locator("#preview-models table");
+          for (const model of ["Qwen4", "YuE2", "DeFormer", "IndicF5"]) {
+            await upcoming.getByRole("cell", { name: model, exact: true }).waitFor();
+          }
+          for (const catalog of [table, upcoming]) {
+            assert.ok(await catalog.evaluate((element) => {
+              const card = element.parentElement;
+              const first = element.querySelector("tbody tr");
+              const name = first.firstElementChild.getBoundingClientRect();
+              const status = first.lastElementChild.getBoundingClientRect();
+              return card.scrollWidth <= card.clientWidth + 1 &&
+                (card.clientWidth < 760 ? status.top >= name.bottom : status.left >= name.right);
+            }));
           }
         } finally {
           await context.close();

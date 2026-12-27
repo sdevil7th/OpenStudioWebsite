@@ -3,8 +3,8 @@ import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
-  updated: "2026-12-19",
-  appReference: { commit: "f0ad8a45c52e366ba91d34e003438bcc55b011d4", channel: "development" },
+  updated: "2026-12-28",
+  appReference: { commit: "4c8ee7827e9285a9fdfee2e09ac74b934884032c", channel: "development" },
   blocks: [
     {
       type: "p",
@@ -50,7 +50,7 @@ const doc: DocContent = {
         "Play the dry take with the rack bypassed, then compare the processed playback and an export. This helps separate a recorded input problem from a live processing overload.",
       ],
     },
-    { type: "callout", tone: "warn", label: "Check the whole session", text: "Four monitored racks at 48 kHz and 16 samples with 4× drive have missed deadlines in extended tests. Neither 8 nor 16 samples is a reliable starting assumption. Test all active tracks, captures and pedals together before recording." },
+    { type: "callout", tone: "warn", label: "Check the whole session", text: "In 30-minute tests on Mac and Linux, four monitored racks at 48 kHz with 4× oversampling missed audio deadlines at both 16 and 64 samples. The dry recordings survived those tests, but some effects dropped out of the monitor mix. Try a larger buffer and listen to all active tracks, captures and pedals together before recording." },
 
     { type: "h2", id: "load-a-capture", text: "Load a capture" },
     {
@@ -239,6 +239,12 @@ const doc: DocContent = {
         "Device calibration (**CAL**) describes your interface and the capture's reference level. It does not travel inside a preset; the Input knob is the creative trim.",
         "The project stores the exact child capture, its source identity, and every rack parameter. If an asset is missing at load, the in-rack recovery card offers **Locate**, **Replace**, and **Bypass**.",
       ],
+    },
+
+    { type: "h3", text: "A drive is missing when you switch projects" },
+    {
+      type: "p",
+      text: "The development build checks the NAM Rack files needed to bring the open project back after a tab switch or queued render. If it stops the switch, reconnect the drive and check the captures and cabinet files for both A and B. Check input FX, track FX and the master. A pending render stays in the queue until you start it again.",
     },
 
     { type: "h2", id: "rendering", text: "Rendering with the mix" },

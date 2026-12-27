@@ -42,7 +42,7 @@ export const DOCS: DocMeta[] = [
   {
     slug: "recording-and-editing",
     title: "Recording & editing",
-    summary: "Inputs, arming, monitoring, record modes, takes, and the timeline editing tools.",
+    summary: "Record and monitor a track, compare takes, build a comp and recover an interrupted recording.",
     group: "working",
     sourceUrl: REPO.manual,
   },
@@ -84,21 +84,21 @@ export const DOCS: DocMeta[] = [
   {
     slug: "speech-and-dubbing",
     title: "Speech & dubbing",
-    summary: "Record a voice reference, direct a line, compare takes and export a dub against picture.",
+    summary: "Use a recorded clip as your voice, replace a sentence, translate subtitles and dub a video.",
     group: "working",
     sourceUrl: REPO.manual,
   },
   {
     slug: "rendering-and-export",
     title: "Rendering & export",
-    summary: "Sources, bounds, formats, stems, the render queue, and project archiving.",
+    summary: "Edit and repair linked video, export subtitles or stems, queue renders and archive a project.",
     group: "working",
     sourceUrl: REPO.manual,
   },
   {
     slug: "ai-runtime-setup",
     title: "AI Tools setup",
-    summary: "What the optional runtime installs, what it needs, and how to keep it offline.",
+    summary: "Choose models for speech, translation, stem separation or music and check what your computer supports.",
     group: "optional",
     sourceUrl: REPO.runtimeContractDoc,
   },
@@ -112,7 +112,7 @@ export const DOCS: DocMeta[] = [
   {
     slug: "keyboard-shortcuts",
     title: "Keyboard shortcuts",
-    summary: "The default profile, mouse gestures, and the 19 DAW input profiles.",
+    summary: "Look up default keys on Mac, Windows and Linux, change profiles and learn mouse and trackpad gestures.",
     group: "reference",
     sourceUrl: REPO.inputProfilesDoc,
   },

@@ -51,6 +51,7 @@ const FOOTER_COLUMNS: { heading: string; links: FooterLink[] }[] = [
       { label: "Audio setup", to: docPath("audio-setup") },
       { label: "NAM Rack setup", to: docPath("nam-rack-setup") },
       { label: "AI Tools setup", to: docPath("ai-runtime-setup") },
+      { label: "Speech & dubbing", to: docPath("speech-and-dubbing") },
       { label: "Keyboard shortcuts", to: docPath("keyboard-shortcuts") },
       { label: "Troubleshooting", to: docPath("troubleshooting") },
       { label: "FAQ", to: docPath("faq") },

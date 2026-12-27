@@ -34,24 +34,17 @@ export const detectPlatform = (): PlatformId | null => {
   }
 
   const withUaData = navigator as Navigator & { userAgentData?: { platform?: string; mobile?: boolean } };
-  const signal = [withUaData.userAgentData?.platform ?? "", navigator.platform ?? "", navigator.userAgent ?? ""]
-    .join(" ")
-    .toLowerCase();
+  const signals = [withUaData.userAgentData?.platform, navigator.platform, navigator.userAgent]
+    .map(value => (value ?? "").toLowerCase());
 
-  if (withUaData.userAgentData?.mobile || /iphone|ipad|ipod|android/.test(signal)) {
+  if (withUaData.userAgentData?.mobile || signals.some(signal => /iphone|ipad|ipod|android/.test(signal))) {
     return null;
   }
 
-  if (signal.includes("mac")) {
-    return "macos";
-  }
-
-  if (signal.includes("win")) {
-    return "windows";
-  }
-
-  if (signal.includes("linux") || signal.includes("x11") || signal.includes("cros")) {
-    return "linux";
+  for (const signal of signals) {
+    if (signal.includes("mac")) return "macos";
+    if (signal.includes("win")) return "windows";
+    if (signal.includes("linux") || signal.includes("x11") || signal.includes("cros")) return "linux";
   }
 
   return null;

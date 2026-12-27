@@ -20,9 +20,20 @@ const dateFormatter = new Intl.DateTimeFormat("en", {
 });
 
 const blogPostSeoOverrides = {
+  "making-our-demo-in-openstudio": {
+    author: "Sourav Das",
+    dateModified: "2026-12-28",
+    seoTitle: "Making a product demo in three languages with OpenStudio",
+    seoDescription:
+      "How we used 4.46 seconds of speech to narrate an OpenStudio demo in English, Hindi and Bengali, repair one sentence and time the subtitles.",
+    imageAlt:
+      "A microphone wrapped in film showing a drum kit and guitar, with three colorful sound waves emerging from the grille.",
+    imagePosition: "52% 42%",
+    keywords: ["OpenStudio", "voice cloning", "screen recording", "dubbing", "Hindi", "Bengali", "subtitles"],
+  },
   "whats-new-in-openstudio-since-0-1-09": {
     author: "Sourav Das",
-    dateModified: "2026-12-19",
+    dateModified: "2026-12-28",
     seoDescription:
       "Explore the work since OpenStudio 0.1.09, from vocal comping, MIDI grooves and FX Rack to music generation, video scoring, dubbing and render queues.",
     imageAlt:

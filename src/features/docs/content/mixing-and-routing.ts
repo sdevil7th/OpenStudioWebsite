@@ -3,8 +3,8 @@ import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
-  updated: "2026-12-19",
-  appReference: { commit: "f0ad8a45c52e366ba91d34e003438bcc55b011d4", channel: "development" },
+  updated: "2026-12-28",
+  appReference: { commit: "4c8ee7827e9285a9fdfee2e09ac74b934884032c", channel: "development" },
   blocks: [
     {
       type: "p",
@@ -41,6 +41,16 @@ const doc: DocContent = {
         "**Mute** silences the track output, including soloed and Solo Safe tracks. When any track is soloed, tracks that are neither soloed nor Solo Safe are silenced. Several tracks can be soloed at once.",
         "To keep a return audible while soloing its source, right-click the return’s **Solo** button and enable **Solo Safe**. The slashed Solo indicator marks protected channels. Mute still wins.",
         "Use **Toggle Solo Safe on Selected Tracks** for several buses or returns at once.",
+      ],
+    },
+
+    { type: "h3", text: "Listen to just the drums and bass" },
+    {
+      type: "ol",
+      items: [
+        "Start with Drums, Bass and Guitar on separate tracks. Check that all three are audible, no Solo buttons are on and the tracks are ungrouped.",
+        "Click **S** on Drums. That button means **Solo**. Leave it on and click **S** on Bass. You should hear the two parts together.",
+        "Click **S** again on both tracks to bring back the guitar. If the guitar stayed audible throughout, check its **Solo Safe** setting. If several buttons changed together, check which controls are linked in the track group.",
       ],
     },
 

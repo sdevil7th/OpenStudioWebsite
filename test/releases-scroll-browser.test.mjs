@@ -255,6 +255,19 @@ test("delayed release data registers new cards and reveals notes taller than the
           element.scrollIntoView({ behavior: "instant", block: "start" }));
         await waitForReveal(page, latest.tagName);
         if (entry.width > 900) await checkHighlightedVersion(page, latest.tagName);
+
+        if (entry.motion === "reduce") {
+          // Scroll again as soon as the browser follows a native link. A queued
+          // hash correction must not pull the reader back to the clicked card.
+          await page.evaluate(tag => {
+            window.addEventListener("hashchange", () => {
+              document.getElementById(tag).scrollIntoView({ behavior: "instant", block: "start" });
+            }, { once: true });
+          }, desktop[1].tagName);
+          await page.locator(railSelector).getByRole("link", { name: latest.tagName, exact: true }).click();
+          await checkHighlightedVersion(page, desktop[1].tagName);
+          assert.equal(new URL(page.url()).hash, "#" + latest.tagName);
+        }
       } finally {
         release();
         await context.close();

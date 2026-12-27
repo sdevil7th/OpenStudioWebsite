@@ -1,5 +1,5 @@
-import { AI_MODEL_CATALOG, aiSetupDownloads } from "@/data/aiSetup";
-import { AudioWaveform, Book, Cpu, Download, Music, Scissors, Sparkles, Wand2 } from "lucide-react";
+import { AI_MODEL_CATALOG, AI_PREVIEW_MODELS, aiSetupDownloads } from "@/data/aiSetup";
+import { AudioWaveform, Book, Cpu, Download, Mic, Music, Scissors, Sparkles, Wand2 } from "lucide-react";
 import PageSeo from "@/components/PageSeo";
 import { SITE_PATHS, blogPostPath, docPath } from "@/constants/routes";
 import { LiveStage } from "@/features/daw-preview/stage/LiveStage";
@@ -17,33 +17,29 @@ import {
 } from "@/components/ui/primitives";
 import { useSpReveal } from "@/hooks/useSpReveal";
 
-// The two families of AI tools. Cards link to the matching section on this
-// page, and the setup card to the docs — nothing points at a placeholder route.
 const AI_CARDS = [
   {
     icon: AudioWaveform,
     title: "Stem separation",
-    copy: "BS Roformer splits a mixed track into vocals, drums, bass, guitar, piano, and other. The results land as tracks in the project, ready to edit.",
+    copy: "BS-RoFormer SW splits a mixed track into vocals, drums, bass, guitar, piano, and other. Choose the parts you want on separate tracks.",
     to: "#stem-separation",
     label: "How separation works",
   },
   {
     icon: Sparkles,
-    title: "Generation, variation, continuation",
+    title: "Music generation",
     copy: "ACE-Step and Stable Audio 3 generate a clip from a prompt, create a variation of one you already have, continue it, or regenerate a selected range into a new result track.",
     to: "#generation",
     label: "The generation workflows",
   },
   {
-    icon: Cpu,
-    title: "Setup & hardware",
-    copy: "One guided install from inside the app prepares a managed local runtime. No manual Python environment. Here is what it downloads and what it needs to run.",
-    to: docPath("ai-runtime-setup"),
-    label: "AI Tools setup guide",
+    icon: Mic,
+    title: "Speech & dubbing",
+    copy: "In the development build, select one sentence on a recorded track and use it to narrate a video. Try the same demo in English, Hindi and Bengali.",
+    to: docPath("speech-and-dubbing"),
+    label: "Record a voice and dub a scene",
   },
 ];
-
-const MODELS = AI_MODEL_CATALOG;
 
 const WORKFLOWS = [
   {
@@ -72,7 +68,7 @@ const PRINCIPLES = [
   {
     number: "01",
     title: "Optional",
-    copy: "The base app stays lean. If you do not install the runtime, none of this is there.",
+    copy: "Use the recorder, editor and mixer without downloading any generation or separation models.",
   },
   {
     number: "02",
@@ -81,12 +77,39 @@ const PRINCIPLES = [
   },
   {
     number: "03",
-    title: "No silent fallbacks",
-    copy: "Everything is decoded in full. If a model cannot run on your hardware, the app tells you rather than quietly producing something worse.",
+    title: "Check your hardware",
+    copy: "Check the requirements for the model you choose. Some tools can use your CPU when a suitable GPU is unavailable. Try a short clip first.",
   },
 ];
 
 const STATUS_COLOR = { good: "var(--sp-good)", warn: "var(--sp-warn)", plain: "var(--sp-mono-muted)" } as const;
+
+function ModelTable({ models, label }: { models: typeof AI_MODEL_CATALOG | typeof AI_PREVIEW_MODELS; label: string }) {
+  return (
+    <div className="sp-card sp-card--tight sp-scroll-x" data-table="models">
+      <table aria-label={label} className="sp-doc-table" data-layout="models">
+        <thead>
+          <tr>
+            <th scope="col">Model</th>
+            <th scope="col">Family</th>
+            <th scope="col">What it does</th>
+            <th scope="col">Setup and limits</th>
+          </tr>
+        </thead>
+        <tbody>
+          {models.map((row) => (
+            <tr key={row.model}>
+              <td>{row.model}</td>
+              <td>{row.family}</td>
+              <td>{row.does}</td>
+              <td style={{ color: STATUS_COLOR[row.tone] }}>{row.status}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 const AiPage = () => {
   useSpReveal();
@@ -94,9 +117,9 @@ const AiPage = () => {
   return (
     <>
       <PageSeo
-        description="Local stem separation and music generation in OpenStudio. Setup and availability for BS Roformer, ACE-Step, MiniMax Music 3 and Stable Audio 3 Medium."
+        description="Separate instruments and generate songs locally. Preview voice cloning, video dubbing, translation and new models in the OpenStudio development build."
         path={SITE_PATHS.ai}
-        title="AI Tools: Local Stem Separation, Generation & Variation | OpenStudio"
+        title="Local AI Tools for Music, Stems & Speech | OpenStudio"
       />
 
       {/* Hero */}
@@ -106,16 +129,15 @@ const AiPage = () => {
           AI that runs on your own machine, and only if you install it.
         </h1>
         <p className="sp-lede max-w-[680px]">
-          Two families of tools that share one optional runtime. Pull a mix apart into stems, or generate, vary, and
-          continue audio from a prompt, all inside the project and with your files staying on your disk. None of it
-          ships in the base installer.
+          Separate the drums from a recording or try a new arrangement without leaving your project.
+          The development build also lets you turn a sentence you recorded into narration for a video.
         </p>
         <div className="flex items-center gap-[16px] flex-wrap">
           <Cta icon={Book} to={docPath("ai-runtime-setup")}>
             Set up the AI Tools
           </Cta>
           <Cta icon={Cpu} to={`${docPath("ai-runtime-setup")}#hardware`} variant="outline">
-            See what it needs
+            Check your hardware
           </Cta>
         </div>
       </div>
@@ -172,12 +194,12 @@ const AiPage = () => {
             />
           </Frame>
           <div data-sp-reveal="rise">
-            <Kicker>Stem separation · BS Roformer</Kicker>
+            <Kicker>Stem separation · BS-RoFormer SW</Kicker>
             <h2 className="sp-h2 text-[30px]">Separated parts arrive as tracks.</h2>
             <p className="sp-body max-w-[440px] mb-[14px]">
-              Hand BS Roformer a stereo mix and choose which stems you want. Vocals, drums, bass, guitar, piano, and
-              other land in the arrangement as ordinary tracks that you can edit, mix, and render with the project. Use
-              it for remixes, practice tracks, cleanup, or replacing a part.
+              Right-click an audio clip and choose <strong>Separate Stems</strong>. Add drums, bass and guitar to
+              the project. Click <strong>S</strong> on Drums, then on Bass, to hear them together. Turn off both
+              Solo buttons to bring the guitar back.
             </p>
             <ArrowLink to={`${docPath("ai-runtime-setup")}#workflows`}>Start a separation</ArrowLink>
           </div>
@@ -193,7 +215,7 @@ const AiPage = () => {
             <p className="sp-body max-w-[440px] mb-[14px]">
               An AI track takes a prompt and optional lyrics and writes a fully decoded WAV into the session. Any
               existing audio clip can use variation, continuation or inpainting with a compatible model. Variation and
-              inpainting create a new result track; continuation generates a tail. MiniMax Music 3 adds Lyrics + Style
+              inpainting create a new result track. Continuation generates a tail. MiniMax Music 3 adds Lyrics + Style
               and Song Sections.
             </p>
             <p className="sp-body max-w-[440px] mb-[16px]">
@@ -221,42 +243,31 @@ const AiPage = () => {
       {/* Models table */}
       <div className="sp-container pt-[52px]" data-sp-reveal="rise" id="models">
         <Kicker>Models</Kicker>
-        <div className="sp-card sp-card--tight sp-scroll-x">
-          <table className="sp-doc-table min-w-[760px]">
-            <thead>
-              <tr>
-                <th>Model</th>
-                <th>Family</th>
-                <th>What it does</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {MODELS.map((row) => (
-                <tr key={row.model}>
-                  <td>{row.model}</td>
-                  <td>{row.family}</td>
-                  <td>{row.does}</td>
-                  <td style={{ color: STATUS_COLOR[row.tone] }}>{row.status}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <ModelTable models={AI_MODEL_CATALOG} label="Local models and setup" />
+      </div>
+
+      <div className="sp-container pt-[46px]" data-sp-reveal="rise" id="preview-models">
+        <Kicker>Development preview</Kicker>
+        <h2 className="sp-h2 text-[30px]">More tools for music and narration</h2>
+        <p className="sp-body max-w-[680px] mb-[16px]">
+          In the development build, click <strong>AI</strong> at the top right to open <strong>AI Tools Setup</strong>.
+          You can also start from an editor. OpenStudio selects the model you need and waits for your approval.
+          These additional options may be missing from your installed release.
+        </p>
+        <ModelTable models={AI_PREVIEW_MODELS} label="Models in development" />
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <ArrowLink to={`${docPath("speech-and-dubbing")}#voice-reference`}>Use a recording from your timeline</ArrowLink>
+          <ArrowLink to={`${docPath("speech-and-dubbing")}#prepare-translation`}>Translate a line</ArrowLink>
+          <ArrowLink to={`${docPath("ai-runtime-setup")}#hub-models`}>DeFormer, YuE2 and Qwen4</ArrowLink>
+          <ArrowLink to={`${docPath("ai-runtime-setup")}#ace-music-flash`}>Set up ACE Music V1 Flash</ArrowLink>
         </div>
       </div>
 
-      {/* Honest block */}
       <div className="sp-container pt-[46px]" data-sp-reveal="rise">
         <HonestCallout>
-          The guided setup installs BS Roformer, ACE-Step, Stable Audio 3 Medium and MiniMax Music 3.
-          Licence access and hardware support depend on the model. Intel Macs can
-          run the base app, but the managed AI runtime currently targets Apple silicon.
+          Model access and hardware requirements vary. Intel Macs can run the base app. The managed AI runtime
+          for Mac requires Apple silicon. DeFormer and YuE2 require separate permission for commercial use.
         </HonestCallout>
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <span className="sp-body">In development</span>
-          <ArrowLink to={`${docPath("ai-runtime-setup")}#ace-music-flash`}>Set up ACE Music V1 Flash</ArrowLink>
-          <ArrowLink to={docPath("speech-and-dubbing")}>Record a voice and dub a scene</ArrowLink>
-        </div>
       </div>
 
       <div className="sp-container mt-6">

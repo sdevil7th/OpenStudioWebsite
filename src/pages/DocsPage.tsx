@@ -87,8 +87,8 @@ const DocsPage = () => {
               </Eyebrow>
               <h2 className="sp-h2 text-[26px] mb-[10px]">The blog goes further than these guides.</h2>
               <p className="sp-body text-[14px] text-[var(--sp-dark-body)] mb-[16px]">
-                Long-form write-ups on how the NAM Rack, the MIDI editor, ARA2 hosting, and the AI runtime were built,
-                and how to get the most out of them.
+                See how we made a screen recording speak three languages. Explore the recording tools, the NAM Rack
+                and the MIDI editor through the projects that shaped them.
               </p>
               <ArrowLink to={SITE_PATHS.blog} tone="teal">
                 All posts

@@ -25,9 +25,28 @@ All dev/build starts run `sync-github-data` for the site's GitHub-derived labels
 
 `GITHUB_TOKEN` authenticates site-data build/runtime requests. `OPENSTUDIO_RELEASE_SOURCE_TOKEN` (falling back to `GH_TOKEN`) authenticates published-metadata discovery. CI supplies its read-only token through both paths. Public release-asset downloads never receive these credentials. Configure the appropriate server-side token for each path when increasing API quota, and do not commit credentials or generated `release-input` files.
 
+## 0.1.10 release preview
+
+[Website PR 38](https://github.com/sdevil7th/OpenStudioWebsite/pull/38)
+accompanies [desktop PR 42](https://github.com/sdevil7th/OpenStudio/pull/42).
+Before tagging, review the current desktop release notes against the merged
+source. Confirm that the [demo article](blogs/2026-12-28-making-our-demo-in-openstudio.md)
+and guide links work in the website preview. Keep the demo video and voice
+recordings private until there is an approved public video link.
+
+The current guide revisions describe development builds. Keep the preview
+labels on Features, AI, Roadmap and the guides until the public tag includes
+those features. Then compare the tag with each guide's reviewed revision,
+update the applicable guide references and version labels, and move only
+the shipped models into the released catalog. Recheck hardware notes,
+download links and license notices. Verify a keyboard lookup, voice selection
+from a timeline clip, sentence replacement, translation and an export with the
+matching subtitle language. Check the published installer URLs and appcasts
+against the release assets before advertising the update.
+
 ## Desktop release
 
-For 0.1.09, merge the reviewed website guides through the website's `develop` and `main` branches. Keep public version labels generated from the published app release. The Windows download card also links to the existing Microsoft Store product. Add the Ubuntu App Center link only after the public `openstudio` entry serves the expected amd64 stable revision. Microsoft certification, Snap review and website deployment can finish at different times.
+Merge the reviewed website guides through the website's `develop` and `main` branches. Keep public version labels generated from the published app release. The Windows download card also links to the existing Microsoft Store product. Add the Ubuntu App Center link only after the public `openstudio` entry serves the expected amd64 stable revision. Microsoft certification, Snap review and website deployment can finish at different times.
 
 Wait for the website's `main` build to finish and verify its live feeds before issuing the desktop tag. Production builds verify the desktop manifest with the public Ed25519 key in the app's `Source/UpdatePublicKey.h` and compare the visible metadata with the signed payload. Coordinate any change to this public key with the desktop updater. Before deployment the workflow matches the built download links, sizes and version to GitHub's most recently published stable desktop release. It also checks the signed installer hashes against GitHub's asset digests when available. A replay of a superseded dispatch stops before deployment.
 

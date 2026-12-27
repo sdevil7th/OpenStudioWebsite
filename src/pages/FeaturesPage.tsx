@@ -2,7 +2,7 @@ import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { AudioWaveform, Cpu, File, Map, Mic, Music, Plug, Scale, SlidersHorizontal, Terminal, Zap } from "lucide-react";
 import PageSeo from "@/components/PageSeo";
 import { REPO, SHOTS } from "@/data/siteContent";
-import { SITE_PATHS, docPath } from "@/constants/routes";
+import { SITE_PATHS, blogPostPath, docPath } from "@/constants/routes";
 import { LiveStage } from "@/features/daw-preview/stage/LiveStage";
 import ArrangementStage from "@/features/daw-preview/stages/ArrangementStage";
 import MixerStage from "@/features/daw-preview/stages/MixerStage";
@@ -86,20 +86,40 @@ const FEATURE_CARDS = [
 
 const SPOTLIGHTS = [
   {
+    id: "ai-tools",
     icon: Cpu,
     eyebrow: "Optional · Local",
     title: "AI Tools",
-    copy: "Six-stem separation, plus generation, variation, and continuation from a prompt. It runs on your machine after a guided setup, or you simply never install it.",
+    copy: "Split a recording into six tracks with BS-RoFormer SW or generate a new musical part. AI Tools shows the downloads and requirements for the model you choose.",
     linkLabel: "How the AI tools work",
     to: SITE_PATHS.ai,
   },
   {
+    id: "nam-rack",
     icon: Zap,
     eyebrow: "Built in · No paid tier",
     title: "NAM Rack",
     copy: "A full Neural Amp Modeler rig in the base app: captures, a native pedalboard, cabinet IRs, EQ, effects, a tuner, and presets. There is no add-on and no paid tier.",
     linkLabel: "Explore the NAM Rack",
     to: SITE_PATHS.namRack,
+  },
+  {
+    id: "speech-and-dubbing",
+    icon: Mic,
+    eyebrow: "Next release · Preview",
+    title: "Speech & dubbing",
+    copy: "Choose a sentence you recorded and use it to narrate a video. Rewrite a line, compare readings and add a voice track for each language.",
+    linkLabel: "Use your own voice",
+    to: docPath("speech-and-dubbing"),
+  },
+  {
+    id: "video",
+    icon: File,
+    eyebrow: "Next release · Preview",
+    title: "Video & subtitles",
+    copy: "Edit a screen recording alongside its sound. Match each instruction to a click and send the viewer a video with the right voice and subtitles.",
+    linkLabel: "How we made the OpenStudio demo",
+    to: blogPostPath("making-our-demo-in-openstudio"),
   },
 ];
 
@@ -161,7 +181,7 @@ const FeaturesPage = () => {
           {SPOTLIGHTS.map((spotlight) => (
             <div
               key={spotlight.title}
-              id={spotlight.title === "NAM Rack" ? "nam-rack" : "ai-tools"}
+              id={spotlight.id}
               className="sp-card sp-card--dark p-[30px_32px]"
             >
               <Eyebrow icon={spotlight.icon} tone="teal">

@@ -3,8 +3,8 @@ import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
-  updated: "2026-12-19",
-  appReference: { commit: "f0ad8a45c52e366ba91d34e003438bcc55b011d4", channel: "development" },
+  updated: "2026-12-28",
+  appReference: { commit: "4c8ee7827e9285a9fdfee2e09ac74b934884032c", channel: "development" },
   blocks: [
     { type: "p", text: "Open **View → Audio Settings…** or click the gear in the main toolbar. Choose the device you want to record from and the output you use to listen. Make a short test recording before the session." },
 
@@ -56,6 +56,7 @@ const doc: DocContent = {
     },
 
     { type: "h2", id: "choosing-settings", text: "Choosing the settings" },
+    { type: "p", text: "In the Mac development build, use Tab and Shift+Tab to move between controls in **Audio Settings**. With the default shortcuts, Escape closes the dialog." },
     {
       type: "ol",
       items: [
