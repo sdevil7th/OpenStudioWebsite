@@ -40,3 +40,7 @@ Record the date, starting revision, changed behavior, checks, failures and follo
 **Troubleshooting.** The initial full test run found that the generated social card in the existing build differed from the tracked image. Regenerating the card and rebuilding locally resolved that mismatch. The OG and Studio checks passed together. A concurrent suite run passed 265 of 266 tests with one Vite port 5173 conflict during the OG tool test. A serial rerun of all 12 related tests passed. Generated social and SEO differences are excluded from this change.
 
 **Final checks.** The full serial `VITE_STUDIO_ENABLED=false npm test` run passed all 266 tests. The only regenerated SEO difference was the local social card hash. After restoring the tracked image and index, a fresh disabled Vite build, prerender, byte comparison and all six social and Studio checks passed. Local evidence is under `output/review/studio/creator/` in `full.log`, `rebuild.log`, `retest.log`, `final.log`, `suite.log`, `tracked.log`, `disabled.log`, `opt-in.log` and `lint.log`. No deployment, DNS, provider, fee or public availability changes.
+
+## 2026-12-27 · private build reference
+
+Updated the internal device guide from e7b1ccb to identify application build 6dbe900 and its editor, backup and model boundaries. Kept the page outside the public catalog. Rechecked all four Studio entry, route and release-contract tests against the disabled website build. No public link, redirect, metadata or hosting change.

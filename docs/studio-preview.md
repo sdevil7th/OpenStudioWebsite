@@ -1,6 +1,14 @@
 # Studio preview and release kits
 
-**Maintainer draft · 27 December 2026.** The application source reference is OpenStudio `bd4e8b4` for release kits and `fd04e11` for the disconnected moderation prototype. These development commits are on `codex/web-mobile-platform`. This page lives outside the public guide catalog. It does not announce a release, a live community service or a supported device list.
+**Maintainer draft · 27 December 2026.** The integrated development build is OpenStudio `6dbe900`. Individual source references are `bd4e8b4` for release kits and `fd04e11` for the disconnected moderation prototype. These development commits are on `codex/web-mobile-platform`. This page lives outside the public guide catalog. It does not announce a release, a live community service or a supported device list.
+
+## Private test scope
+
+The current Android debug package and static web preview support a two-minute session, 16 tracks, 512 clips and 64 MiB of decoded audio. A local session can include instrument patterns, gain automation, comped takes, offline effects, a compatible NAM A1 capture render and Basic Pitch note review. Use the session title to find **Project library & backup** and **Device check**. The device check reports local capabilities without recording or uploading audio. A positive capability result does not qualify latency or recording reliability.
+
+Keep the recovery code for a private project file separate from the file itself. The folder experiment is a single-workspace trial on compatible browsers. A copy in a local sync folder does not establish delivery to the provider. There is no approved cloud sync, online creator service or live device pairing. Six-stem exchange requires a separately configured desktop worker. Preserve the original ZIP when changing versions.
+
+The local rehearsal verified offline Chromium updates and rollback against development build `5bd2c4a` with ordinary audio sessions. It did not test a live domain, Apple hardware, or older builds editing new settings. Android test results come from emulated devices. Keep the launcher disabled.
 
 ## Device walkthrough for an invited test
 
