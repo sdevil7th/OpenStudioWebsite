@@ -74,3 +74,9 @@ After verifying assigned Pages hosts, added only auth.openstudio.org.in and stud
 ## 2026-12-27 · Drive verification and restricted Hugging Face pilot
 
 OpenStudio 22a770e restored an earlier Drive revision after a fresh login in Chrome, with the newer version retained. The private editor now caches the canonical home URL, covering Pages redirects. Updated the maintainer preview and disclosed the Hugging Face tester profile check and the billing usage read permission. The only change in the last staged editor deployment was privacy.html. The live notice matched the reviewed SHA-256 pin with no-store and noindex. The four Netlify site checks passed in output/review/studio/live-activation/entry.log. No public launcher change.
+
+## 2026-12-27 · Personal Hugging Face pilot verified
+
+Reviewed the privacy notice against OpenStudio `60736b4`. The temporary browser confirmation cookie now covers both providers. The separate pilot deployment served the pinned notice `995d8c5db99f`. All 18 script-free checks passed at six viewport widths in Chromium, Firefox and WebKit. All four website compatibility checks passed in `output/review/studio/hf-live/entry.log`. The main Netlify site, public launcher, DNS and updater feeds were unchanged.
+
+The approved personal Free profile completed live sign-in without organization access. Automatic saves, two forced access renewals, reconnection, earlier-version recovery and sign-out passed on one Mac in Chrome. The app log records the retained disposable versions and test limits. The native Android origin and general sign-in remain disabled. No paid service or billing change.

@@ -1,6 +1,6 @@
 # Private Studio sync disclosure
 
-Reviewed 27 December 2026 against OpenStudio development build `22a770e`. This is a pilot supplement to the [existing policy](https://openstudio.org.in/privacy), which stays in [legal.ts](../src/data/legal.ts). The supplement has one source in [pilot/privacy.html](pilot/privacy.html). It has no script, analytics, form, remote font or other asset dependency. It is outside the public website routes and Vite inputs.
+Reviewed 27 December 2026 against OpenStudio development build `60736b4`. This is a pilot supplement to the [existing policy](https://openstudio.org.in/privacy), which stays in [legal.ts](../src/data/legal.ts). The supplement has one source in [pilot/privacy.html](pilot/privacy.html). It has no script, analytics, form, remote font or other asset dependency. It is outside the public website routes and Vite inputs.
 
 ## Serving the notice
 
