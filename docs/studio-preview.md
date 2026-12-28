@@ -1,6 +1,6 @@
 # Studio preview and release kits
 
-**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `76c4816` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `8c39cef` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
 
 ### MIDI hardware and timing
 
@@ -13,10 +13,11 @@ Use `docs/platform/hardware-routing.md` in the private app checkout. Use a test 
 5. Leave the instrument connected. In **MIDI Learn**, learn a supported absolute control and explicitly choose a dedicated feedback output. Disable hardware MIDI thru and keep motorized faders clear. Choose **Send fader positions**. Check a screen movement, Undo and disconnect.
 
 6. Reopen **Hardware routing**. Choose **Output slot → + Add MIDI output**. Assign a second instrument and apply. Verify both ports, then unplug the second while playing. Confirm that playback stops and the first assignment remains available. Try up to four instrument outputs. Use a separate port for fader feedback.
-7. Turn off **Send sync** on every port. In **Follow**, find and choose a sync input. Apply routing. Press Play at the Studio cursor, then start the source within 30 seconds. Check changing tempo, loops, Stop, rearming and a missing clock. Speed and pitch change together. Return to internal timing before recording audio.
-8. In a pitched pattern choose **MIDI → Per-note expression · MPE**. Edit bend, pressure and slide on one note of a chord. Check Undo, Redo and the saved project ZIP. Try **Record MIDI take → Expression input** with an MPE controller. On output match **Voice mode** to the instrument. Use a separate port and configure its 15 members for ±48 semitones. The manager uses ±2. MIDI file import does not restore the individual gestures.
+7. Turn off **Send sync** on every port. In **Follow**, choose a sync input and leave **Playback speed → Preserve pitch** selected. Apply routing. Press Play at the Studio cursor, then start the source within 30 seconds. Check changing tempo, loops, Stop, rearming and a missing clock. Compare **Varispeed** at low volume. This mode changes pitch with speed.
+8. Arm Record and start the source again. Capture a dry microphone take and a separate punch. Check latency compensation, external Stop, Undo, Redo and reopening. Completed takes fit the project timeline. The raw input journal is cleared after saving. Keep the tempo between half and twice the project tempo. Check for audible artifacts at speed changes.
+9. In a pitched pattern choose **MIDI → Per-note expression · MPE**. Edit bend, pressure and slide on one note of a chord. Check Undo, Redo and the saved project ZIP. Try **Record MIDI take → Expression input** with an MPE controller. On output match **Voice mode** to the instrument. Use a separate port and configure its 15 members for ±48 semitones. The manager uses ±2. Export the pattern and the session separately. Reopen each with **MIDI → Import MIDI → Interpret channels → Auto · detect MPE zones**. For a file without zone declarations, choose the matching fixed lower or upper zone. Check gesture positions on the 1/64-note grid. Use **Standard MIDI** for independent channels. Changing zones and overlapping notes on one member require preparation in the source editor.
 
-The optional desktop helper at `9212cf3` can check all three local model installations before a transfer. Missing models still prevent processing. The private room operator can check local limits with the read-only capacity report at `6756e28`. These tools run from the app checkout. No new service, public download or sign-in change is required.
+The optional helper at `9745b14` checks the selected local libraries and scratch volume before offering a pairing code. Missing models still prevent processing. The private room at `c33d6ed` excludes authors and reporters from decisions on that subject. The local capacity report counts subjects without an eligible independent moderator. These tools run from the app checkout. No new service, public download or sign-in change is required.
 
 ### Time signatures, layers and playable sounds
 

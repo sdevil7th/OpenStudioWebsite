@@ -126,3 +126,7 @@ Updated the [maintainer preview](studio-preview.md) on the integration branch fr
 ## 2026-12-28 · External timing and expression
 
 Updated the private [preview guide](studio-preview.md) from website `ae954f4` for app client `76c4816`. Covered multiple outputs and separate feedback, external clock following, recording limits, lower and upper MPE zones and the editable project handoff. Added the local model inventory and private room report revisions. Checked control names in the client source. All four Studio entry tests passed with the public entry disabled. Only internal documentation changed. No publishing, release metadata, DNS, accounts or costs changed.
+
+## 2026-12-28 · Clocked recording and MPE import
+
+Updated the private [preview guide](studio-preview.md) from website `8c3ba44` for app client `8c39cef`. Checked the Follow speed choices, record and punch flow, MIDI interpretation menu, model preflight at `9745b14` and independent review at `c33d6ed` against app source. All four Studio entry tests passed with the public entry disabled. Physical MIDI, listening, model inference and provider longevity remain unverified. Only internal documentation changed. No public exposure, hosting, identity or billing changes.
