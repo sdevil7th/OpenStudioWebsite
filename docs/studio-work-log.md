@@ -189,3 +189,9 @@ The desktop build caught a type dependency in the portable sampler. The app work
 ### Desktop compatibility note
 
 Clarified the scope of the earlier Apple instrument and filter tests in the maintainer preview. Desktop `9d99538` rejects Audio Unit instantiation. The isolated development host used by those tests predates that change. Preserve a printed track when moving projects. No public website changes.
+
+### 28 December 2026 · Local reliability and instruments · 3c71a34
+
+Updated the maintainer-only [preview](studio-preview.md) from website `18b91cc`. OpenStudio `3c71a34` adds stalled-save recovery, input patching, layout colors, comp handoffs, reversible track prints, personal kits, factory sessions, beat packs, mix exchange, mastering and optional private remix attribution. The mixed account check used client `38c7a82` with two profiles on the same computer. Real-device and elapsed-time tests remain open.
+
+All four `test/studio-entry.test.mjs` checks passed with the public entry opt-in unset, including the web build, appcasts and manifests. No DNS, sign-in configuration, public content, update feed, hosted editor, billing or store changes.

@@ -1,8 +1,24 @@
 # Studio preview and release kits
 
-**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `9f36e9b` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `3c71a34` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
 
-### Private editor workflows · 9f36e9b
+### Private editor workflows · 3c71a34
+
+**Storage and recovery.** Studio saves locally first. Keep the recovery code off-device and wait for the sync indicator before switching devices. A stalled foreground cloud check retires after ten minutes without activity. Studio waits at least one minute to retry from its last saved position. A suspended browser may need reopening. A real Drive and Hugging Face account test used the earlier editor `38c7a82` on the same Mac. Separate devices and seven elapsed days are still outstanding.
+
+**Inputs and layouts.** In **Input monitoring & latency → Interface inputs**, choose a confirmed width from two to eight channels. Select one or two pins on that device. The tuner and delay measurement use the first one. Recheck after a route change. Under **Screensets**, choose one of three slots to save the current layout. Expand **Workspace theme** to set the surface, accent or a stronger focus ring. Under **Keyboard shortcuts → Mouse & trackpad**, customize the wheel gestures separately.
+
+**Takes and timing.** In **More edits → Alternate takes**, create a comp playlist. Preview handoffs from 0 to 50 ms. The original takes stay available. Expand **Freeze or consolidate this track** to print one track to stereo before or after inserts. Return to the original using **Use take**. The tempo dialog can compare half and double time. Time stretch and warp accepts desktop timing grooves.
+
+**Instruments.** Choose **Starter Library** for three sessions and twelve single sounds with MIDI. Inserting creates editable tracks with notes rounded to sixteenths. Use 4/4 and a stable tempo. Focus the piano keys for A W S E D F T G Y H U J or the drum pads for 1–8. In **Edit notes**, drum timing supports swing, chance and gate. **Chord track** can fill, extend or adapt a selected pitched pattern.
+
+**Moving sounds.** **Beat library → Offline beat pack** exports the six rhythms as MIDI with separate drum parts and a kit preset. **Sample pads → Transfer a pad kit** sends assigned sample spans and pad controls to a ZIP. Even muted tracks can supply these samples. Review a received kit before importing it. Importing adds a muted track and replaces pad assignments in one undoable edit.
+
+**Mix and delivery.** In **Mix snapshots**, map every imported strip to a destination. The operation also updates the master and group buses. Keep a ZIP before applying. **Export → Mastering** compares a level-matched excerpt and writes a separate 24-bit WAV. Check the result by ear. Original stems, insert effects and send routing require the editable project.
+
+**Private review.** Optional remix invitations add the original title, source credit, participants and revision to the encrypted package. The recipient can send a private return. The recorded permission does not cover publication, verify identity or prevent copying. The original project notes stay private. Use updated clients on both ends and send the exchange code separately.
+
+### Earlier editor controls · 9f36e9b
 
 Use **Session options** on phones and tablets. **Tuner** has a dry microphone meter with an adjustable A4 reference. **Input monitoring & latency** can split a stereo interface into two mono tracks. For a single input, **Vocal tuning** affects headphone monitoring only. Actual input latency, quality and route changes need device testing.
 
@@ -152,7 +168,7 @@ Choose **Project library & backup → Desktop companion** on a computer with a w
 
 ### Checkpoints for build `33a7468`
 
-- In **Input monitoring & latency**, find inputs and try the supported channels. Left, Right and Stereo require a confirmed two-channel device. Confirm refusal without a valid input. Reset any manual timing correction before changing devices. On Android, the separate Quick recorder has an input picker and requires a verified wired route for direct monitoring. Check a stereo WAV outside the app.
+- In **Input monitoring & latency**, find inputs and try the supported channels. In this earlier build, Left, Right and Stereo required a confirmed two-channel device. The current Interface inputs controls support widths through eight. Confirm refusal without a valid input. Reset any manual timing correction before changing devices. On Android, the separate Quick recorder has an input picker and requires a verified wired route for direct monitoring. Check a stereo WAV outside the app.
 - Choose **Mixer, metronome & recording**, assign two tracks to a named group and move its level and balance. Check solo, group mute and Undo. Export a group WAV and compare its length to the full session. Desktop transfers fold group mute and level into the channel. Studio ZIPs also preserve independent group controls. Export a WAV for the exact mix.
 - Choose **Import song** for a supported multipart, constant-tempo 4/4 MIDI file. Check that each part is editable in sections. Use **Export → Session notes · MIDI** for editable notes. In **Audio to notes & stems**, try a clip longer than four bars. Preview before adding a new track, or use **Save detected notes · MIDI**. A 30-minute synthetic source passed the complete read and export checks in Chromium and WebKit. Accuracy and physical device capacity are unverified.
 - On a computer that mirrors a directory, choose **Synced folder** under **Project library & backup**. Save the recovery code outside that folder. Allow delivery to finish before connecting a second computer. Check automatic saves, a conflict, both versions and a canceled restore. A folder pauses at its limit and keeps shared history. Android local backup and private file transfer remain separate.
