@@ -1,6 +1,18 @@
 # Studio preview and release kits
 
-**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `c439e05` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `0f30218` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+
+### MIDI hardware and timing
+
+Use `docs/platform/hardware-routing.md` in the private app checkout. Use a test project. Keep interface volume low and use dedicated channels. Skip hardware steps on devices that lack the necessary APIs. The installed Apple web app still needs physical testing.
+
+1. From **Session options → Hardware routing**, find MIDI outputs. Discovery leaves the instrument alone. Connect a dedicated port and assign the first channel for a pattern track. Overlapping layers require consecutive free channels. Try an overlapping assignment and confirm Studio refuses the collision. Start playback, stop and try Panic. Record a physical return if the mix should include external sound.
+2. Select **Clock only** or **Clock, position & transport**. The latter can start the external device. Check a nonzero start, a tempo change and a loop jump. Inspect both the receiving device and the recording. Simulated devices cannot establish latency.
+3. Stop playback. Choose **Session options → Tempo map → Capture MIDI clock**. Measure an external source and apply its average or tempo changes to an empty span. Check Undo, Redo and reopening. Studio then plays its saved tempo map independently.
+4. In **Audio pairs**, check available channels. Try a click cue with an interface that exposes more than two channels. Confirm that ordinary exports stay stereo and that the local routes clear when leaving the project.
+5. Disconnect the instrument output. In **MIDI Learn**, learn a supported absolute control and explicitly choose a dedicated feedback output. Disable hardware MIDI thru and keep motorized faders clear. Choose **Send fader positions**. Check a screen movement, Undo and disconnect.
+
+The optional desktop helper at `48abf68` checks local installation readiness before offering an encrypted stem transfer. Missing models still prevent processing. No new service, public download or sign-in change is required.
 
 ### Time signatures, layers and playable sounds
 

@@ -118,3 +118,7 @@ Kept all changes in private documentation. No live links, public catalog updates
 ### 28 December 2026 · Meter, layers and patch controls
 
 Updated the internal [preview guide](studio-preview.md) for application revision `c439e05`, starting from website `e61c1e9` on `codex/web-mobile-platform`. Added phone and larger-screen checks for section accents, overlapping clips and fades, modulation routes, A/B preview, output changes, local note-range separation and private timed mix review. Clarified desktop, MIDI and editable ZIP timing differences. Four local entry checks passed with Studio disabled. No public guide, release feed, hosting, DNS, billing or download changes.
+
+### 28 December 2026 · Hardware, clock and fader checks
+
+Updated the [maintainer preview](studio-preview.md) on the integration branch from website `1d97854`. Application client `0f30218` adds MIDI output, tempo capture, synchronization, audio pairs and feedback for supported absolute CC mappings. Added the local installation check for the optional transfer tool at `48abf68`. The offline Android phone and tablet checks used emulated devices with no MIDI output attached. External instruments, motorized surfaces, multichannel interfaces and Apple hardware still require qualification. No public route, policy, hosting, billing or release metadata changed.
