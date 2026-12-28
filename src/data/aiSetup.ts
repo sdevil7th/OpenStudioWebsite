@@ -6,7 +6,7 @@ export const aiSetupDownloads = [
   {
     title: "BS-RoFormer SW and ACE-Step",
     description:
-      "Install stem separation or ACE-Step music generation from AI Tools. Setup downloads the files for the feature you choose.",
+      "Choose a model in AI Tools Setup. Setup downloads the files for the feature you choose.",
   },
   {
     title: "Stable Audio 3 Medium",
@@ -31,26 +31,23 @@ interface AiModelSummary {
   tone: "good" | "warn" | "plain";
 }
 
-/** Shared by marketing and documentation. Keep unshipped models in the preview below. */
+/** One catalog for the AI Tools page and the matching setup guide. */
 export const AI_MODEL_CATALOG = [
   { model: "BS-RoFormer SW", family: "Stem separation", does: "Split a mix into six parts on separate tracks", status: "Guided setup", tone: "good" },
+  { model: "DeFormer", family: "Stem separation", does: "Choose from 12 groups, including acoustic and electric guitar", status: "CC BY-NC 4.0 · Noncommercial use only", tone: "warn" },
   { model: "ACE-Step", family: "Music generation", does: "Create music from a prompt or lyrics, vary audio, replace a passage or extend a clip", status: "Guided setup · Diffusers", tone: "good" },
   { model: "Stable Audio 3 Medium", family: "Music generation", does: "Create audio from a prompt, vary it, replace a passage or extend a clip", status: "Guided setup · Diffusers", tone: "good" },
   { model: "MiniMax Music 3", family: "Music generation", does: "Write a song from lyrics and style, or arrange it in sections", status: "Guided setup · Diffusers", tone: "good" },
-  { model: "Basic Pitch", family: "Analysis", does: "Turn audio into MIDI notes", status: "Bundled model · Windows and Linux builds with ONNX Runtime", tone: "plain" },
-] satisfies AiModelSummary[];
-
-export const AI_PREVIEW_MODELS = [
-  { model: "DeFormer", family: "Stem separation", does: "Choose from 12 groups, including acoustic and electric guitar", status: "CC BY-NC 4.0 · Noncommercial use only", tone: "warn" },
   { model: "ACE Music V1 Flash", family: "Music generation", does: "Generate an instrumental or a song with vocals and an optional score", status: "Local service · Review license and use policy", tone: "plain" },
   { model: "YuE2", family: "Music generation", does: "Preview a song from a style, with optional lyrics or a score", status: "CC BY-NC 4.0 · Noncommercial use only", tone: "warn" },
   { model: "Stock voices", family: "Speech & voices", does: "Read a line with Studio A or Studio B", status: "eSpeak NG · No voice sample needed", tone: "plain" },
-  { model: "Qwen3-TTS", family: "Speech & voices", does: "Read a script in a voice you have permission to use", status: "3–15 seconds of recorded speech", tone: "plain" },
+  { model: "Qwen3-TTS", family: "Speech & voices", does: "Clone your voice and read new lines in English and nine other languages", status: "3–15 seconds of recorded speech", tone: "plain" },
   { model: "IndicF5", family: "Speech & voices", does: "Narrate in Hindi or Bengali from a recording and its exact words", status: "Approved Hugging Face access", tone: "plain" },
   { model: "BanglaBox", family: "Speech & voices", does: "Narrate in Bengali from a recording", status: "No reference transcript needed", tone: "plain" },
   { model: "VoiceDesign", family: "Speech & voices", does: "Describe a new voice and audition it", status: "Requires Qwen3-TTS setup", tone: "plain" },
-  { model: "Whisper", family: "Language", does: "Transcribe speech and check word timing", status: "English or Spanish and German · Requires Qwen3-TTS setup", tone: "plain" },
+  { model: "Whisper", family: "Language", does: "Transcribe speech and check word timing", status: "English, Spanish or German · Requires Qwen3-TTS setup", tone: "plain" },
   { model: "OPUS", family: "Language", does: "Translate English dialogue into Spanish", status: "Requires Qwen3-TTS setup", tone: "plain" },
   { model: "M2M100", family: "Language", does: "Translate dialogue into languages including Hindi and Bengali", status: "Requires Qwen3-TTS setup", tone: "plain" },
   { model: "Qwen4", family: "Language", does: "Rewrite or translate dialogue, or draft lyrics and style for YuE2", status: "Text only · Separate local installation", tone: "plain" },
+  { model: "Basic Pitch", family: "Analysis", does: "Turn audio into MIDI notes", status: "Bundled model · Windows and Linux builds with ONNX Runtime", tone: "plain" },
 ] satisfies AiModelSummary[];

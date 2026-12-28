@@ -1,8 +1,9 @@
-import { AI_MODEL_CATALOG, AI_PREVIEW_MODELS, aiSetupDownloads } from "@/data/aiSetup";
+import { AI_MODEL_CATALOG, aiSetupDownloads } from "@/data/aiSetup";
 import { AudioWaveform, Book, Cpu, Download, Mic, Music, Scissors, Sparkles, Wand2 } from "lucide-react";
 import PageSeo from "@/components/PageSeo";
 import { SITE_PATHS, blogPostPath, docPath } from "@/constants/routes";
 import { LiveStage } from "@/features/daw-preview/stage/LiveStage";
+import SpeechStage from "@/features/daw-preview/stages/SpeechStage";
 import ArrangementStage from "@/features/daw-preview/stages/ArrangementStage";
 import {
   ArrowLink,
@@ -19,25 +20,46 @@ import { useSpReveal } from "@/hooks/useSpReveal";
 
 const AI_CARDS = [
   {
+    icon: Mic,
+    title: "Voice cloning & dubbing",
+    copy: "Use a sentence from your mic track to read a new script. Compare takes, translate a line and fit it to your video.",
+    to: "#speech-and-dubbing",
+    label: "From recording to dub",
+  },
+  {
     icon: AudioWaveform,
     title: "Stem separation",
-    copy: "BS-RoFormer SW splits a mixed track into vocals, drums, bass, guitar, piano, and other. Choose the parts you want on separate tracks.",
+    copy: "Separate six parts with BS-RoFormer SW or choose from twelve instrument groups with DeFormer. Put each part on its own track.",
     to: "#stem-separation",
     label: "How separation works",
   },
   {
     icon: Sparkles,
     title: "Music generation",
-    copy: "ACE-Step and Stable Audio 3 generate a clip from a prompt, create a variation of one you already have, continue it, or regenerate a selected range into a new result track.",
+    copy: "Write a song from lyrics and a style, extend a clip or replace a few bars. Choose a model to suit the job.",
     to: "#generation",
     label: "The generation workflows",
   },
+];
+
+const SPEECH_WORKFLOWS = [
   {
-    icon: Mic,
-    title: "Speech & dubbing",
-    copy: "In the development build, select one sentence on a recorded track and use it to narrate a video. Try the same demo in English, Hindi and Bengali.",
-    to: docPath("speech-and-dubbing"),
-    label: "Record a voice and dub a scene",
+    title: "1. Clone your voice",
+    copy: "Right-click a recorded clip and choose **Use as voice reference**. Listen to 3–15 seconds of clear speech, confirm permission and save the voice. Only use your voice or a recording the speaker has agreed you can use.",
+    anchor: "voice-reference",
+    link: "Choose a sentence on a track",
+  },
+  {
+    title: "2. Generate speech",
+    copy: "Choose **Insert → Text to Speech**. For English, select Qwen3-TTS and your saved voice. Type a line and click **Generate speech**. Like the take? Choose **Insert at playhead**.",
+    anchor: "first-reading",
+    link: "Try a reading",
+  },
+  {
+    title: "3. Dub a video",
+    copy: "Open **View → Speech & Voices → Dub to picture**. Import subtitles or add a timed line. Review a translation, then use IndicF5 for Hindi or Bengali. Approve each take and choose **Insert scene** to add the dub on a new track.",
+    anchor: "dub-to-picture",
+    link: "Match a line to the video",
   },
 ];
 
@@ -68,12 +90,12 @@ const PRINCIPLES = [
   {
     number: "01",
     title: "Optional",
-    copy: "Use the recorder, editor and mixer without downloading any generation or separation models.",
+    copy: "Record, edit and mix without downloading a model. Try a stock voice if you prefer to start without a recording.",
   },
   {
     number: "02",
     title: "Offline after setup",
-    copy: "Once the model files are on disk, generation and separation run without a connection.",
+    copy: "Once setup is complete, voice cloning, speech generation, translation and stem separation run locally.",
   },
   {
     number: "03",
@@ -84,7 +106,7 @@ const PRINCIPLES = [
 
 const STATUS_COLOR = { good: "var(--sp-good)", warn: "var(--sp-warn)", plain: "var(--sp-mono-muted)" } as const;
 
-function ModelTable({ models, label }: { models: typeof AI_MODEL_CATALOG | typeof AI_PREVIEW_MODELS; label: string }) {
+function ModelTable({ models, label }: { models: typeof AI_MODEL_CATALOG; label: string }) {
   return (
     <div className="sp-card sp-card--tight sp-scroll-x" data-table="models">
       <table aria-label={label} className="sp-doc-table" data-layout="models">
@@ -117,9 +139,9 @@ const AiPage = () => {
   return (
     <>
       <PageSeo
-        description="Separate instruments and generate songs locally. Preview voice cloning, video dubbing, translation and new models in the OpenStudio development build."
+        description="Clone your voice, generate speech, translate dialogue and dub videos locally. Separate instruments or create music with optional models in OpenStudio."
         path={SITE_PATHS.ai}
-        title="Local AI Tools for Music, Stems & Speech | OpenStudio"
+        title="Local AI Tools for Voice Cloning, Dubbing & Music | OpenStudio"
       />
 
       {/* Hero */}
@@ -129,8 +151,8 @@ const AiPage = () => {
           AI that runs on your own machine, and only if you install it.
         </h1>
         <p className="sp-lede max-w-[680px]">
-          Separate the drums from a recording or try a new arrangement without leaving your project.
-          The development build also lets you turn a sentence you recorded into narration for a video.
+          Turn a screen recording into a narrated video. Hear just the drums and bass from a song.
+          Try a different backing track. Choose the tools you need and keep your audio on your computer.
         </p>
         <div className="flex items-center gap-[16px] flex-wrap">
           <Cta icon={Book} to={docPath("ai-runtime-setup")}>
@@ -144,7 +166,7 @@ const AiPage = () => {
 
       {/* Three cards */}
       <div className="sp-container pt-[40px]">
-        <div className="sp-grid-3" data-sp-reveal="stagger">
+        <div className="sp-grid-3 min-[641px]:max-[1000px]:[&>*:last-child]:col-span-2" data-sp-reveal="stagger">
           {AI_CARDS.map((card) => (
             <div key={card.title} className="sp-card p-[26px_26px_28px] flex flex-col gap-[10px]">
               <div>
@@ -182,6 +204,36 @@ const AiPage = () => {
         </div>
       </div>
 
+      <section className="sp-container pt-[64px]" id="speech-and-dubbing">
+        <div className="sp-row min-[901px]:grid-cols-[.9fr_1.1fr]">
+          <div data-sp-reveal="rise">
+            <Kicker>Voice cloning · Speech generation · Dubbing</Kicker>
+            <h2 className="sp-h2 text-[30px]">Change the words. Keep your voice.</h2>
+            <p className="sp-body max-w-[460px] mb-[14px]">
+              Our first script said “Click Solo.” The button on screen just said “S.” We typed
+              “Click the S button on the Drums track” and generated just that sentence.
+            </p>
+            <p className="sp-body max-w-[460px] mb-[16px]">
+              A 4.46-second clip from the mic track guided the English, Hindi and Bengali versions. We checked each translation,
+              listened to the new line against the video and kept each language on a separate track.
+            </p>
+            <ArrowLink to={blogPostPath("making-our-demo-in-openstudio")}>How we made our demo in three languages</ArrowLink>
+          </div>
+          <Frame reveal="media-right">
+            <LiveStage component={SpeechStage} id="speech" alt="A mic recording guides a Hindi dub placed at the start of a video." />
+          </Frame>
+        </div>
+        <div className="sp-grid-3 mt-[30px] min-[641px]:max-[1000px]:[&>*:last-child]:col-span-2" data-sp-reveal="stagger">
+          {SPEECH_WORKFLOWS.map(({ title, copy, anchor, link }) => (
+            <div key={anchor} className="sp-card sp-card--tight flex flex-col gap-3 p-[22px_24px_24px]">
+              <h3 className="[font:700_18px/1.2_'Space_Grotesk',_sans-serif] tracking-[-0.02em]">{title}</h3>
+              <p className="sp-body text-[13.5px] flex-1">{renderInline(copy)}</p>
+              <span><ArrowLink to={docPath("speech-and-dubbing") + "#" + anchor}>{link}</ArrowLink></span>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Stem separation */}
       <div className="sp-container pt-[64px]" id="stem-separation">
         <div className="sp-row min-[901px]:grid-cols-[1.1fr_.9fr]">
@@ -194,12 +246,11 @@ const AiPage = () => {
             />
           </Frame>
           <div data-sp-reveal="rise">
-            <Kicker>Stem separation · BS-RoFormer SW</Kicker>
+            <Kicker>Stem separation · BS-RoFormer SW · DeFormer</Kicker>
             <h2 className="sp-h2 text-[30px]">Separated parts arrive as tracks.</h2>
             <p className="sp-body max-w-[440px] mb-[14px]">
-              Right-click an audio clip and choose <strong>Separate Stems</strong>. Add drums, bass and guitar to
-              the project. Click <strong>S</strong> on Drums, then on Bass, to hear them together. Turn off both
-              Solo buttons to bring the guitar back.
+              Right-click a clip and choose <strong>Separate Stems</strong>. Choose BS-RoFormer SW, then add drums, bass and guitar to the project. Click <strong>S</strong> on Drums, then on Bass, to hear them together. Turn off both
+              Solo buttons to bring the guitar back. DeFormer can split acoustic and electric guitar. Solo its results to hear them without the original mix.
             </p>
             <ArrowLink to={`${docPath("ai-runtime-setup")}#workflows`}>Start a separation</ArrowLink>
           </div>
@@ -210,17 +261,14 @@ const AiPage = () => {
       <div className="sp-container pt-[64px]" id="generation">
         <div className="sp-row min-[901px]:grid-cols-[.9fr_1.1fr] items-start">
           <div data-sp-reveal="rise">
-            <Kicker>Generation · ACE-Step · Stable Audio 3 · MiniMax Music 3</Kicker>
+            <Kicker>Music generation</Kicker>
             <h2 className="sp-h2 text-[30px]">Generate, vary, and continue from the timeline.</h2>
             <p className="sp-body max-w-[440px] mb-[14px]">
-              An AI track takes a prompt and optional lyrics and writes a fully decoded WAV into the session. Any
-              existing audio clip can use variation, continuation or inpainting with a compatible model. Variation and
-              inpainting create a new result track. Continuation generates a tail. MiniMax Music 3 adds Lyrics + Style
-              and Song Sections.
+              Write a short description on an AI track and listen to the result in your session. Keep a take, ask for a variation on another track or replace just a few bars. For a song with verses and a chorus, try Song Sections in MiniMax Music 3.
             </p>
             <p className="sp-body max-w-[440px] mb-[16px]">
-              These three models use Diffusers. In our ACE-Step benchmark that path came in almost three
-              times faster than the equivalent ComfyUI graph.
+              For vocals, try lyrics and a style with YuE2 or ACE Music V1 Flash. Qwen4 can help draft the words.
+              For a variation or a longer ending, use ACE-Step or Stable Audio 3.
             </p>
             <ArrowLink to={blogPostPath("ace-step-diffusers-almost-3x-faster")}>Read the benchmark</ArrowLink>
           </div>
@@ -242,19 +290,14 @@ const AiPage = () => {
 
       {/* Models table */}
       <div className="sp-container pt-[52px]" data-sp-reveal="rise" id="models">
-        <Kicker>Models</Kicker>
-        <ModelTable models={AI_MODEL_CATALOG} label="Local models and setup" />
-      </div>
-
-      <div className="sp-container pt-[46px]" data-sp-reveal="rise" id="preview-models">
-        <Kicker>Development preview</Kicker>
-        <h2 className="sp-h2 text-[30px]">More tools for music and narration</h2>
+        <Kicker>AI Tools Setup</Kicker>
+        <h2 className="sp-h2 text-[30px]" id="preview-models">Choose a model for your project</h2>
         <p className="sp-body max-w-[680px] mb-[16px]">
-          In the development build, click <strong>AI</strong> at the top right to open <strong>AI Tools Setup</strong>.
-          You can also start from an editor. OpenStudio selects the model you need and waits for your approval.
-          These additional options may be missing from your installed release.
+          Click <strong>AI</strong> at the top right of OpenStudio. Check <strong>This computer</strong> for
+          hardware and disk space, then choose a model and review its terms. If you start from an editor,
+          the same window opens with the model selected. Downloads wait for your approval.
         </p>
-        <ModelTable models={AI_PREVIEW_MODELS} label="Models in development" />
+        <ModelTable models={AI_MODEL_CATALOG} label="Local models and setup" />
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
           <ArrowLink to={`${docPath("speech-and-dubbing")}#voice-reference`}>Use a recording from your timeline</ArrowLink>
           <ArrowLink to={`${docPath("speech-and-dubbing")}#prepare-translation`}>Translate a line</ArrowLink>

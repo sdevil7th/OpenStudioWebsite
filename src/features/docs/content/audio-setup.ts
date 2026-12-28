@@ -4,7 +4,7 @@ import type { DocContent } from "../types";
 
 const doc: DocContent = {
   updated: "2026-12-28",
-  appReference: { commit: "4c8ee7827e9285a9fdfee2e09ac74b934884032c", channel: "development" },
+  appReference: { commit: "9d99538bf0e789d3592ba425c0c1e1a375c70238", channel: "coordinated", version: "0.1.10" },
   blocks: [
     { type: "p", text: "Open **View → Audio Settings…** or click the gear in the main toolbar. Choose the device you want to record from and the output you use to listen. Make a short test recording before the session." },
 
@@ -46,7 +46,7 @@ const doc: DocContent = {
     {
       type: "callout",
       tone: "note",
-      label: "Linux ASIO in development",
+      label: "Linux ASIO in custom builds",
       text: "The optional Linux ASIO adapter is available in specially configured source builds. It requires a compatible Linux driver module. Installing the SDK alone will leave the driver list unchanged. The synthetic test driver has no hardware input or output. Windows ASIO drivers do not work with this adapter.",
     },
 
@@ -56,7 +56,7 @@ const doc: DocContent = {
     },
 
     { type: "h2", id: "choosing-settings", text: "Choosing the settings" },
-    { type: "p", text: "In the Mac development build, use Tab and Shift+Tab to move between controls in **Audio Settings**. With the default shortcuts, Escape closes the dialog." },
+    { type: "p", text: "On Mac, use Tab and Shift+Tab to move between controls in **Audio Settings**. With the default shortcuts, Escape closes the dialog." },
     {
       type: "ol",
       items: [

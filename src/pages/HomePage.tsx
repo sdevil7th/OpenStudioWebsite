@@ -30,6 +30,7 @@ import { LiveStage, type StageSelection } from "@/features/daw-preview/stage/Liv
 import HeroAuraBackdrop from "@/components/HeroAuraBackdrop";
 import LiveSession from "@/features/daw-preview/LiveSession";
 import ArrangementStage from "@/features/daw-preview/stages/ArrangementStage";
+import SpeechStage from "@/features/daw-preview/stages/SpeechStage";
 import MixerStage from "@/features/daw-preview/stages/MixerStage";
 import NamChainStage from "@/features/daw-preview/stages/NamChainStage";
 import PianoRollStage from "@/features/daw-preview/stages/PianoRollStage";
@@ -105,6 +106,19 @@ const SLIDES: Slide[] = [
     stage: { id: "pitch-editor", component: PitchEditorStage },
   },
   {
+    id: "voice",
+    icon: Mic,
+    tab: "Voice cloning & dubbing",
+    eyebrow: "Speech & Voices · Local AI",
+    title: "One sentence. Your voice in three languages.",
+    copy: "We used 4.46 seconds from a mic track to narrate our demo in English, Hindi and Bengali. Try it with your own recording. Type a new line, listen to a few takes and put the one you like under the video.",
+    chips: ["Voice cloning", "Text to speech", "Translation", "Timed subtitles"],
+    alt: "A recorded voice guides a Hindi dub on a separate track.",
+    linkLabel: "See how to dub a video",
+    to: SITE_PATHS.ai + "#speech-and-dubbing",
+    stage: { id: "speech", component: SpeechStage },
+  },
+  {
     id: "plugins",
     icon: Plug,
     tab: "Plugin hosting",
@@ -129,15 +143,25 @@ const Showcase = () => {
   const rootRef = useRef<HTMLDivElement>(null);
   const playing = !paused && !hovering && visible;
   const slide = SLIDES[index];
+  const interval = slide.id === "voice" ? 14000 : SLIDE_INTERVAL;
 
   useEffect(() => {
     if (!playing) {
       return;
     }
 
-    const timer = window.setInterval(() => setIndex((value) => (value + 1) % SLIDES.length), SLIDE_INTERVAL);
-    return () => window.clearInterval(timer);
-  }, [playing, index]);
+    let timer: number | undefined;
+    const sync = () => {
+      window.clearTimeout(timer);
+      if (!document.hidden) timer = window.setTimeout(() => setIndex((value) => (value + 1) % SLIDES.length), interval);
+    };
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [playing, index, interval]);
 
   // Stop the clock while the band is off screen so a long page never spins it for nothing.
   useEffect(() => {
@@ -164,7 +188,7 @@ const Showcase = () => {
       onFocus={() => setHovering(true)}
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
-      style={{ ["--sp-showcase-interval" as string]: `${SLIDE_INTERVAL}ms` }}
+      style={{ ["--sp-showcase-interval" as string]: `${interval}ms` }}
     >
       <div>
         <Kicker className="text-[var(--sp-teal-bright)]">What makes it different</Kicker>
@@ -415,7 +439,7 @@ const HomePage = () => {
   return (
     <>
       <PageSeo
-        description="A free, open-source DAW for Windows, macOS, and Linux: multitrack recording, MIDI, plugin hosting, graphical pitch editing, local AI generation and stem separation, and a built-in Neural Amp Modeler guitar rig. AGPLv3."
+        description="Record and mix music, clone your voice and dub video locally in OpenStudio, a free, open-source DAW for Windows, macOS and Linux."
         path={SITE_PATHS.home}
         jsonLd={getHomeJsonLd()}
         title="OpenStudio: Free Open-Source DAW for Windows, macOS & Linux"
@@ -449,8 +473,8 @@ const HomePage = () => {
             <div className="sp-hero-stack__copy max-sm:order-2 sm:mt-0" data-sp-reveal="hero">
               <HeroMeta />
               <p className="sp-lede text-[17px] leading-[1.6] max-w-[640px] mb-[16px]">
-                Record, edit and mix on Windows, macOS and Linux. Work with MIDI, plugins, pitch editing and the
-                built-in NAM guitar rig. Add local music generation and stem separation when you need them.
+                Record, edit and mix on Windows, macOS and Linux. Clone your voice from a single sentence,
+                narrate a video and dub it in another language, all in the same project.
               </p>
             </div>
           </div>
@@ -458,7 +482,7 @@ const HomePage = () => {
       </section>
 
       {/* Showcase (dark) */}
-      <section className="sp-dark-panel" data-sp-reveal="band">
+      <section className="sp-dark-panel" id="highlights" data-sp-reveal="band">
         <div className="sp-container pt-[72px] pb-[72px]">
           <Showcase />
         </div>
@@ -523,13 +547,13 @@ const HomePage = () => {
           </div>
           <div className="sp-split-cols__b">
             <Eyebrow icon={Cpu}>Optional · Local · Offline after setup</Eyebrow>
-            <h2 className="sp-h2 leading-[1.12]">Generate, separate, and vary, all on your machine.</h2>
+            <h2 className="sp-h2 leading-[1.12]">Make the music and the voice-over here.</h2>
             <p className="sp-body mb-[14px]">
-              Choose a model in AI Tools. Try ACE-Step or Stable Audio 3 for a new part, or use BS-RoFormer SW
-              to separate a recording into vocals, drums, bass, guitar, piano and other sounds.
+              Open AI Tools Setup to choose a model. Try ACE-Step for a backing track, DeFormer to separate
+              instruments or Qwen3-TTS to read your script in your own voice.
             </p>
             <p className="sp-body mb-[16px]">
-              Setup downloads the files you choose. Once installed, these models process your audio locally.
+              Your recordings stay on your computer. Check the model’s hardware needs and license before downloading.
             </p>
             <ArrowLink to={SITE_PATHS.ai}>How the AI tools work</ArrowLink>
           </div>

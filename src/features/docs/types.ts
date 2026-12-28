@@ -37,6 +37,8 @@ export interface DocContent {
   /** ISO date of the last content pass. */
   updated: string;
   /** Explicit source verification; never inferred from whichever release is newest. */
-  appReference: { commit: string; channel: "development" | "release"; version?: string };
+  appReference:
+    | { commit: string; channel: "development" }
+    | { commit: string; channel: "coordinated" | "release"; version: string };
   blocks: DocBlock[];
 }

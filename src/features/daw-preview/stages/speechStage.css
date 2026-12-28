@@ -1,0 +1,76 @@
+/* SpeechWorkspace.css palette and cue timing row scoped to this inert illustration. */
+.daw-session .speech-stage {
+  --green: #6ad8ba;
+  display: grid;
+  grid-template-rows: 28px 24px 74px 40px;
+  gap: 8px;
+  padding: 14px 20px;
+  font: 500 18px/1.2 Inter, system-ui, sans-serif;
+  color: #f4f6fc;
+  background: #191b1f;
+  border-top: 2px solid #33363b;
+}
+.speech-stage__line {
+  display: flex;
+  align-items: center;
+  background: #111318;
+  border: 1px solid #3a414d;
+  border-radius: 7px;
+  padding-inline: 14px;
+  font-size: 21px;
+  line-height: 1.28;
+}
+.speech-stage__action {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin-left: auto;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: #2660cc;
+  font-weight: 600;
+  font-size: 16px;
+}
+.speech-stage__action[data-complete="true"] {
+  color: var(--green);
+  background: #14362f;
+}
+.speech-stage .scene-lane {
+  flex: 1;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), #ffffff14 calc(10% - 1px) 10%);
+}
+.speech-stage .lane-row {
+  height: 36px;
+  position: relative;
+}
+.speech-stage .lane-row button {
+  position: absolute;
+  top: 0;
+  height: 35px;
+  border: 1px solid #78acff;
+  border-radius: 4px;
+  font-size: 15px;
+  text-align: left;
+  padding-inline: 10px;
+  color: white;
+  background: #203654;
+}
+.speech-stage .lane-row i {
+  position: absolute;
+  bottom: 0;
+  height: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .speech-stage__line,
+  .speech-stage__action {
+    animation: speech-in 220ms ease-out;
+  }
+  .speech-stage .lane-row i {
+    animation: speech-in 250ms ease-out;
+  }
+}
+@keyframes speech-in {
+  from { opacity: 0.3; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}

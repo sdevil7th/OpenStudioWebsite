@@ -1,17 +1,17 @@
-import { AI_MODEL_CATALOG, AI_PREVIEW_MODELS, aiSetupDownloads, aiSetupNetworkNote } from "@/data/aiSetup";
+import { AI_MODEL_CATALOG, aiSetupDownloads, aiSetupNetworkNote } from "@/data/aiSetup";
 import { REPO } from "@/data/siteContent";
 import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
   updated: "2026-12-28",
-  appReference: { commit: "4c8ee7827e9285a9fdfee2e09ac74b934884032c", channel: "development" },
+  appReference: { commit: "9d99538bf0e789d3592ba425c0c1e1a375c70238", channel: "coordinated", version: "0.1.10" },
   blocks: [
     {
       type: "p",
       text: `Click **AI** at the top right to open **AI Tools Setup**. Choose the task you want to try. You can record, edit and mix without installing any of these models. See the [runtime dependency contract](${REPO.runtimeContractDoc}) for details. Shortcuts here use the OpenStudio default keyboard profile.`,
     },
-    { type: "callout", tone: "note", label: "Development version", text: "The shared setup window and new model choices below are in development. Older releases may show setup controls inside individual tools." },
+    { type: "callout", tone: "note", label: "Keep working during setup", text: "Once a download starts, you can close the window. Click **AI** again to see its progress. Keep the installation drive connected." },
     { type: "h2", id: "choose-model", text: "Find the model you need" },
     { type: "p", text: "You can start from the tool you’re using. For example, right-click an audio clip, choose **Separate Stems…** and select a model. If it needs setup, choose **Open AI Tools Setup**. OpenStudio selects that model and keeps your clip selected." },
     { type: "ul", items: [
@@ -27,7 +27,7 @@ const doc: DocContent = {
     { type: "h2", id: "model-versions", text: "Original and INT8 model versions" },
     {
       type: "p",
-      text: "For ACE-Step, Stable Audio or MiniMax, choose a model, then **Original** or **INT8** in **Model version**. A suggestion above the selector explains when lower memory use may help. **AI Tools Setup** lists separate Original and INT8 installation status for ACE-Step, Stable Audio 3 Medium, and MiniMax Music 3. These controls may not be present in an older installed release.",
+      text: "For ACE-Step, Stable Audio or MiniMax, choose a model, then **Original** or **INT8** in **Model version**. A suggestion above the selector explains when lower memory use may help. **AI Tools Setup** lists separate Original and INT8 installation status for ACE-Step, Stable Audio 3 Medium, and MiniMax Music 3. Check **This computer** before choosing a model.",
     },
     {
       type: "p",
@@ -57,7 +57,7 @@ const doc: DocContent = {
       text: "For Stable Audio and MiniMax, **Import Local Model** copies files from the folder you select into managed storage. Windows runtimes and most models use %LOCALAPPDATA%/OpenStudio. ACE-Step uses a separate home-directory cache. Flash has its own **Choose folder** button to select the installation drive.",
     },
     {
-      type: "callout", tone: "note", label: "Development preview · Import a local model",
+      type: "callout", tone: "note", label: "Import a local model",
       text: "For a Stable Audio or MiniMax snapshot already in Diffusers format, select the snapshot folder itself. If setup reports linked folders, use a copy with ordinary component folders and retry **Import Local Model**. Individual weight files can still link to the cache. Keep the cache accessible until copying finishes.",
     },
     { type: "h2", id: "what-is-optional", text: "What is optional, and why" },
@@ -74,8 +74,8 @@ const doc: DocContent = {
     {
       type: "callout",
       tone: "note",
-      label: "Repair stem separation in 0.1.09",
-      text: "In OpenStudio 0.1.09, the first Windows or Linux launch after an update offers to check installed stem tools. **Open DAW** skips the offer for that version. **Check and repair** runs after all DAW sessions close. If a recording starts while the offer is open, it continues and the repair request is saved. To request repair later, choose **AI Tools Setup → Repair Stem Separation**, save your projects, close OpenStudio and reopen it. Repair keeps the downloaded models and activates the replacement after validation. The BS-RoFormer model uses CPU on the unsupported Windows DirectML path.",
+      label: "Repair stem separation after an update",
+      text: "On Windows and Linux, you may see an offer to check installed stem tools after an update. **Open DAW** skips the offer for that version. **Check and repair** runs after all DAW sessions close. If a recording starts while the offer is open, it continues and the repair request is saved. To request repair later, choose **AI Tools Setup → Repair Stem Separation**, save your projects, close OpenStudio and reopen it. Repair keeps the downloaded models and activates the replacement after validation. The BS-RoFormer model uses CPU on the unsupported Windows DirectML path.",
     },
     {
       type: "ol",
@@ -105,7 +105,7 @@ const doc: DocContent = {
         ],
         [
           "macOS",
-          "The downloadable managed runtime requires Apple silicon (arm64) and macOS 14 or later. In the development build, select Original for ACE-Step. Setup requires at least 16 GiB of unified memory and checks Metal support before downloading the model. The base app targets macOS 12 or later. Intel Macs can run the base app. Audio-to-MIDI is unavailable in the macOS app build.",
+          "The downloadable managed runtime requires Apple silicon (arm64) and macOS 14 or later. Select Original for ACE-Step. Setup requires at least 16 GiB of unified memory and checks Metal support before downloading the model. The base app targets macOS 12 or later. Intel Macs can run the base app. Audio-to-MIDI is unavailable in the macOS app build.",
         ],
         [
           "Linux",
@@ -118,13 +118,6 @@ const doc: DocContent = {
       layout: "models",
       head: ["Model", "What it does", "Setup and limits"],
       rows: AI_MODEL_CATALOG.map(({ model, does, status }) => [model, does, status]),
-    },
-    { type: "h3", text: "Additional models in development" },
-    {
-      type: "table",
-      layout: "models",
-      head: ["Model", "What it does", "Setup and limits"],
-      rows: AI_PREVIEW_MODELS.map(({ model, does, status }) => [model, does, status]),
     },
     {
       type: "p",
@@ -178,7 +171,7 @@ const doc: DocContent = {
     {
       type: "ul",
       items: [
-        "In the development build, BS-RoFormer SW can separate mono or stereo PCM WAV recordings without FFmpeg. If a compressed recording will not open, try a PCM WAV copy.",
+        "BS-RoFormer SW can separate mono or stereo PCM WAV recordings without FFmpeg. If a compressed recording will not open, try a PCM WAV copy.",
         "**Process in 30-second sections to reduce memory use** bounds host-memory use, but can change results at section boundaries.",
         "**Use rolling output buffers** requests the temporary-disk path qualified on supported Windows/Linux runtimes. It preserves model window boundaries, and disk requirements grow with input length. Automatic mode can select it when RAM is limited; unsupported configurations use the sectioned path instead.",
         "On Linux AMD, **AMD performance → Faster when qualified (FP16)** is opt-in and limited to the reviewed gfx1151/ROCm 7.2 recipe. Other configurations retain standard precision. Reduced precision can change audio.",
@@ -190,9 +183,18 @@ const doc: DocContent = {
       text: "If separation fails, read the dialog's worker error, exit code or last phase; try **CPU only** to isolate a GPU-specific failure, then use **Repair Stem Separation** if the runtime is outdated. Full per-run logs and periodic memory samples require an explicitly launched qualification run.",
     },
 
+    { type: "h2", id: "voice-setup", text: "Which speech model do I need?" },
+    { type: "p", text: `Choose **AI → Speech & voices**. To try a script without recording, install **Stock voices** and choose Studio A or Studio B. To clone your voice, use a clear [sentence from a track](${SITE_PATHS.docs}/speech-and-dubbing#voice-reference) with the speaker’s permission.` },
+    { type: "ul", items: [
+      "**Qwen3-TTS** reads new lines in English, Chinese, Japanese, Korean, German, French, Russian, Portuguese, Spanish or Italian. For an English recording you can supply the exact words or use the audio alone.",
+      "**IndicF5** reads Hindi and Bengali. Check your Hugging Face access and save the exact words spoken in the reference. **BanglaBox** reads Bengali without a reference transcript.",
+      "To invent a speaker, install **VoiceDesign** after Qwen3-TTS. Describe the sound and listen to the result before keeping a take.",
+      `To change languages, [translate the text](${SITE_PATHS.docs}/speech-and-dubbing#prepare-translation) first. **M2M100** or **Qwen4** can draft a translation. Review the words and pick a speech model for the new language.`,
+    ] },
+
     { type: "h2", id: "hub-models", text: "Set up DeFormer, YuE2 and Qwen4" },
     { type: "callout", tone: "warn", label: "Noncommercial use only", text: "[DeFormer](https://huggingface.co/facebook/DeFormer) and [YuE2](https://huggingface.co/m-a-p/YuE2-3B) use [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Follow the attribution requirements. Obtain separate permission from the rights holder for commercial use." },
-    { type: "p", text: "In the development build, open **AI Tools Setup**, pick the model, review its terms and tick the download box. Choose **Install** for that model. Each download includes its own software to run the model locally. These three tools need 64-bit Python 3.11–3.13 with `venv`. They work independently of Diffusers." },
+    { type: "p", text: "Open **AI Tools Setup**, pick the model, review its terms and tick the download box. Choose **Install** for that model. Each download includes its own software to run the model locally. These three tools need 64-bit Python 3.11–3.13 with `venv`. They work independently of Diffusers." },
     { type: "table", head: ["Choose in setup", "Model files", "Plan for installation"], rows: [
       ["**Stem separation → DeFormer**", "610 MB", "8 GiB free for CPU or Metal, 23 GiB for CUDA or ROCm."],
       ["**Music generation → YuE2**", "7.8 GB including the [decoder](https://huggingface.co/m-a-p/YuE2-Vae)", "15 GiB free for CPU or Metal, 30 GiB for CUDA or ROCm."],
@@ -216,7 +218,7 @@ const doc: DocContent = {
       "On that GPU, YuE2 generates the arrangement on the GPU and decodes stereo audio on the CPU. The preview shows **AMD ROCm · CPU decoding**. A successful setup check cannot predict how much memory will be free for a full song.",
     ] },
 
-    { type: "h2", id: "ace-music-flash", text: "ACE Music V1 Flash in the development checkout" },
+    { type: "h2", id: "ace-music-flash", text: "ACE Music V1 Flash" },
     {
       type: "p",
       text: "Use [ACE Music](https://acemusic.ai) V1 Flash to start an original song. OpenStudio can install and start the local service or connect to a separate ACE Music app. The Windows check used the official 0.3.0 service. ACE-Step 1.5 XL Turbo remains the default. For variations, inpainting and continuation, choose ACE-Step or Stable Audio.",
@@ -261,12 +263,12 @@ const doc: DocContent = {
         ],
         [
           "**Instrumental**",
-          "Generates a song from a description and optional ABC score with ACE Music V1 Flash in the development checkout.",
+          "Generates a song from a description and optional ABC score with ACE Music V1 Flash.",
           "An AI track",
         ],
         [
           "**Lyrics + Style**",
-          "Generates a song with ACE-Step, MiniMax Music 3 or the development Flash integration.",
+          "Generates a song with ACE-Step, MiniMax Music 3 or ACE Music V1 Flash.",
           "An AI track",
         ],
         [

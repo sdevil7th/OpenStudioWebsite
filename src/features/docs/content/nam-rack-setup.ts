@@ -4,7 +4,7 @@ import type { DocContent } from "../types";
 
 const doc: DocContent = {
   updated: "2026-12-28",
-  appReference: { commit: "4c8ee7827e9285a9fdfee2e09ac74b934884032c", channel: "development" },
+  appReference: { commit: "9d99538bf0e789d3592ba425c0c1e1a375c70238", channel: "coordinated", version: "0.1.10" },
   blocks: [
     {
       type: "p",
@@ -176,7 +176,7 @@ const doc: DocContent = {
     {
       type: "callout",
       tone: "note",
-      label: "Development checkout: Octaver Fuzz",
+      label: "Using Octaver Fuzz",
       text: "Start with **Octave** off to hear Fuzz alone. Compare Vintage, Sustain and Gated at matching levels. Then add Down or Up and blend in Direct. Gated holds the tail longer in Bass mode. Older presets without a fuzz setting open with Fuzz off.",
     },
     {
@@ -244,7 +244,7 @@ const doc: DocContent = {
     { type: "h3", text: "A drive is missing when you switch projects" },
     {
       type: "p",
-      text: "The development build checks the NAM Rack files needed to bring the open project back after a tab switch or queued render. If it stops the switch, reconnect the drive and check the captures and cabinet files for both A and B. Check input FX, track FX and the master. A pending render stays in the queue until you start it again.",
+      text: "OpenStudio checks the NAM Rack files needed to bring the open project back after a tab switch or queued render. If it stops the switch, reconnect the drive and check the captures and cabinet files for both A and B. Check input FX, track FX and the master. A pending render stays in the queue until you start it again.",
     },
 
     { type: "h2", id: "rendering", text: "Rendering with the mix" },

@@ -4,7 +4,7 @@ import type { DocContent } from "../types";
 
 const doc: DocContent = {
   updated: "2026-12-28",
-  appReference: { commit: "4c8ee7827e9285a9fdfee2e09ac74b934884032c", channel: "development" },
+  appReference: { commit: "9d99538bf0e789d3592ba425c0c1e1a375c70238", channel: "coordinated", version: "0.1.10" },
   blocks: [
     {
       type: "p",
@@ -73,8 +73,8 @@ const doc: DocContent = {
     {
       type: "callout",
       tone: "warn",
-      label: "Development preview for Mac projects",
-      text: "The 0.1.10 release candidate disables AU and AUv3 hosting and adds Mac CLAP bundle support. Before switching, keep the previous app, back up the project and its media, render tracks that use Audio Units with their effects, and save the vendor presets.",
+      label: "Before you upgrade a Mac project",
+      text: "OpenStudio 0.1.10 disables AU and AUv3 hosting and adds Mac CLAP bundle support. Before switching, keep the previous app, back up the project and its media, render tracks that use Audio Units with their effects, and save the vendor presets.",
     },
     {
       type: "p",
@@ -82,7 +82,7 @@ const doc: DocContent = {
     },
     {
       type: "p",
-      text: "If an older project uses an Audio Unit, the development build keeps the unavailable plugin’s identity, saved state and automation. Add a compatible version separately and check each preset, route and automation assignment. OpenStudio cannot translate AU settings automatically.",
+      text: "If an older project uses an Audio Unit, OpenStudio keeps the unavailable plugin’s identity, saved state and automation. Add a compatible version separately and check each preset, route and automation assignment. OpenStudio cannot translate AU settings automatically.",
     },
     {
       type: "p",
@@ -137,7 +137,7 @@ const doc: DocContent = {
     { type: "h3", text: "Run a plugin in a separate process" },
     {
       type: "p",
-      text: "A separate worker lets the rest of the project keep running if a plugin crashes. OpenStudio 0.1.09 offered this on Windows. The development build also offers it on Mac and Linux. Workers have your account’s file access, so use only plugins you trust.",
+      text: "A separate worker lets the rest of the project keep running if a plugin crashes. You can use it on Windows, Mac and Linux. Workers have your account’s file access, so use only plugins you trust.",
     },
     {
       type: "ol",
@@ -166,7 +166,7 @@ const doc: DocContent = {
     { type: "h3", text: "Recover unavailable effects" },
     {
       type: "p",
-      text: "Save a copy with **File → Save Project As…**. If two instances of the same effect appear in a chain, the release candidate keeps their settings and automation separate, including when an effect is unavailable. Check each instance after reopening the copy.",
+      text: "Save a copy with **File → Save Project As…**. If two instances of the same effect appear in a chain, OpenStudio keeps their settings and automation separate, including when an effect is unavailable. Check each instance after reopening the copy.",
     },
     {
       type: "p",

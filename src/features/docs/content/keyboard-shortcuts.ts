@@ -4,7 +4,7 @@ import type { DocContent } from "../types";
 
 const doc: DocContent = {
   updated: "2026-12-28",
-  appReference: { commit: "4c8ee7827e9285a9fdfee2e09ac74b934884032c", channel: "development" },
+  appReference: { commit: "9d99538bf0e789d3592ba425c0c1e1a375c70238", channel: "coordinated", version: "0.1.10" },
   blocks: [
     { type: "p", text: "Press `Ctrl+Shift+P` on Windows or Linux, or `Cmd+Shift+P` on macOS, to open the **Command Palette**. You can also find it in **Actions** or **Help**. Type a name, description, keyword or shortcut. Use the arrow keys to choose a result and press `Enter`. An unavailable action tells you what it needs." },
     { type: "h2", id: "how-to-read-this-page", text: "How to read this page" },
@@ -24,7 +24,7 @@ const doc: DocContent = {
     },
 
     { type: "h2", id: "voice-and-video-actions", text: "Find the commands for a narrated demo" },
-    { type: "p", text: "Already recorded a sentence on a track? Select its audio clip on the timeline. Open the Command Palette, type `my voice` and choose **Use as voice reference**. Check the track name and play the preview. You can use the recording directly without exporting it first." },
+    { type: "p", text: "Already recorded a sentence on a track? Select its audio clip on the timeline. Open the Command Palette, type `my voice` and choose **Use as voice reference**. Check the track name and play the preview. You can use the recording directly without exporting it first. With the default profile, press `F1` for Help Reference. Open **Help → Keyboard, Mouse & Trackpad** to check the bindings on your computer." },
     { type: "p", text: "These commands start without a shortcut in the OpenStudio profile. Search for the bold names in the Command Palette, or assign your own keys in **Keyboard, Mouse & Trackpad**." },
     {
       type: "table",

@@ -3,10 +3,10 @@ import type { DocContent } from "../types";
 
 const doc: DocContent = {
   updated: "2026-12-28",
-  appReference: { commit: "4c8ee7827e9285a9fdfee2e09ac74b934884032c", channel: "development" },
+  appReference: { commit: "9d99538bf0e789d3592ba425c0c1e1a375c70238", channel: "coordinated", version: "0.1.10" },
   blocks: [
     { type: "p", text: "Use **Insert → Text to Speech…** to make a new clip. For a film, open **View → Speech & Voices…** and choose **Dub to picture**. You can try a reading, change your mind and keep the previous take before touching the arrangement." },
-    { type: "callout", tone: "note", label: "Development preview", text: "These speech and dubbing workflows are in development for supported Windows, Mac and Linux computers. Your installed release may show different voice options. Opening Speech & Voices leaves the microphone off." },
+    { type: "callout", tone: "note", label: "Already have a recording?", text: "Right-click a clip on your timeline and choose **Use as voice reference…**. You can clone your voice without exporting the clip. Opening Speech & Voices leaves the microphone off." },
     { type: "p", text: "Click **AI** at the top right to open **AI Tools Setup**. You can also open it from **Narrate** or **Dub to picture** with your chosen model selected. Approve the download there. Close setup when ready to return to your script." },
     { type: "h2", id: "first-reading", text: "Put a line on the timeline" },
     { type: "p", text: "To try a stock voice without recording, open **AI Tools Setup → Speech & voices → Stock voices → Offline stock voices**. The eSpeak NG pack needs 64-bit Python 3.10 or later and 64 MiB free. Use **Choose stock voice folder** to choose the drive. Confirm the download of about 10 MB from PyPI and select **Install stock voices**. In **Voice library**, choose Studio A or Studio B for your language. Speech runs offline after setup." },
@@ -17,7 +17,8 @@ const doc: DocContent = {
       "Compare the start, last word, names and numbers. **Match levels** turns louder previews down for comparison. It leaves the recording and export level alone.",
       "Pick a destination and choose **Insert at playhead**. If you created a track, one Undo removes the insertion and the new track together. Choose **Play in mix** to hear the line with the track effects and the rest of the project.",
     ] },
-    { type: "h2", id: "voice-reference", text: "Narrate in your own voice" },
+    { type: "p", text: "**Hide from speech history** removes a take from the list and frees a slot. Its audio, script and request details remain on this computer so saved narration and Undo still work. Save a reading you want to reuse before hiding it." },
+    { type: "h2", id: "voice-reference", text: "Clone your voice from a timeline clip" },
     { type: "p", text: `For a worked example, see [how we made the OpenStudio demo](${blogPostPath("making-our-demo-in-openstudio")}). It shows the clip selection, a sentence repair and the same instruction in English, Hindi and Bengali.` },
     { type: "p", text: "A short recording guides how Qwen3-TTS reads a new script. No personal model is trained. Use your own voice or a speaker who has explicitly agreed to this use. Keep the original recording private." },
     { type: "kv", rows: [
@@ -88,6 +89,7 @@ const doc: DocContent = {
       "Choose **Rewrite this line** or **Translate this line**. For a translation, supply the target language code. Choose **Generate Qwen4 draft**.",
       "Edit the draft and check **I reviewed the Qwen4 draft**. Choose **Use rewrite**, then **Save cue** to change the original text. For a translation, choose **Create translated alternative** to keep the original and add a separate cue.",
     ] },
+    { type: "callout", tone: "note", label: "If the original line changes", text: "Read the translation again and confirm it still matches the original before placing or replacing the dub. If OpenStudio reports a changed recording, check the file on disk and listen to the correct take before approving it." },
     { type: "h2", id: "deliver", text: "Check the language you’re sending" },
     { type: "p", text: "In **Export**, expand **Export video**. Under **Audio delivery**, choose the mix you want the listener to hear." },
     { type: "ul", items: [

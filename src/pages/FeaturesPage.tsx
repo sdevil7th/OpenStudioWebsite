@@ -90,7 +90,7 @@ const SPOTLIGHTS = [
     icon: Cpu,
     eyebrow: "Optional · Local",
     title: "AI Tools",
-    copy: "Split a recording into six tracks with BS-RoFormer SW or generate a new musical part. AI Tools shows the downloads and requirements for the model you choose.",
+    copy: "Separate instruments with BS-RoFormer SW or DeFormer. Turn lyrics into a song with YuE2. Check the requirements and license for each model in AI Tools Setup.",
     linkLabel: "How the AI tools work",
     to: SITE_PATHS.ai,
   },
@@ -106,8 +106,8 @@ const SPOTLIGHTS = [
   {
     id: "speech-and-dubbing",
     icon: Mic,
-    eyebrow: "Next release · Preview",
-    title: "Speech & dubbing",
+    eyebrow: "Speech & Voices",
+    title: "Voice cloning & dubbing",
     copy: "Choose a sentence you recorded and use it to narrate a video. Rewrite a line, compare readings and add a voice track for each language.",
     linkLabel: "Use your own voice",
     to: docPath("speech-and-dubbing"),
@@ -115,7 +115,7 @@ const SPOTLIGHTS = [
   {
     id: "video",
     icon: File,
-    eyebrow: "Next release · Preview",
+    eyebrow: "Video & Export",
     title: "Video & subtitles",
     copy: "Edit a screen recording alongside its sound. Match each instruction to a click and send the viewer a video with the right voice and subtitles.",
     linkLabel: "How we made the OpenStudio demo",
@@ -129,17 +129,17 @@ const FeaturesPage = () => {
   return (
     <>
       <PageSeo
-        description="Every feature in OpenStudio: multitrack recording, piano roll and instruments, a full mixer, VST3/CLAP/LV2 hosting, pitch editing, Lua scripting, export, local AI tools, and the NAM Rack."
+        description="Explore OpenStudio recording, MIDI, mixing, plugins, NAM Rack, voice cloning, video dubbing, subtitles and local music generation."
         path={SITE_PATHS.features}
-        title="Features: Recording, MIDI, Mixing & Plugins | OpenStudio"
+        title="Features: Recording, Mixing, Voice Cloning & Dubbing | OpenStudio"
       />
 
       <div className="sp-container pt-[64px]" data-sp-reveal="hero">
-        <Eyebrow icon={Map}>What ships in the base app</Eyebrow>
+        <Eyebrow icon={Map}>OpenStudio 0.1.10</Eyebrow>
         <h1 className="sp-h1">Every feature in OpenStudio.</h1>
         <p className="sp-lede max-w-[680px]">
-          The map of what you get for free on Windows, macOS, and Linux. Each area links to the guide that walks through
-          it, and the full inventory, including what is still partial, is public in the repository.
+          Record music, turn a mic take into narration and export video with your mix on Windows, macOS and Linux.
+          Speech and music models are optional downloads with their own hardware and license requirements.
         </p>
         <ArrowLink href={REPO.implementedFeatures}>The complete feature inventory on GitHub</ArrowLink>
       </div>

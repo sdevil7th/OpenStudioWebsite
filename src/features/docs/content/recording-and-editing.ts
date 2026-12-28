@@ -4,7 +4,7 @@ import type { DocContent } from "../types";
 
 const doc: DocContent = {
   updated: "2026-12-28",
-  appReference: { commit: "4c8ee7827e9285a9fdfee2e09ac74b934884032c", channel: "development" },
+  appReference: { commit: "9d99538bf0e789d3592ba425c0c1e1a375c70238", channel: "coordinated", version: "0.1.10" },
   blocks: [
     { type: "p", text: `Start with a short test take. Check the signal from each input, listen back and make sure you can hear the same detail you played. For controllers, see [MIDI & piano roll](${SITE_PATHS.docs}/midi-and-piano-roll). The [keyboard and mouse defaults](${SITE_PATHS.docs}/keyboard-shortcuts) here use the OpenStudio profile. Primary means Ctrl on Windows and Linux or Cmd on macOS. Use Cmd for Ctrl unless both platforms are listed.` },
 
@@ -33,6 +33,7 @@ const doc: DocContent = {
     },
 
     { type: "h2", id: "recording", text: "Recording, record modes, and loops" },
+    { type: "p", text: `For voice cloning, record one clear sentence on its own track. After you stop, [use the clip as a voice reference](${SITE_PATHS.docs}/speech-and-dubbing#voice-reference). Mute the original track when listening to the new narration.` },
     { type: "p", text: "A fresh recording waits while OpenStudio prepares files and buffers for every armed input. Wait for the recording indicator before you play. **Cancel recording preparation** or **Stop** cancels a pending start. Changing the device or armed inputs during preparation cancels that start too." },
     {
       type: "ol",
@@ -155,6 +156,7 @@ const doc: DocContent = {
     { type: "p", text: "Use `Ctrl+Z` to undo and `Ctrl+Shift+Z` to redo. Open **View → Undo History** (`Ctrl+Alt+Z` on Windows or Linux, `Cmd+Ctrl+Z` on macOS) to jump between edits. History from an earlier session is for reference only." },
 
     { type: "h2", id: "time-selection-razor-ripple", text: "Time selection, razor, and ripple" },
+    { type: "p", text: "When you drag on the ruler to set a loop during playback, the view stays still until you release the mouse. Automatic scrolling then resumes if enabled." },
     {
       type: "p",
       text: "The blue **Time selection** shows its start, end and duration. Use its controls to select the clips inside, set the loop or clear the selection. **Edit** offers **Cut within Time Selection**, **Copy within Time Selection**, **Delete within Time Selection (Ripple)**, **Insert Silence** and **Split at Time Selection**. Deleting this way closes the gap. Inserting silence pushes later clips back.",
@@ -237,7 +239,7 @@ const doc: DocContent = {
     { type: "p", text: "Audio normally plays at source speed. **Audio timing → Tempo stretch** is experimental and requires a single populated audio slot on one lane, 48 kHz output and a mono or stereo source window of 0.1–8 seconds. Set the loop length in quarter notes and the downbeat relative to the trimmed source. Wait for preparation before launching. Editing tempo during a stretched performance or MIDI capture can invalidate the take." },
 
     { type: "h2", id: "project-versions", text: "Keep sessions and versions organised" },
-    { type: "p", text: "**File → Project Tabs** keeps up to eight independent documents. Stop transport and finish active tasks before changing tabs. Only one tab runs audio at a time. Use **Save Tab Session** to checkpoint the documents and views on this computer. Restore from a single empty workspace and save the recalled projects individually." },
+    { type: "p", text: "**File → Project Tabs** keeps up to eight independent documents. Stop transport and finish active tasks before changing tabs. Only one tab runs audio at a time. Opening the same project again takes you to the existing tab. If you make another edit during a save or tab change, check the unsaved changes prompt before closing. Use **Save Tab Session** to checkpoint the documents and views on this computer. Restore from a single empty workspace and save the recalled projects individually." },
     { type: "p", text: "In **File → Project Manager / Media Pool…**, search tracks and clips, reveal a track in a closed folder, edit linked groups and find floating plugin windows. In **Media**, choose **Check files** and **Search folder…** or **Locate…**. Confirm each replacement, stop playback and choose **Apply relinks**. One Undo reverses the batch." },
     { type: "p", text: "Open **View → Project Versions & Review…** to save a named version with its known media. Compare tracks and clips before restoring. The active Save path stays the same and the restored project needs saving. Collect a portable copy to move it. Transfer plugins and their external resources separately. Exchange `.osreview` files for comments and resolve conflicts before merging." },
     { type: "h3", text: "Review clip positions with another person" },

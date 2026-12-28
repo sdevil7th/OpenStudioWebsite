@@ -14,7 +14,7 @@ We were making a demo for someone opening a music app for the first time. If we 
 
 The part I’m excited about is how we made that change. We kept the first sentence, replaced the second, and never went back to the microphone.
 
-We made this with the **0.1.10 development build**. If you’re using 0.1.09, the [release preview](/blog/whats-new-in-openstudio-since-0-1-09) explains what’s coming.
+We made this in **OpenStudio 0.1.10**. Here’s [what else changed since 0.1.09](/blog/whats-new-in-openstudio-since-0-1-09).
 
 ## A song to listen to and a screen recording to explain
 

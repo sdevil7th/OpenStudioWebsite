@@ -4,11 +4,11 @@ import type { DocContent } from "../types";
 
 const doc: DocContent = {
   updated: "2026-12-28",
-  appReference: { commit: "4c8ee7827e9285a9fdfee2e09ac74b934884032c", channel: "development" },
+  appReference: { commit: "9d99538bf0e789d3592ba425c0c1e1a375c70238", channel: "coordinated", version: "0.1.10" },
   blocks: [
     {
       type: "p",
-      text: `Start with the symptom you see. These steps use the development build and the default OpenStudio profile. Substitute \`Cmd\` for \`Ctrl\` on macOS. For settings, see [Audio setup](${SITE_PATHS.docs}/audio-setup), [Plugins & scanning](${SITE_PATHS.docs}/plugins-and-scanning) or [Keyboard shortcuts](${SITE_PATHS.docs}/keyboard-shortcuts). Search the [issue tracker](${REPO.issues}) before filing a new report.`,
+      text: `Start with the symptom you see. These steps use the default OpenStudio profile. Substitute \`Cmd\` for \`Ctrl\` on macOS. For settings, see [Audio setup](${SITE_PATHS.docs}/audio-setup), [Plugins & scanning](${SITE_PATHS.docs}/plugins-and-scanning) or [Keyboard shortcuts](${SITE_PATHS.docs}/keyboard-shortcuts). Search the [issue tracker](${REPO.issues}) before filing a new report.`,
     },
 
     { type: "h2", id: "install-and-launch", text: "Install and first launch" },
@@ -55,12 +55,17 @@ const doc: DocContent = {
     {
       type: "ol",
       items: [
-        "In the development build, click **AI** at the top right. You can also choose **Open AI Tools Setup** from Stem Separation.",
+        "Click **AI** at the top right. You can also choose **Open AI Tools Setup** from Stem Separation.",
         "Choose the model, review its requirements and confirm installation. When it is ready, close setup and retry the task.",
         `See [AI Tools setup](${SITE_PATHS.docs}/ai-runtime-setup) for what is installed and how to keep it offline.`,
         `For a missing speech voice, check the selected language and open **AI Tools Setup** from [Speech & Voices](${SITE_PATHS.docs}/speech-and-dubbing). A voice reference alone does not install a model.`,
       ],
     },
+
+    { type: "h3", text: "My voice is missing or the reading ends early" },
+    { type: "p", text: `Stop playback and select one WAV clip with 3–15 seconds of clear speech. Right-click it and choose **Use as voice reference…**. If the language is Hindi or Bengali, check [which model to install](${SITE_PATHS.docs}/ai-runtime-setup#voice-setup). For IndicF5, confirm the words in the original recording. If Qwen3-TTS cannot finish a line after its automatic retry, split it into shorter sentences and generate each one.` },
+    { type: "h3", text: "I can’t insert an approved translation" },
+    { type: "p", text: `If you edited the source line, [review the translation again](${SITE_PATHS.docs}/speech-and-dubbing#prepare-translation). Check the audio file is still the approved take. For a line already on the timeline, use **Replace on timeline** after approving the new reading.` },
 
     { type: "h3", text: "macOS asks about Keychain when I use a saved voice" },
     {
@@ -224,7 +229,7 @@ const doc: DocContent = {
     { type: "h3", text: "OpenStudio says it could not reset the project" },
     {
       type: "p",
-      text: "**Development preview.** If a reset stopped after removing part of the session, OpenStudio blocks saving to protect the last good copy. Reopen the saved project or use **File → Check Interrupted Session Recovery…** to look for a recovery copy. Check the tracks and effects before you resume editing.",
+      text: "If a reset stopped after removing part of the session, OpenStudio blocks saving to protect the last good copy. Reopen the saved project or use **File → Check Interrupted Session Recovery…** to look for a recovery copy. Check the tracks and effects before you resume editing.",
     },
     { type: "h3", text: "The project will not save" },
     {

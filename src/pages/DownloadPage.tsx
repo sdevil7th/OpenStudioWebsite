@@ -334,7 +334,7 @@ const DownloadPage = () => {
             <Eyebrow icon={Cpu}>Optional · Installed from inside the app</Eyebrow>
             <h2 className="sp-h2 text-[26px]">AI Tools</h2>
             <p className="sp-body max-w-[420px] mb-[14px]">
-              Open AI Tools inside OpenStudio to choose the models you want. Check the download size, hardware
+              Click AI at the top right to choose models for voice cloning, dubbing, stems or music. Check download sizes, hardware
               needs and any access terms for each one. You can record, edit and mix without installing them.
             </p>
             <ArrowLink to={docPath("ai-runtime-setup")}>AI Tools setup</ArrowLink>

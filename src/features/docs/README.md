@@ -12,8 +12,10 @@ this feature owns guide content, metadata, types and rendering blocks.
    website repository root. Prefer menu/action definitions and runtime code when
    prose disagrees with the app.
 2. Edit the typed `DocContent` in `content/<slug>.ts`. Set `updated` to the actual
-   review date and `appReference` to the commit reviewed. Use `development` for
-   unshipped behavior; set `release` and `version` only after checking that tag.
+   review date and `appReference` to the commit reviewed. For a joint website and app launch, use
+   `coordinated` with the target version and reviewed app commit. This states
+   which version the guide covers independently of the public download feed.
+   Keep `development` for other unshipped work. Set `release` after verifying the tag.
 3. For a new guide, add its metadata to `DOCS` in `index.ts`. Its
    `contentLoaders` glob discovers `content/<slug>.ts` as a lazy module. Reading
    order controls the sidebar and previous/next links. Prerendering and the

@@ -25,24 +25,22 @@ All dev/build starts run `sync-github-data` for the site's GitHub-derived labels
 
 `GITHUB_TOKEN` authenticates site-data build/runtime requests. `OPENSTUDIO_RELEASE_SOURCE_TOKEN` (falling back to `GH_TOKEN`) authenticates published-metadata discovery. CI supplies its read-only token through both paths. Public release-asset downloads never receive these credentials. Configure the appropriate server-side token for each path when increasing API quota, and do not commit credentials or generated `release-input` files.
 
-## 0.1.10 release preview
+## Coordinated 0.1.10 launch
 
 [Website PR 38](https://github.com/sdevil7th/OpenStudioWebsite/pull/38)
 accompanies [desktop PR 42](https://github.com/sdevil7th/OpenStudio/pull/42).
-Before tagging, review the current desktop release notes against the merged
-source. Confirm that the [demo article](blogs/2026-12-28-making-our-demo-in-openstudio.md)
-and guide links work in the website preview. Keep the demo video and voice
-recordings private until there is an approved public video link.
+The homepage, AI Tools, Features, Roadmap, blog and guides describe the same
+0.1.10 edition. Guide applicability is pinned to the [reviewed source](https://github.com/sdevil7th/OpenStudio/commit/9d99538bf0e789d3592ba425c0c1e1a375c70238).
+Before rollout compare the final desktop commit with that revision. Check the
+voice clip shortcut, translation review, subtitles, license notices and the
+Audio Units migration warning. Keep the tutorial and voice recordings private
+until a public video is approved. The animated illustration uses no audio.
 
-The current guide revisions describe development builds. Keep the preview
-labels on Features, AI, Roadmap and the guides until the public tag includes
-those features. Then compare the tag with each guide's reviewed revision,
-update the applicable guide references and version labels, and move only
-the shipped models into the released catalog. Recheck hardware notes,
-download links and license notices. Verify a keyboard lookup, voice selection
-from a timeline clip, sentence replacement, translation and an export with the
-matching subtitle language. Check the published installer URLs and appcasts
-against the release assets before advertising the update.
+Keep the two PRs under review together. Stage the website against the existing
+signed release metadata. Its Download buttons must still show the published app
+until the release dispatch refreshes them. Check the published tag and installer
+URLs after the dispatch, then confirm the guides against that tag. Record
+verified tags as `release` in place of `coordinated` without changing the copy.
 
 ## Desktop release
 

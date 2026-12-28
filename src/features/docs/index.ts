@@ -84,7 +84,7 @@ export const DOCS: DocMeta[] = [
   {
     slug: "speech-and-dubbing",
     title: "Speech & dubbing",
-    summary: "Use a recorded clip as your voice, replace a sentence, translate subtitles and dub a video.",
+    summary: "Voice cloning from a recorded clip, text to speech, translation, video dubbing and subtitles.",
     group: "working",
     sourceUrl: REPO.manual,
   },
@@ -98,7 +98,7 @@ export const DOCS: DocMeta[] = [
   {
     slug: "ai-runtime-setup",
     title: "AI Tools setup",
-    summary: "Choose models for speech, translation, stem separation or music and check what your computer supports.",
+    summary: "Set up models for voice cloning, translation, stem separation and music generation. Check hardware and licenses.",
     group: "optional",
     sourceUrl: REPO.runtimeContractDoc,
   },
@@ -119,7 +119,7 @@ export const DOCS: DocMeta[] = [
   {
     slug: "troubleshooting",
     title: "Troubleshooting",
-    summary: "Indexed by symptom: no audio, latency, crackle, plugins, media, rendering.",
+    summary: "Fix missing audio, voice setup, translated lines, plugins, latency and export problems.",
     group: "reference",
     sourceUrl: REPO.manual,
   },

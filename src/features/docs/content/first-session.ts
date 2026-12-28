@@ -4,11 +4,11 @@ import type { DocContent } from "../types";
 
 const doc: DocContent = {
   updated: "2026-12-28",
-  appReference: { commit: "4c8ee7827e9285a9fdfee2e09ac74b934884032c", channel: "development" },
+  appReference: { commit: "9d99538bf0e789d3592ba425c0c1e1a375c70238", channel: "coordinated", version: "0.1.10" },
   blocks: [
     {
       type: "p",
-      text: `Record a guitar riff through NAM Rack, build a drum groove around it and export the mix. Start with [Getting started](${SITE_PATHS.docs}/getting-started) if you have yet to hear playback. This walkthrough uses the development build and the default OpenStudio keyboard profile. Use \`Cmd\` for \`Ctrl\` on macOS unless a different shortcut is shown.`,
+      text: `Record a guitar riff through NAM Rack, build a drum groove around it and export the mix. Start with [Getting started](${SITE_PATHS.docs}/getting-started) if you have yet to hear playback. This walkthrough uses the default OpenStudio keyboard profile. Use \`Cmd\` for \`Ctrl\` on macOS unless a different shortcut is shown.`,
     },
 
     { type: "h2", id: "set-the-tempo", text: "Set the tempo and save" },

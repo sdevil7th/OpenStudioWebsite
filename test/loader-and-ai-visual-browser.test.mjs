@@ -131,7 +131,7 @@ test("production loader artwork and AI layouts", { timeout: 120_000 }, async (t)
     });
 
     for (const width of [390, 768, 900, 901, 1440]) {
-      await t.test(`${width}px AI setup cards retain spacing and both model lists fit their cards`, async () => {
+      await t.test(`${width}px AI setup cards retain spacing and the full model catalog fits its card`, async () => {
         const context = await newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
         try {
           const page = await context.newPage();
@@ -162,25 +162,30 @@ test("production loader artwork and AI layouts", { timeout: 120_000 }, async (t)
             assert.equal(metrics.columns, width <= 640 ? 1 : 2);
           }
           const table = page.locator("#models table");
-          assert.equal(await table.locator("tbody tr").count(), 5);
+          assert.equal(await table.locator("tbody tr").count(), 17);
           const statuses = await table.locator("tbody tr td:last-child").allTextContents();
           assert.equal(statuses.filter((text) => text === "Guided setup · Diffusers").length, 3);
           assert.doesNotMatch(await page.locator("#sp-main").innerText(), /next (desktop )?release/i);
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
-          const upcoming = page.locator("#preview-models table");
-          for (const model of ["Qwen4", "YuE2", "DeFormer", "IndicF5"]) {
-            await upcoming.getByRole("cell", { name: model, exact: true }).waitFor();
+          const speech = page.locator("#speech-and-dubbing");
+          await speech.locator('[data-stage="speech"]').scrollIntoViewIfNeeded();
+          await speech.locator(".scene-lane .current").waitFor({ timeout: 5000 });
+          assert.match(await speech.innerText(), /Clone your voice/);
+          assert.match(await speech.innerText(), /Generate speech/);
+          assert.match(await speech.innerText(), /Dub a video/);
+          assert.equal(await page.locator('a[href="#speech-and-dubbing"]').count(), 1);
+          assert.doesNotMatch(await page.locator("#sp-main").innerText(), /development (preview|build)/i);
+          for (const model of ["Qwen4", "YuE2", "DeFormer", "IndicF5", "Qwen3-TTS", "BanglaBox", "VoiceDesign"]) {
+            await table.getByRole("cell", { name: model, exact: true }).waitFor();
           }
-          for (const catalog of [table, upcoming]) {
-            assert.ok(await catalog.evaluate((element) => {
-              const card = element.parentElement;
-              const first = element.querySelector("tbody tr");
-              const name = first.firstElementChild.getBoundingClientRect();
-              const status = first.lastElementChild.getBoundingClientRect();
-              return card.scrollWidth <= card.clientWidth + 1 &&
-                (card.clientWidth < 760 ? status.top >= name.bottom : status.left >= name.right);
-            }));
-          }
+          assert.ok(await table.evaluate((element) => {
+            const card = element.parentElement;
+            return card.scrollWidth <= card.clientWidth + 1 && Array.from(element.tBodies[0].rows).every(row => {
+              const name = row.cells[0].getBoundingClientRect();
+              const status = row.cells[3].getBoundingClientRect();
+              return card.clientWidth < 760 ? status.top >= name.bottom : status.left >= name.right;
+            });
+          }));
         } finally {
           await context.close();
         }

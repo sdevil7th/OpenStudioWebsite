@@ -12,7 +12,7 @@ A lot of the work since 0.1.09 came down to that second question. How do you giv
 
 There’s also a bit of personal news. **I got married!** That’s part of why this release is taking a little longer than planned. Thanks for being patient with me.
 
-What follows is a preview of the next OpenStudio release. If you’re on [0.1.09](/download), the features below are still in development.
+Here’s what changed in **OpenStudio 0.1.10**. My favourite example is [the demo we made in three languages](/blog/making-our-demo-in-openstudio). We recorded one sentence, then used that voice to explain how we did it.
 
 ## Keep the breath before the chorus
 
@@ -52,7 +52,7 @@ That small difference is why I wanted to be able to make the decision inside Ope
 
 [Speech & Voices](/docs/speech-and-dubbing) grew alongside that work. For narration, write a passage, listen to a few readings and insert the one you want at the playhead. For a film, import subtitles or mark dialogue against the picture. You can record a line yourself with a count-in, keep alternate readings and review each language separately.
 
-One detail matters a lot to me here. **A character can sound different from one scene to the next.** With the speaker’s permission, you can keep several performances from the same person and choose a quieter or more urgent reference for a single line. The character’s usual voice stays in place everywhere else. The development builds for Mac, Linux and Windows include local options for Hindi and Bengali.
+One detail matters a lot to me here. **A character can sound different from one scene to the next.** With the speaker’s permission, you can keep several performances from the same person and choose a quieter or more urgent reference for a single line. The character’s usual voice stays in place everywhere else. You can generate Hindi and Bengali speech locally on supported Mac, Linux and Windows computers.
 
 We tried this on our own screen recording. [Here’s how we made a three-language product demo in OpenStudio](/blog/making-our-demo-in-openstudio), including the one word we took straight from the microphone.
 
@@ -80,7 +80,7 @@ For handoffs, there’s audio AAF interchange for moving edited audio between ap
 
 There’s quieter work in this release, too. We’ve reduced the work OpenStudio does to keep waveforms and meters current in big arrangements. Dialogs fit smaller windows and stay a sensible width on large displays. And the [shortcut guide](/docs/keyboard-shortcuts) now spells out what a key does depending on which editor has focus.
 
-If you’d like to dig into the details, the [development guides](/docs) and [full changes since 0.1.09](https://github.com/sdevil7th/OpenStudio/compare/v0.1.09...f1a1fc1072f1f6e49d0d30db83d116c764096b20) are there to explore.
+If you’d like to dig into the details, the [guides](/docs) and [source changes since 0.1.09](https://github.com/sdevil7th/OpenStudio/compare/ecb2a1f70fb084f43ecb71ff70054ba2e5e0f8a2...9d99538bf0e789d3592ba425c0c1e1a375c70238) are there to explore.
 
 As for the chorus, I’d keep the breath. I’d probably still save both versions.
 

@@ -4,11 +4,11 @@ import type { DocContent } from "../types";
 
 const doc: DocContent = {
   updated: "2026-12-28",
-  appReference: { commit: "4c8ee7827e9285a9fdfee2e09ac74b934884032c", channel: "development" },
+  appReference: { commit: "9d99538bf0e789d3592ba425c0c1e1a375c70238", channel: "coordinated", version: "0.1.10" },
   blocks: [
-    {"type": "callout", "tone": "note", "label": "Selected MIDI export", "text": "In OpenStudio 0.1.09, select MIDI clips and right-click one of them, then choose Export Selected MIDI Clips (N)..., or use the identically named Command Palette action. This writes one standard MIDI file with a separate track per source track, preserving visible trims/loops, relative gaps, channels and the selected tempo-map interval. The earliest selected clip begins at file time zero; muted clips/notes are omitted. The selection and tempo map are captured before the Save dialog. A blue time selection does not crop this export. Export This MIDI Clip... is the explicit single-clip alternative; joining is unnecessary."},
-    { type: "callout", tone: "note", label: "Offline source reads and MIDI timing", text: "OpenStudio 0.1.09 renders audio using complete worker-thread source reads instead of concealing streaming-cache misses, including long sources that exceed the full-decode budget. Source failures stop export with an error. Clip gain envelopes, fade curves, active state and track playback offsets are preserved by the render snapshot. Nondefault track trim, phase, width or channel EQ use the full processing path. MIDI export writes project tempo changes and meter; clip exports rebase timing to the clip start. Listen to the export to check plugin output and the intended mix." },
-    { type: "p", text: "OpenStudio 0.1.09 PCM exports support 18-, 20- and 22-bit effective precision inside standard 24-bit files, with unused low bits zero. Primary, secondary and queued outputs preserve the choice. Quantization remains after final conversion even with Dither off; recording precision, float output and lossy quality are unchanged." },
+    {"type": "callout", "tone": "note", "label": "Selected MIDI export", "text": "Select MIDI clips and right-click one of them, then choose Export Selected MIDI Clips (N)..., or use the identically named Command Palette action. This writes one standard MIDI file with a separate track per source track, preserving visible trims/loops, relative gaps, channels and the selected tempo-map interval. The earliest selected clip begins at file time zero; muted clips/notes are omitted. The selection and tempo map are captured before the Save dialog. A blue time selection does not crop this export. Export This MIDI Clip... is the explicit single-clip alternative; joining is unnecessary."},
+    { type: "callout", tone: "note", label: "Offline source reads and MIDI timing", text: "OpenStudio renders audio using complete worker-thread source reads instead of concealing streaming-cache misses, including long sources that exceed the full-decode budget. Source failures stop export with an error. Clip gain envelopes, fade curves, active state and track playback offsets are preserved by the render snapshot. Nondefault track trim, phase, width or channel EQ use the full processing path. MIDI export writes project tempo changes and meter; clip exports rebase timing to the clip start. Listen to the export to check plugin output and the intended mix." },
+    { type: "p", text: "OpenStudio PCM exports support 18-, 20- and 22-bit effective precision inside standard 24-bit files, with unused low bits zero. Primary, secondary and queued outputs preserve the choice. Quantization remains after final conversion even with Dither off; recording precision, float output and lossy quality are unchanged." },
     {
       type: "p",
       text: "Rendering runs your project offline through the same playback and FX engine you hear during playback, and writes the result to disk. This page covers the Render dialog top to bottom, the queue and delivery tools, and the project-level export and cleanup commands. Shortcuts are from the default OpenStudio keyboard profile; `Ctrl` is `Cmd` on macOS.",
@@ -71,7 +71,7 @@ const doc: DocContent = {
       text: "Browse to an output **Directory**, then type a **File name**. Wildcards are replaced per file, which matters for stem and region renders where one job writes many files.",
     },
     {
-      type: "callout", tone: "note", label: "Development preview · Protect source audio",
+      type: "callout", tone: "note", label: "Protect source audio",
       text: "Choose a separate file for a manual audio render. Even when exporting one stem or selected items, OpenStudio rejects paths used by other clips, including missing media and the original recording behind a pitch correction. A link to the same file also conflicts.",
     },
     {
@@ -96,14 +96,14 @@ const doc: DocContent = {
         ["AIFF", "Uncompressed, with bit-depth selection; also supports 18/20/22-bit precision in a 24-bit file"],
         ["FLAC", "Lossless compressed: 16/24-bit integer; also supports 18/20/22-bit precision in a 24-bit file"],
         ["MP3", "FFmpeg-encoded at the selected bitrate"],
-        ["OGG Vorbis", "0.1.09 uses the built-in Vorbis encoder with quality settings 0–10. Older builds use FFmpeg."],
+        ["OGG Vorbis", "OpenStudio uses the built-in Vorbis encoder with quality settings 0–10. Older builds use FFmpeg."],
       ],
     },
     {
       type: "callout",
       tone: "note",
       label: "FFmpeg",
-      text: "MP3 encoding and final sample-rate conversion still use FFmpeg as a separate process. On Windows an audited runtime is bundled with the installer; macOS and Linux use a system `ffmpeg` on your `PATH`. OpenStudio 0.1.09 encodes OGG with its built-in Vorbis codec, so OGG encoding no longer requires FFmpeg's optional Vorbis encoder. This does not remove FFmpeg requirements from other stages or from older builds. Failed or cancelled OGG exports cannot replace an existing output file.",
+      text: "MP3 encoding and final sample-rate conversion still use FFmpeg as a separate process. On Windows an audited runtime is bundled with the installer; macOS and Linux use a system `ffmpeg` on your `PATH`. OpenStudio encodes OGG with its built-in Vorbis codec, so OGG encoding no longer requires FFmpeg's optional Vorbis encoder. This does not remove FFmpeg requirements from other stages or from older builds. Failed or cancelled OGG exports cannot replace an existing output file.",
     },
     {
       type: "p",
@@ -156,12 +156,12 @@ const doc: DocContent = {
     },
 
     {type: "h2", id: "saved-jobs", text: "Leave a render for later"},
-    {type: "p", text: "**Add to Queue** captures the session, mix, media, selections and output paths at that moment. Open **View → Render Queue** and choose **Render N Jobs**. Editing and playback pause until your active project is restored. Changes you make after queuing require a new job."},
+    {type: "p", text: "**Add to Queue** captures the session, mix, media, selections and output paths at that moment. Stop playback, open **View → Render Queue** and choose **Render N Jobs**. If you start the queue during playback, the jobs stay pending. Stop and start the queue again. Wait for your active project to return before editing. Changes you make after queuing require a new job."},
     {type: "p", text: "Up to eight local jobs survive closing a tab or restarting. Each job can retain 2 GiB of collected media, with 8 GiB across the queue. Keep external plugin libraries and licenses available. Check **External resources** and the job error before **Retry**, then start rendering explicitly. Recreate a job if its app build or required media has changed."},
     {type: "p", text: "Queued outputs require a local drive with hard links, such as NTFS on Windows. Rename an existing destination or pick another name. **Cancel queued render** keeps completed files. In a manual render, **Cancel render** skips later outputs and automatic import. Check the folder for any file already being published."},
     {
       type: "p",
-      text: "**Development preview.** Use an ordinary output folder outside OpenStudio’s render queue storage. Give each job a distinct filename. Changing only the case or using another path to the same folder can still cause a conflict. If a folder link now points elsewhere, restore the original destination before **Retry** or create a new job.",
+      text: "Use an ordinary output folder outside OpenStudio’s render queue storage. Give each job a distinct filename. Changing only the case or using another path to the same folder can still cause a conflict. If a folder link now points elsewhere, restore the original destination before **Retry** or create a new job.",
     },
     { type: "p", text: `If an external drive is disconnected, a [NAM Rack](${SITE_PATHS.docs}/nam-rack-setup#presets-and-recall) in the open project can prevent a queued render from starting. Reconnect the drive, check both A and B settings, then start the pending job. If the app, encoder or required files have changed since you queued the job, check the project and add a new job.` },
     { type: "h2", id: "video", text: "Turn a screen recording into a video with narration" },
@@ -217,7 +217,7 @@ const doc: DocContent = {
       rows: [
         [
           "Session archive",
-          "**File → Archive Session…** saves the current session and asks for a new ZIP filename. Existing ZIPs are retained. It collects the known retained audio inventory, writes relative media paths and includes collection-report.json. Extract into a new folder and open session.osproj. Plugin binaries, opaque plugin-owned resources and NAM/IR assets still need separate transfer; this is not a complete plugin installation. There is no in-app Unarchive command.",
+          "**File → Archive Session…** saves the current session and asks for a new ZIP filename. Existing ZIPs are retained. It collects the project’s audio and linked video, writes relative media paths and includes collection-report.json. Wait for **Archive created** while OpenStudio verifies the ZIP. Extract it into a new folder and open session.osproj. If extraction changed a video timestamp, OpenStudio checks the contents. Relink the original if the contents differ. Plugin binaries, opaque plugin-owned resources and NAM/IR assets still need separate transfer; this is not a complete plugin installation. There is no in-app Unarchive command.",
         ],
         [
           "Export MIDI",
@@ -231,7 +231,7 @@ const doc: DocContent = {
           "Clean project directory",
           "**File → Clean Project Directory…** lists files absent from the top-level audio clips’ paths. It does not account for every take, original pitch-edit source, NAM capture, IR, or plugin dependency. Review each entry and back up the folder before deleting; a listed file may still be needed.",
         ],
-        ["Interchange", "Development audio AAF import/export uses the reviewed PCM subset above. RPP/EDL/ALS/OMF remain unsupported workflows. Use rendered stems to preserve source-app processing."],
+        ["Interchange", "Audio AAF import/export uses the reviewed PCM subset above. RPP/EDL/ALS/OMF remain unsupported workflows. Use rendered stems to preserve source-app processing."],
       ],
     },
     {

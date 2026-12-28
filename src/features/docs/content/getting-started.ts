@@ -4,14 +4,15 @@ import type { DocContent } from "../types";
 
 const doc: DocContent = {
   updated: "2026-12-28",
-  appReference: { commit: "4c8ee7827e9285a9fdfee2e09ac74b934884032c", channel: "development" },
+  appReference: { commit: "9d99538bf0e789d3592ba425c0c1e1a375c70238", channel: "coordinated", version: "0.1.10" },
   blocks: [
     {
       type: "p",
       text: "Start with a saved project and a short test take. If you have no microphone or instrument connected, follow the starter session below. It uses sounds included with OpenStudio.",
     },
 
-    { type: "callout", tone: "note", label: "Which version am I using?", text: "This guide includes features in the development build. Check the release notes for your download if a menu item is missing." },
+    { type: "callout", tone: "note", label: "Which version am I using?", text: "These steps cover OpenStudio 0.1.10. If a command is missing, check your installed version and look it up in the Command Palette." },
+    { type: "p", text: `Here to narrate a video? Follow [Voice cloning from a track](${SITE_PATHS.docs}/speech-and-dubbing#voice-reference) if you have recorded a sentence. You can also [try a stock voice](${SITE_PATHS.docs}/speech-and-dubbing#first-reading) without a microphone.` },
     { type: "h2", id: "download-and-install", text: "Download and install" },
     {
       type: "p",
@@ -76,7 +77,7 @@ const doc: DocContent = {
     { type: "h2", id: "audio-device", text: "Audio device and buffer size" },
     {
       type: "p",
-      text: "In the Mac development build, use **Tab** or **Shift+Tab** to cycle through controls in Audio Settings and the standalone Plugin Browser. With the default shortcuts, **Escape** closes the dialog.",
+      text: "On Mac, use **Tab** or **Shift+Tab** to cycle through controls in Audio Settings and the standalone Plugin Browser. With the default shortcuts, **Escape** closes the dialog.",
     },
     {
       type: "p",
@@ -143,7 +144,7 @@ const doc: DocContent = {
     },
 
     {
-      type: "callout", tone: "note", label: "Development preview · Save New Version",
+      type: "callout", tone: "note", label: "Save New Version",
       text: "With `Song.osproj` open, **File → Save New Version** tries to create `Song_v2.osproj`. If that name is taken, both files stay intact and Save still targets the original. Choose **File → Save Project As…** and give the new copy an unused name.",
     },
 
