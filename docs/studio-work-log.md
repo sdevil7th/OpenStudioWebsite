@@ -156,3 +156,7 @@ Updated the private preview from client `5896dbf` to `929691c`. Incoming message
 - Updated the [private Studio preview](studio-preview.md) against OpenStudio source `3e696e5` on `codex/web-mobile-platform`. Added checks for bend gestures, phrase previews, editable native instrument handoff, track and group interface outputs, MIDI thru, stopped transport locate and continued local mixer review.
 - The development APK, web archive, hashes and QA limits are listed in `docs/platform/portable-editing-checkpoint.md` in the application checkout. No APK, OAuth credentials, native states or model weights were copied here.
 - **pass** · `env -u VITE_STUDIO_ENABLED node --test test/studio-entry.test.mjs` passed four disabled-entry cases. Only private documentation changed. Public routes, downloads, DNS, billing, the website launcher and the restricted live pilot are unchanged. Physical device and listening results remain open.
+
+### Follow-up for WebKit · a34379b
+
+The preview now references the app revision with native range dragging preserved in the Pitch tab. Confirm one Undo per drag and no saved change for a cancelled stroke. The earlier `3e696e5` result exposed a pointer capture issue in WebKit. All 12 isolated pitch cases passed against the corrected preview. Rechecked all four disabled-entry cases. Only this log and the private preview changed.
