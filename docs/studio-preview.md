@@ -1,6 +1,6 @@
 # Studio preview and release kits
 
-**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `5896dbf` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `929691c` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
 
 ### MIDI hardware and timing
 
@@ -18,6 +18,8 @@ Use `docs/platform/hardware-routing.md` in the private app checkout. Use a test 
 9. In a pitched pattern choose **MIDI → Per-note expression · MPE**. Edit bend, pressure and slide on one note of a chord. Check Undo, Redo and the saved project ZIP. Try **Record MIDI take → Expression input** with an MPE controller. On output match **Voice mode** to the instrument. Use a separate port and configure its 15 members for ±48 semitones. The manager uses ±2. Export the pattern and the session separately. Reopen each with **MIDI → Import MIDI → Interpret channels → Auto · detect MPE zones**. For a file without zone declarations, choose the matching fixed lower or upper zone. Check gesture positions on the 1/64-note grid. Use **Standard MIDI** for independent channels. Changing zones and overlapping notes on one member require preparation in the source editor.
 
 In this private build, select an audio clip and choose **More edits → Audio to notes & stems → AI stems on this device**. Try a few seconds first. Open a permitted local BS-RoFormer SW checkpoint or use Meta DeFormer S or M for noncommercial work. The files are supplied separately. BS uses WebAssembly SIMD. DeFormer checks for hardware WebGPU before opening the file picker and can need more than a gigabyte of working memory. Where supported, choose six groups or twelve DeFormer tracks. The file is verified locally. Choose **Reuse after separation** to keep the file available until the page reloads. Review and add only the parts you need. Normal project backup settings apply to accepted audio. Nothing is uploaded for processing.
+
+During live review, incoming positions, navigation and delivery messages appear below **Send note**. A new note should leave the reply button in place, including while you are pressing it.
 
 On a trusted local network, a dropped private transfer can be resumed for three minutes while the receiving sheet stays open. Choose **Start again** on both devices, exchange fresh connection texts for the same encrypted package and compare the new code. Choose **Resume transfer**, then **Send remaining data** on the sender. The recipient can also start from the beginning. Going back or reloading discards incomplete data.
 

@@ -144,3 +144,9 @@ Updated the maintainer draft from `f7ac05b` for app helper `eae6311` and private
 Started at `d7fb09f` in the isolated platform worktree. Updated the [private editor draft](studio-preview.md) for client `5896dbf`. Documented local file selection, optional session reuse, worker GPU limits, model rights, review, the separate helper and a three-minute retry for the same encrypted file. Android phone emulation exercised BS-RoFormer. Mobile DeFormer hardware, Apple devices and listening quality remain unqualified. The live pilot stays on its prior build. No public page, navigation, download, DNS, hosting, sign-in, appcast, billing or store change.
 
 - **pass** · `env -u VITE_STUDIO_ENABLED node --test test/studio-entry.test.mjs` passed all four cases with the optional entry disabled. `git diff --check` passed. Only the two maintainer documents changed.
+
+## 2026-12-28 · Live review on a phone
+
+Updated the private preview from client `5896dbf` to `929691c`. Incoming messages, cue and navigation controls now stay below the reply form. The 320×640 pointer regression failed on the earlier WebKit build and passed in all three browser engines on the update. Public links and deployment stayed unchanged.
+
+- **pass** · All four disabled-entry checks passed on the updated draft. The public website stayed on its current deployment.
