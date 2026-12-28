@@ -195,3 +195,9 @@ Clarified the scope of the earlier Apple instrument and filter tests in the main
 Updated the maintainer-only [preview](studio-preview.md) from website `18b91cc`. OpenStudio `3c71a34` adds stalled-save recovery, input patching, layout colors, comp handoffs, reversible track prints, personal kits, factory sessions, beat packs, mix exchange, mastering and optional private remix attribution. The mixed account check used client `38c7a82` with two profiles on the same computer. Real-device and elapsed-time tests remain open.
 
 All four `test/studio-entry.test.mjs` checks passed with the public entry opt-in unset, including the web build, appcasts and manifests. No DNS, sign-in configuration, public content, update feed, hosted editor, billing or store changes.
+
+### 28 December 2026 · Mobile creation review · 0599b61
+
+The [maintainer preview](studio-preview.md) follows the local OpenStudio editor at `0599b61` and the website branch from `8ba9655`. Added the adjacent standalone click, Create panel, project timing, backing takes, saved master switch and device export instructions. Checked the labels against the shared client source. No public guide, opt-in change, appcast, DNS, billing, deployment or store submission.
+
+**pass** All four studio entry checks ran with the public editor flag unset. The hosted private pilot still uses its earlier build. Device support and listening checks remain separate.

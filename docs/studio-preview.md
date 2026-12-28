@@ -1,8 +1,20 @@
 # Studio preview and release kits
 
-**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `3c71a34` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `0599b61` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
 
-### Private editor workflows · 3c71a34
+### Recording and sharing · 0599b61
+
+**Quick practice** works before the first take. In the bottom transport, tap **▶ Click** beside the metronome. The same button stops practice. The metronome icon switches the monitor click during song playback. The gear opens sound, accent, count-in and practice settings. The click enters an export only if printed to its own audible track.
+
+**Create & recent versions** opens a picker on an empty timeline. Use **Add track** after the first take. Choose an input, import a file or browse instruments. **Project Settings** saves a major or minor key for new pitch edits and an optional count-in. A narrow recording lane follows the cursor and draws saved audio blocks. Check the saved take for final placement. Use headphones and measure delay again after changing devices or audio safe mode.
+
+**Record performance** lets you use two piano rows or eight kit sounds at two velocities. In a new instrument, start before the end of the project and choose **Record with backing** to include a leading rest. Keep or overdub the take, then add it to the arrangement. Editing an existing pattern cues that draft by itself.
+
+**Clip FX and mastering** have separate paths. Search **Browse FX presets**, choose a preset and use **Rack blend**. A second tap before editing the effects returns to the previous draft. Render and check the clip before applying. For the whole mix choose **Mastering → Apply to mix**. The mixer can bypass the saved effect during playback. **Prepare master** creates a separate normalized WAV and offers a short reference comparison.
+
+**Save as & share** is under **Export**. For one track, open **Track mixer**, tap its name and choose **Export track**. Save a WAV or PNG locally. M4A requires an AAC encoder and the still-cover MP4 also needs AVC. Android offers the system chooser. Sharing sends the selected file only when you pick a destination. Keep an editable backup for earlier preview builds. Public feeds, Open Mic, open editing invitations, AI Video and Music Quiz are outside this pilot.
+
+### Earlier private editor workflows · 3c71a34
 
 **Storage and recovery.** Studio saves locally first. Keep the recovery code off-device and wait for the sync indicator before switching devices. A stalled foreground cloud check retires after ten minutes without activity. Studio waits at least one minute to retry from its last saved position. A suspended browser may need reopening. A real Drive and Hugging Face account test used the earlier editor `38c7a82` on the same Mac. Separate devices and seven elapsed days are still outstanding.
 
