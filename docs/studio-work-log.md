@@ -108,3 +108,9 @@ Updated the private guide from OpenStudio `79eeb06` to `b3b3feb` on the existing
 Updated the private maintainer checklist from app `b3b3feb` to `7813f15` on the web and mobile development branch, starting from website `e114319`. Reviewed track-specific selection edits, playlist and warp workflows, clock changes, mixer automation, pitch, desktop transfer, local review and encrypted listener feedback. The compatibility project inside an editable ZIP has reduced mix controls. The desktop arrangement and added overdub tracks now preserve clip mutes and use sampled gain envelopes for fades cut through their interiors.
 
 The [preview guide](studio-preview.md) remains outside the public catalog. Website promotion stays off. No landing page, production deployment, stable download metadata, pricing or account change.
+
+### 28 December 2026 · Private instrument and mixer check
+
+Advanced the maintainer preview from OpenStudio `7813f15` to `91dc7cd` on `codex/web-mobile-platform`, starting from website `9779a91`. The [preview guide](studio-preview.md) covers instrument editing, separate drum tracks, clip FX, nested groups, send automation, Android USB input, MIDI Learn, offline FLAC, queue recovery and consented mix review. Verified the labels and limits against the portable source and tests. Physical controllers, mobile file providers, listening and device qualification remain open.
+
+Kept all changes in private documentation. No live links, public catalog updates, hosting, release surfaces, billing or account changes.

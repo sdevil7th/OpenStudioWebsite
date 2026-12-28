@@ -1,6 +1,17 @@
 # Studio preview and release kits
 
-**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `7813f15` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `91dc7cd` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+
+### Instruments, routing and export checks
+
+The current app guide is `docs/platform/instruments-and-routing.md` in OpenStudio. Keep a separate editable Studio ZIP before using new instrument or rack settings. Older readers can reject them. Use a stereo print to share the whole mix with a desktop listener.
+
+- Choose a starter from **Instruments**, change a synth envelope, piano tone, guitar pickup or drum pad and audition the loop. Export and reload a local preset. Try **MIDI → Repeat on timeline → Separate drum tracks** on a new kit. Check that the hats share a track. Undo should remove the split in one step.
+- Open a clip in **Effects, pitch & NAM → FX rack**. Compare the original with a gate, saturation, modulation and limiter. Check order, bypass and dry restore. These processors render into the clip. Only use live monitoring options the device has passed.
+- Under **Mixer and recording settings**, add a pre-fader send in **Channel FX & sends**. Disable the main path. In **Group routing & receives** route the first group into a second. Verify the reverse connection is disabled. Check balance, polarity, group solo and the send's own automation. Confirm the parent WAV already contains the child.
+- Open **MIDI Learn** with a supported controller. Learn a fader, cross the saved setting to take control, then undo the entire move. Reconnect explicitly after leaving. The Android package can discover compatible USB inputs. Hardware and timing checks remain open.
+- Queue a normalized, 24-bit FLAC stem batch in **Export → Render settings**. Keep the panel open while rendering. Pause after one file, reopen **Render queue** and resume. Check **Save result** before **Remove job**. The local queue holds up to four jobs within 1 GiB and clearing site or app data removes them.
+- In a paired private review, **Suggest mix changes** then **Ask to share mix**. Decline once, accept one proposal, compare it locally, apply only the agreed changes and undo. This sends selected control values with consent. The project stays private.
 
 ### Advanced editing checks
 
