@@ -1,65 +1,65 @@
-# How we used OpenStudio to make its own demo in three languages
+# How I got OpenStudio to narrate its own demo
 
-*We took 4.46 seconds from my microphone track and used that one sentence to narrate a lesson in English, Hindi and Bengali. The hardest word to get right was my name.*
+*The finished walkthrough runs for 20 minutes and 44 seconds. The voice sample I gave OpenStudio was 4.46 seconds long.*
 
-“Click Solo.”
+I had my SM58 in front of me and a video to make about voice cloning. It seemed a bit silly to sit there and read the whole script into a microphone.
 
-I knew what that meant. Then I watched the screen recording with the sound off and tried to find a button that said **Solo**.
-
-There wasn’t one. There was a tiny **S** next to the track name.
-
-We were making a demo for someone opening a music app for the first time. If we couldn’t explain where to click, it didn’t matter how much the voice sounded like me. So we changed the line.
-
-> Let’s hear just the drums. Click the S button on the Drums track.
-
-The part I’m excited about is how we made that change. We kept the first sentence, replaced the second, and never went back to the microphone.
-
-We made this in **OpenStudio 0.1.10**. Here’s [what else changed since 0.1.09](/blog/whats-new-in-openstudio-since-0-1-09).
-
-## A song to listen to and a screen recording to explain
-
-We wanted a question you could answer with your ears. How do the drums and bass sound together without the guitar?
-
-In the **song project**, we used BS-RoFormer SW to separate the instruments in a recording. We put drums, bass and guitar on three tracks. Each track is one row of sound. Click **S** on Drums and you hear only the drums. Leave it on and click **S** on Bass too. Now you can hear how those two parts fit together.
-
-That was the screen recording we wanted to explain. We brought it into a **demo project** using **View → Video & Export → Import linked video**. One row showed little previews of the video. Another held the sound that came with it. That meant we could turn the music down while I spoke, then let you hear it clearly after the click.
-
-In an early cut we kept jumping between the two projects. It was hard to tell which one you were hearing. In the finished walkthrough we label the views **Song project** and **Demo project**.
-
-## The 4.46 seconds we used
-
-I recorded a short introduction with my SM58. We picked one sentence from the middle.
+I recorded a short introduction instead. From the middle of that take, we picked one sentence.
 
 > Let’s bring in a video, record a line, and compare two takes.
 
-That sentence was the voice sample for the whole walkthrough. It was already on a track, so we used the clip directly. There was no need to export a WAV and bring it back in.
+There’s a moment in the video where you hear me explain how to clone my voice in OpenStudio. By the time you hear that line, you’re already listening to the clone.
+
+There was one word it kept getting wrong. Unfortunately, it was **Sourav**.
+
+We had better luck with the music lesson. We took one screen recording of a song and used that same voice sample to explain two clicks in English, Hindi and Bengali. The tricky part was knowing when to stop talking.
+
+## The sentence was already on a track
+
+I’d recorded the introduction straight into **OpenStudio 0.1.10**. The clip was sitting right there in the project. I could select the part I wanted and use it as a voice reference without exporting a file and importing it again.
 
 [![Add my voice in OpenStudio with Timeline selection active, a start of 8.08 seconds and a duration of 4.46 seconds.](/assets/blogs/demo-voice-selection.webp)](/assets/blogs/demo-voice-selection.webp)
 
-If you want to try it with your own recording, here’s the route we used.
+Here’s how to try it with a recording of your own.
 
-1. Click **AI** at the top right. In [AI Tools Setup](/docs/ai-runtime-setup), check the voice model and install what it needs. We used Qwen3-TTS for English.
-2. Select your recorded clip. Open **View → Speech & Voices → Narrate**, then **Add my voice → Timeline selection**. You can also right-click the clip and choose **Use as voice reference**.
-3. Pick a clear stretch of speech between 3 and 15 seconds. Listen to it. Check that the written words match the recording, including anything you said differently.
-4. Confirm whose voice it is and what you have permission to use it for. Save the voice, mute the original track and type a new line in **Narrate**. Click **Generate speech** to hear it.
+1. Click **AI** at the top right. In [AI Tools Setup](/docs/ai-runtime-setup), install the voice model you need. We used Qwen3-TTS for English.
+2. Right-click your recorded clip and choose **Use as voice reference**. You can also get there through **View → Speech & Voices → Narrate → Add my voice → Timeline selection**.
+3. Pick 3 to 15 seconds of clear speech. Play it back and check that the written words match what you actually said. Our selection starts at 8.08 seconds because that’s where my sentence begins.
+4. Confirm you have permission to use the voice, save it and mute the original track. In **Narrate**, choose the saved voice, type something you didn’t say in the recording and click **Generate speech**.
 
-Your recording will have its own start time. Listen for a complete sentence with a little space at either end. We left out the music and every other voice.
+## What happens when the guitar drops out?
 
-## Fixing two words without losing a good take
+For the lesson, we used BS-RoFormer SW to split a recording into separate parts. We kept the drums, bass and guitar. I wanted to show how to listen to the drummer and bass player together, without the guitar.
 
-We liked how “Let’s hear just the drums” sounded. We selected the reading, chose **Replace a sentence**, picked the second sentence and marked the pause after “drums”.
+In the **song project**, each instrument has its own row, called a track. Click **S** beside Drums and you hear just the drums. Leave that button on and click **S** beside Bass. Now you can hear how the two parts fit together.
 
-Playing **Selected interval** let us check exactly what we were about to lose. All we heard was “Click Solo.” We typed the new instruction, generated it and listened to both sentences together.
+We recorded those clicks once. Then we opened the **demo project** and chose **View → Video & Export → Import linked video**. One track showed thumbnails of the screen recording. Another held the music we’d just heard.
+
+In an early cut, we kept switching between those two projects. Even I had trouble following it. That’s why you’ll see **Song project** and **Demo project** on screen when the view changes.
+
+## The button that wasn’t there
+
+Here’s the first instruction we generated.
+
+> Let’s hear just the drums. Click Solo.
+
+Now imagine you’ve never opened a recording app before. You’re looking for a button labelled “Solo”. All you can see is an **S**.
+
+I liked the way the first sentence sounded. I wanted to keep it and change just the second one.
+
+In **Replace a sentence**, we marked the pause after “drums” and played **Selected interval**. Once we could hear just “Click Solo”, we replaced it with this.
+
+> Click the S button on the Drums track.
 
 [![The sentence editor shows the original “Click Solo.” and the replacement “Click the S button on the Drums track.”](/assets/blogs/demo-replace-sentence.webp)](/assets/blogs/demo-replace-sentence.webp)
 
-Then we moved the words a little earlier. If I’m still talking when the guitar drops out, you miss the very thing I’m asking you to listen for.
+The new instruction was clearer. It was also longer. By the time I finished saying “Drums track”, the guitar had already dropped out.
 
-## One click, three languages
+We slid the line a little earlier. Now I finish speaking, you see the click, and you get a few beats with the drums to yourself.
 
-We gave each instruction a start and end time. OpenStudio calls that a **cue**. We used those cues for subtitles and as the starting point for each translation.
+## The word I checked in all three languages
 
-The word we kept coming back to was **too**. The first S has to stay on when you click the second one. Otherwise you hear the bass by itself.
+The next instruction was to bring in the bass. The easy word to miss was **too**. If you switch off the first S before clicking the second, you end up listening to the bass on its own.
 
 **English** · To hear the bass with the drums, click S on the Bass track too.
 
@@ -69,18 +69,26 @@ The word we kept coming back to was **too**. The first S has to stay on when you
 
 [![The Bengali version of the Solo demo with Drums already soloed and the pointer on the S button for Bass.](/assets/blogs/demo-solo-bengali.webp)](/assets/blogs/demo-solo-bengali.webp)
 
-We reviewed each translation before generating speech with IndicF5. We listened for extra syllables and long pauses, trimmed the takes and approved the readings we wanted. **Insert scene** put them on the timeline. We kept a separate voice track for each language.
+We gave each line a start and end time. OpenStudio calls that a **cue**. We used the same cue for the subtitles and the translation, so we could see how much time each speaker had before the click.
 
-For each export we left the music and one voice track on, chose the matching subtitle language and played the file from the beginning. The bass comes in at the same moment in all three versions.
+We checked the Hindi and Bengali wording, generated the lines with IndicF5 and listened against the video. A line could look fine on the page and still run over the first bass note. We trimmed pauses, approved the takes we liked and clicked **Insert scene** to put each language on its own track.
 
-## The one word we took from the microphone
+For each export we left the music and one voice track on, chose the matching subtitles and played the file from the beginning. The bass comes in at exactly the same moment in all three versions.
 
-The voice sounded like me, but “Sourav” kept coming out wrong. I stress the first syllable. The generated voice kept stretching the second. We tried ten readings. Changing the spelling helped with one sound and threw off another.
+## About my name
 
-Then we went back to the first few seconds of the recording. I’d already said my name.
+I put the emphasis on the first syllable of “Sourav”. The generated voice kept stretching the second. We tried ten readings. Changing the spelling helped with one sound and threw off another.
 
-We took that one word, just under half a second long, and put it on its own track in all five places. We matched the level and faded the edges. The pitch and timing are mine.
+Then we played the very beginning of my mic track.
 
-That’s the edit you hear in the finished film. We also play the original sample so you can hear where we started. OpenStudio generated the rest of the speech locally, including the voice explaining how we made the voice.
+> Hello folks, I’m Sourav, creator of OpenStudio.
 
-If you have a screen recording you’d like to explain, try it with one instruction first. [Use a clip from your timeline](/docs/speech-and-dubbing#voice-reference), play the result with the video, and see if someone can follow along without asking where to click.
+There it was. I’d got it right on the first take.
+
+We lifted just my name, a little under half a second, and used it in all five places. We matched the volume and faded the edges so it sat with the rest of the sentence.
+
+So when you hear my name, that’s me at the SM58. You also hear the original sentence when we play it back for comparison. OpenStudio generated the rest of the narration locally.
+
+If you’d like to try this, pick one thing you often explain to another musician. Record your screen while you do it, [use a sentence from your mic track](/docs/speech-and-dubbing#voice-reference) and write the line you wish you’d said. Then play it back with the music. Leave enough room to hear the difference.
+
+[See what else changed in OpenStudio 0.1.10](/blog/whats-new-in-openstudio-since-0-1-09)

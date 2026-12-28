@@ -48,8 +48,8 @@ const DocsPage = () => {
       <div className="sp-container pt-[64px]" data-sp-reveal="hero">
         <h1 className="sp-h1">Documentation.</h1>
         <p className="sp-lede max-w-[640px]">
-          Set up your first recording, clone your voice from a track or add subtitles to a video.
-          These guides cover OpenStudio 0.1.10 on Windows, macOS and Linux.
+          Get started with OpenStudio 0.1.10 on Windows, macOS or Linux. Find step-by-step guides,
+          keyboard shortcuts and help with common problems.
         </p>
         {phone && (
           <label className="flex items-center gap-3 px-4 py-[15px] mb-5 bg-white border border-[#d9d7ff] rounded-xl text-[#536184] focus-within:ring-2 focus-within:ring-[var(--sp-accent)]">
@@ -67,9 +67,6 @@ const DocsPage = () => {
         <div className={searching ? "hidden" : "flex items-center gap-[14px] flex-wrap"}>
           <Cta icon={ChevronRight} to={docPath("getting-started")}>
             Get started
-          </Cta>
-          <Cta to={docPath("speech-and-dubbing")} icon={Book} variant="outline">
-            Speech &amp; dubbing
           </Cta>
           <Cta href={REPO.newIssue} icon={Bug} variant="outline">
             Open an issue

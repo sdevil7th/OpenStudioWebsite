@@ -23,9 +23,9 @@ const blogPostSeoOverrides = {
   "making-our-demo-in-openstudio": {
     author: "Sourav Das",
     dateModified: "2026-12-28",
-    seoTitle: "Making a product demo in three languages with OpenStudio",
+    seoTitle: "How I got OpenStudio to narrate its own demo",
     seoDescription:
-      "How we used 4.46 seconds of speech to narrate an OpenStudio demo in English, Hindi and Bengali, repair one sentence and time the subtitles.",
+      "Sourav used 4.46 seconds of his voice to narrate a 20-minute OpenStudio tutorial and dub a music lesson in English, Hindi and Bengali.",
     imageAlt:
       "A microphone wrapped in film showing a drum kit and guitar, with three colorful sound waves emerging from the grille.",
     imagePosition: "52% 42%",
