@@ -1,6 +1,6 @@
 # Studio preview and release kits
 
-**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `0f30218` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `76c4816` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
 
 ### MIDI hardware and timing
 
@@ -10,9 +10,13 @@ Use `docs/platform/hardware-routing.md` in the private app checkout. Use a test 
 2. Select **Clock only** or **Clock, position & transport**. The latter can start the external device. Check a nonzero start, a tempo change and a loop jump. Inspect both the receiving device and the recording. Simulated devices cannot establish latency.
 3. Stop playback. Choose **Session options → Tempo map → Capture MIDI clock**. Measure an external source and apply its average or tempo changes to an empty span. Check Undo, Redo and reopening. Studio then plays its saved tempo map independently.
 4. In **Audio pairs**, check available channels. Try a click cue with an interface that exposes more than two channels. Confirm that ordinary exports stay stereo and that the local routes clear when leaving the project.
-5. Disconnect the instrument output. In **MIDI Learn**, learn a supported absolute control and explicitly choose a dedicated feedback output. Disable hardware MIDI thru and keep motorized faders clear. Choose **Send fader positions**. Check a screen movement, Undo and disconnect.
+5. Leave the instrument connected. In **MIDI Learn**, learn a supported absolute control and explicitly choose a dedicated feedback output. Disable hardware MIDI thru and keep motorized faders clear. Choose **Send fader positions**. Check a screen movement, Undo and disconnect.
 
-The optional desktop helper at `48abf68` checks local installation readiness before offering an encrypted stem transfer. Missing models still prevent processing. No new service, public download or sign-in change is required.
+6. Reopen **Hardware routing**. Choose **Output slot → + Add MIDI output**. Assign a second instrument and apply. Verify both ports, then unplug the second while playing. Confirm that playback stops and the first assignment remains available. Try up to four instrument outputs. Use a separate port for fader feedback.
+7. Turn off **Send sync** on every port. In **Follow**, find and choose a sync input. Apply routing. Press Play at the Studio cursor, then start the source within 30 seconds. Check changing tempo, loops, Stop, rearming and a missing clock. Speed and pitch change together. Return to internal timing before recording audio.
+8. In a pitched pattern choose **MIDI → Per-note expression · MPE**. Edit bend, pressure and slide on one note of a chord. Check Undo, Redo and the saved project ZIP. Try **Record MIDI take → Expression input** with an MPE controller. On output match **Voice mode** to the instrument. Use a separate port and configure its 15 members for ±48 semitones. The manager uses ±2. MIDI file import does not restore the individual gestures.
+
+The optional desktop helper at `9212cf3` can check all three local model installations before a transfer. Missing models still prevent processing. The private room operator can check local limits with the read-only capacity report at `6756e28`. These tools run from the app checkout. No new service, public download or sign-in change is required.
 
 ### Time signatures, layers and playable sounds
 

@@ -122,3 +122,7 @@ Updated the internal [preview guide](studio-preview.md) for application revision
 ### 28 December 2026 · Hardware, clock and fader checks
 
 Updated the [maintainer preview](studio-preview.md) on the integration branch from website `1d97854`. Application client `0f30218` adds MIDI output, tempo capture, synchronization, audio pairs and feedback for supported absolute CC mappings. Added the local installation check for the optional transfer tool at `48abf68`. The offline Android phone and tablet checks used emulated devices with no MIDI output attached. External instruments, motorized surfaces, multichannel interfaces and Apple hardware still require qualification. No public route, policy, hosting, billing or release metadata changed.
+
+## 2026-12-28 · External timing and expression
+
+Updated the private [preview guide](studio-preview.md) from website `ae954f4` for app client `76c4816`. Covered multiple outputs and separate feedback, external clock following, recording limits, lower and upper MPE zones and the editable project handoff. Added the local model inventory and private room report revisions. Checked control names in the client source. All four Studio entry tests passed with the public entry disabled. Only internal documentation changed. No publishing, release metadata, DNS, accounts or costs changed.
