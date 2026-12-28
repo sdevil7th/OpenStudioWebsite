@@ -150,3 +150,9 @@ Started at `d7fb09f` in the isolated platform worktree. Updated the [private edi
 Updated the private preview from client `5896dbf` to `929691c`. Incoming messages, cue and navigation controls now stay below the reply form. The 320×640 pointer regression failed on the earlier WebKit build and passed in all three browser engines on the update. Public links and deployment stayed unchanged.
 
 - **pass** · All four disabled-entry checks passed on the updated draft. The public website stayed on its current deployment.
+
+## 2026-12-28 · Portable editor and hardware workflow checks
+
+- Updated the [private Studio preview](studio-preview.md) against OpenStudio source `3e696e5` on `codex/web-mobile-platform`. Added checks for bend gestures, phrase previews, editable native instrument handoff, track and group interface outputs, MIDI thru, stopped transport locate and continued local mixer review.
+- The development APK, web archive, hashes and QA limits are listed in `docs/platform/portable-editing-checkpoint.md` in the application checkout. No APK, OAuth credentials, native states or model weights were copied here.
+- **pass** · `env -u VITE_STUDIO_ENABLED node --test test/studio-entry.test.mjs` passed four disabled-entry cases. Only private documentation changed. Public routes, downloads, DNS, billing, the website launcher and the restricted live pilot are unchanged. Physical device and listening results remain open.

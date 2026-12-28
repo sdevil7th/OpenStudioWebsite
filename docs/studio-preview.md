@@ -1,6 +1,17 @@
 # Studio preview and release kits
 
-**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `929691c` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `3e696e5` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+
+### Portable editing and transfer checks
+
+This is a private development checklist. See `docs/platform/portable-editing-checkpoint.md` and `docs/platform/native-interchange.md` in the matching OpenStudio checkout.
+
+- In **More edits → Effects, pitch & NAM → Pitch**, analyze a monophonic clip. Split a note and use **Draw bend**. Select the first note and extend **Phrase** through the second. Try the local history, loop Dry and Wet, apply and reopen. Keep an editable ZIP and the dry recording. A previous client may reject the new pitch field.
+- Prepare empty, disarmed desktop tracks with the plug-ins you need. Use **Collect audio copy**. On the portable device choose **Export → Use desktop plug-ins**, select the trusted project and choose destinations. Import **Export mapped tracks · ZIP** into a duplicate of the collected folder. Keep the whole ZIP private. A native plug-in only runs on desktop. Use **Session notes · MIDI** for per-note MPE.
+- In **Hardware routing → Thru**, connect separate devices with echo off. Choose a channel and key range. Test a sustained note, unplug and reconnect. In **Follow**, choose **Locate from sequencer** while stopped. In **Audio pairs**, try **Individual outputs…** on a track with a dedicated interface, starting quietly. Keep output assignments local.
+- On both updated clients choose **Live review on local network**. The inviter can enable **Invite for multiple mix rounds**. Confirm the pairing check and grant permission for each proposal separately. Use **Apply and continue review** once and **Apply and leave review** on the second pass. An old value that conflicts with the first saved batch must stay unavailable. Undo each batch separately.
+
+The local test package is for Android phones and tablets. WebKit browser checks do not establish microphone, audio routing or memory behavior on an actual iPhone or iPad. This guide does not enable the website launcher, distribute the APK or update the live editor.
 
 ### MIDI hardware and timing
 
