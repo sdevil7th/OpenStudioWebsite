@@ -1,9 +1,10 @@
 # Studio preview and release kits
 
-**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `2f604ef` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `79eeb06` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
 
 ### Local development checkpoints
 
+- On slow storage the editor shows the current startup step. Keep local site data intact if a reload is needed. Verify that a cached editor still opens offline and that a cache error can recover an available application script while online.
 - From **Session options**, open **Project Settings**, set the time signature and save notes. **Undo History** lets you revisit edits in this window. **Grid settings** keeps track height, snap, ruler, division and playhead following on the device. Clear notes before sharing a ZIP with an older portable reader.
 - Choose **Loop and punch → Edit time selection** to split, copy, cut, clear, insert silence or close a gap across editable takes. Check fades and markers after reopening. A locked desktop reference prevents changes that move project time.
 - In the mixer, swipe across strips and adjust gain or balance automation for the active range. Try selecting notes across different pattern pages, importing sustain and editing their velocity together. The optional short cabinet requires the amp and cabinet to pass the same device speed check. Recording stays dry.
