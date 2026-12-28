@@ -205,3 +205,5 @@ The [maintainer preview](studio-preview.md) follows the local OpenStudio editor 
 ### 28 December 2026 · Private encoder update · 462e64e
 
 The local editor now checks AAC timing before making M4A or still MP4 files. Updated the private build reference and encoder requirements. The four studio entry checks passed again with the opt-in unset. The public website stays on its current deployment.
+
+The owner also deferred Voice Trainer and camera-based Video Mix. The preview covers still-cover sharing only and adds no camera permission.
