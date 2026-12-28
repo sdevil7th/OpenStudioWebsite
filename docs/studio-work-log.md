@@ -98,3 +98,7 @@ Follow-up · App `bce4d17` prevents the provider list from refreshing while sign
 ### Startup checks · 28 December 2026
 
 Updated the private guide from `2f604ef` to `79eeb06` for the startup status, reload control and offline shell fallback. All four website entry checks passed again with public opt-in disabled. No change to site implementation, desktop downloads or the public editor.
+
+### 28 December 2026 · Editor and desktop transfer
+
+Updated the private guide from OpenStudio `79eeb06` to `b3b3feb` on the existing website development branch at `55cfaf6`. It now covers the wide mixer, Touch passes, locks, timeline controls, expression, offline rack order and the distinction between editable backups and desktop arrangements. The four entry checks passed with `VITE_STUDIO_ENABLED=false` using the existing website build. No public catalog, download, metadata, provider, Netlify or domain changes.

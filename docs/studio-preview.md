@@ -1,8 +1,13 @@
 # Studio preview and release kits
 
-**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `79eeb06` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `b3b3feb` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
 
 ### Local development checkpoints
+
+- On a wide screen open a project and drag the divider above the docked mixer. Check that playback continues while changing a strip level, muting and soloing. Use **Routing & automation** for Touch writing. On phones, use **Mixer and recording settings**. Release the slider before Stop. Undo should remove only the last pass.
+- Select two clips and group them. Check **Select groups together**, edit locks and the numeric timing controls in **Clip properties**. Save an action that duplicates a clip and mutes the copy. Pin it using **Toolbar Editor**, run it and undo both steps with one Undo. Check the pointer profile separately from keyboard shortcuts.
+- Try a project at 137.3 BPM in 7/8. Test the click, Pause and resume inside a loop. Record a pattern, edit expression and pitch bend, then try a reordered rack and a bypassed stage. Keep the source and confirm that restoring dry respects the clip name.
+- **Editable project · ZIP** is the web and mobile backup. For a new desktop arrangement choose **Desktop arrangement · ZIP**, extract it and open `OpenStudio-arrangement.osproj` to retain tempo and meter. Instruments and processed clips arrive as audio. ZIP exports may include full takes beyond the trims. Keep a separate WAV for the audible mix. **Render settings** offers selected audio, stems and region batches. A desktop overdub still uses **Return to desktop** with its original project.
 
 - On slow storage the editor shows the current startup step. Keep local site data intact if a reload is needed. Verify that a cached editor still opens offline and that a cache error can recover an available application script while online.
 - From **Session options**, open **Project Settings**, set the time signature and save notes. **Undo History** lets you revisit edits in this window. **Grid settings** keeps track height, snap, ruler, division and playhead following on the device. Clear notes before sharing a ZIP with an older portable reader.
