@@ -172,3 +172,7 @@ Updated the [private preview](studio-preview.md) for OpenStudio `a100816` on `co
 Updated [private preview guidance](studio-preview.md) for app `bcb1ecf` on `codex/web-mobile-platform`. Included the measured macOS instruments and effects, instrument sharing controls and a way to open a local copy immediately during sync. With the `93638f6` editor isolated in two temporary browser profiles per service, both approved real accounts passed synthetic restore and receipt of an offline split. Earlier restricted-editor failures, timing and scope are recorded in the app's `docs/platform/work-log.md`. No live editor upgrade was performed.
 
 **pass** · All four disabled-entry, routing and metadata checks passed with `env -u VITE_STUDIO_ENABLED node --test test/studio-entry.test.mjs`. Private documentation only. Public content, billing, DNS, distribution and listing settings remain unchanged.
+
+### 28 December 2026 · Private editor checklist and client 3c737aa
+
+Updated the maintainer preview against the application worktree, including the new capture, arrangement, mix, timed text and trusted desktop workflows. Documented local-only template copies, whole project privacy, the unqualified ACE-Step path and the difference between room curation and a public identity badge. No public route, domain, pricing, release feed, binary, credential or visibility changes. The 99-workflow checklist and QA records are in the app repository under `docs/platform`.

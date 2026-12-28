@@ -1,6 +1,18 @@
 # Studio preview and release kits
 
-**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `bcb1ecf` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `3c737aa` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+
+### Private editor workflows · 3c737aa
+
+Use **Session options** on phones and tablets. **Tuner** has a dry microphone meter with an adjustable A4 reference. **Input monitoring & latency** can split a stereo interface into two mono tracks. For a single input, **Vocal tuning** affects headphone monitoring only. Actual input latency, quality and route changes need device testing.
+
+**Project templates** keep the complete local sources. A template copy starts with sync off and its own project identity. **More edits** includes lossless joining of compatible slices and repeated selections. **Sample pads** plays a row of up to four assigned clips and inserts it as separate tracks. **Chord track** and **Beat library** produce editable instrument notes. **Balance tracks** offers fader reductions for review and undo.
+
+**Lyrics & captions** loads SRT or LRC, shows timed text, exports SRT and sets punch ranges. The optional video reference is muted, local and temporary. A complete project backup includes cue text and source media. The selected-track invitation excludes private cues. Keep a ZIP and a rendered copy before moving between client versions. Older previews can reject new settings.
+
+**Desktop render jobs** uses a private encrypted file and a separate code. A trusted Mac can return system narration and the installed English-to-Spanish model can return a translated cue. ACE-Step uses a separate desktop installation. Its actual generation path is unqualified. No automatic cloud compute is enabled.
+
+The invitation-only local room supports temporary moderator showcases with opt-in entries and withdrawal. A room selection carries no public verification status. No hosted curation, external submissions or public publishing are enabled.
 
 ### Check what leaves the device
 
