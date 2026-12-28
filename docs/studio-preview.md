@@ -1,6 +1,16 @@
 # Studio preview and release kits
 
-**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `a34379b` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `a100816` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+
+### Desktop return and private review
+
+See `docs/platform/roundtrip-checkpoint.md` in the app checkout. In private tests the macOS desktop engine restored 17 settings from AmpliTube 5.12.0 VST3 after each of three browsers exported the project. Keep the collected original and portable ZIP. The plug-in runs on desktop. The test covered one effect through the offline engine. It did not evaluate the desktop window, instrument plug-ins or listening quality.
+
+In **Invite a collaborator**, optionally include the tempo and meter map, accents and selected markers and regions. With both clients updated, return one marker using **Save marker reply** without selecting audio. On the owner's device, accept that marker, undo once and verify the project grid stays unchanged. In live review, use **Add markers and continue review** twice. A single Undo should remove only the second batch.
+
+The private room is available only with its local host enabled. **My removals and appeals** allows one challenge per removed item. A different eligible moderator can restore it or uphold the decision in **Review appeals**. Nothing appears on the website.
+
+Across both providers and three browsers, two local profiles per test completed 32 simulated days of renewal and recovery. These tests used intercepted requests. Real provider availability over a week, signed-in Android transfers and hardware remain open.
 
 ### Portable editing and transfer checks
 
@@ -36,7 +46,7 @@ On a trusted local network, a dropped private transfer can be resumed for three 
 
 The optional helper at `eae6311` checks the selected local libraries and scratch volume before offering a pairing code. It checks reply space separately and supports both grouped and individual DeFormer output. Missing models still prevent processing. The helper finishes the encrypted reply in private storage before delivery. When copying to another drive, wait for the terminal to confirm completion. See `docs/platform/local-stem-qualification.md` in the app checkout for the private launcher and test results.
 
-The private room at `3deb212` excludes authors and reporters from decisions on that subject. The local capacity report counts subjects without an eligible independent moderator. New shares and comments pause if the room reaches its daily reporting allowance or the retained case limit. The daily allowance resets at midnight UTC. The retained case limit persists. These tools run from the app checkout. No new service, public download or sign-in change is required.
+The private room at `a100816` excludes authors and reporters from decisions on that subject. The local capacity report counts subjects without an eligible independent moderator. New shares and comments pause if the room reaches its daily reporting allowance or the retained case limit. The daily allowance resets at midnight UTC. The retained case limit persists. These tools run from the app checkout. No new service, public download or sign-in change is required.
 
 ### Time signatures, layers and playable sounds
 

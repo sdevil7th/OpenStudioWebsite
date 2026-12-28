@@ -160,3 +160,9 @@ Updated the private preview from client `5896dbf` to `929691c`. Incoming message
 ### Follow-up for WebKit · a34379b
 
 The preview now references the app revision with native range dragging preserved in the Pitch tab. Confirm one Undo per drag and no saved change for a cancelled stroke. The earlier `3e696e5` result exposed a pointer capture issue in WebKit. All 12 isolated pitch cases passed against the corrected preview. Rechecked all four disabled-entry cases. Only this log and the private preview changed.
+
+### 28 December 2026 · Private desktop return and collaboration checks
+
+Updated the [private preview](studio-preview.md) for OpenStudio `a100816` on `codex/web-mobile-platform`. Documented the measured VST3 scope, optional musical grid exchange, marker replies, continuing live review and one-time private appeals. The app checkpoint records the signed debug APK and web ZIP. Six two-profile runs each covered 32 simulated days against local provider fixtures. No live availability or hardware claim.
+
+**pass** · All four disabled-entry tests passed with `env -u VITE_STUDIO_ENABLED node --test test/studio-entry.test.mjs`. Documentation only. No public guides, launcher, website deployment, pilot service, app metadata or billing changes.
