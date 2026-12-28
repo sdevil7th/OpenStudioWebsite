@@ -130,3 +130,7 @@ Updated the private [preview guide](studio-preview.md) from website `ae954f4` fo
 ## 2026-12-28 · Clocked recording and MPE import
 
 Updated the private [preview guide](studio-preview.md) from website `8c3ba44` for app client `8c39cef`. Checked the Follow speed choices, record and punch flow, MIDI interpretation menu, model preflight at `9745b14` and independent review at `c33d6ed` against app source. All four Studio entry tests passed with the public entry disabled. Physical MIDI, listening, model inference and provider longevity remain unverified. Only internal documentation changed. No public exposure, hosting, identity or billing changes.
+
+## 2026-12-28 · Local model exchange
+
+Updated the [maintainer guide](studio-preview.md) on top of `9cbf3ce` for editor `d035a5b` and helper `f6fc145`. Described individual and grouped DeFormer results, permissions, the paired desktop boundary and the real synthetic-input exchange. Checked controls against the private source. The disabled-entry suite passed four tests. No public route, deployment, account, subscription, model file or download metadata changed.
