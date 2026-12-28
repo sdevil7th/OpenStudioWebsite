@@ -88,3 +88,9 @@ App source `24f9084`, website base `0a93644`. Updated the private [walkthrough](
 Four Studio entry tests passed with the public flag disabled. They cover the explicit opt-in, release metadata, download routing and separation of the creator and Studio surfaces. No site build or deployment was needed for private Markdown changes.
 
 Follow-up · App `bce4d17` prevents the provider list from refreshing while signing out, after a repeat WebKit simulation exposed an intermittent prompt. Updated the private guide reference. The live pilot build remains unchanged.
+
+## 28 December 2026 · Private Android and portable editor follow-up
+
+- Started at `4d91277` on the external `codex/web-mobile-platform` worktree. Updated only this log and the private Studio maintainer guide against OpenStudio `2f604ef`. The editor, download links, app metadata, DNS, Netlify configuration and public guide catalog remain unchanged.
+- Recorded the separate Android pilot and ordinary APK, provider-specific login, restart behavior, offline editor settings, range operations, NAM timing gate, collaboration pairing and local split sheets. The native pilot uses a registered debug client. Live authorization routing was checked separately. No Android account round trip or physical device verification is claimed.
+- With `VITE_STUDIO_ENABLED=false` all four cases in `test/studio-entry.test.mjs` passed, including the built site's browser and desktop entry split. No public deployment or new recurring service.
