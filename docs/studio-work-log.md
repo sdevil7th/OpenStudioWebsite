@@ -181,3 +181,7 @@ Updated the maintainer preview against the application worktree, including the n
 
 - Updated the [maintainer guide](studio-preview.md) to match OpenStudio `f3e0e43`. Covered one-take input destinations, protection, reversible overlap replacement, interruption recovery and loop edges during capture.
 - **pass** Four website entry, build and public metadata checks with Studio disabled. The only website changes are private documentation. No changes to public access, payment, domain configuration, pilot or hosting.
+
+### 28 December 2026 · Private build 9f36e9b
+
+The desktop build caught a type dependency in the portable sampler. The app worktree separated the project schema from browser storage. Updated the preview revision to match the rebuilt web and Android packages. No change to public pages, editor access or hosting.
