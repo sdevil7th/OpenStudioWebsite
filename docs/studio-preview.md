@@ -1,6 +1,18 @@
 # Studio preview and release kits
 
-**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `462e64e` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 29 December 2026.** The local editor described here is OpenStudio `8306e44` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+
+### First-import tempo and Mix & Master · 8306e44
+
+The same private editor runs on web, Android phones and tablets and the installed iPhone or iPad web app. Device testing and listening approval remain open. Both features run locally. They need no storage connection, paid service or desktop companion.
+
+1. Start an empty project. Import a beat or select several stems together. **Project Settings → First audio import on this device** defaults to **Detect and ask**. Choose **Auto if clear** to accept a strong steady pulse or **Keep project BPM** to skip analysis. Deliberately entering 120 BPM protects that choice.
+2. When more than one pulse fits, use **Review**, choose the rhythm track and **Listen with click**. Choosing 96 or 192 BPM changes the grid without moving the audio. Fractional suggestions are supported. Undo restores the previous tempo separately from the audio import.
+3. Open **Mastering** from the mixer or Export. On desktop use **MASTER ▾** or **Mix & Master** in the Command Palette. Nine new styles include Universal, Fire, Clarity, Tape, Spiral, Natural, Cinematic, Spatial and Punch. Hiss is optional. **My presets** stores copies on this device.
+4. **Balance tracks and review** samples eligible audio, offers track roles and small fader changes, and lets users pin channels or opt into pan. A separate vocal track can receive its own gain. Playback of a stereo file does not separate the singer. Use **Apply balance only** to keep an existing master. **Apply to mix** commits both steps together. A changed balance preserves a mixer snapshot when a slot is free.
+5. On web and mobile use **Play loop** and **Original** to compare the same passage. **Prepare master** creates a separate 48 kHz, 24-bit stereo WAV. For the nine new styles the estimated peak ceiling takes priority over the loudness target. Desktop previews the style at actual level, applies balance on confirmation and uses its normal render path.
+
+Keep the default conservative during the pilot. Song accuracy, physical-device performance, whole-session parity and subjective sound are unqualified. The app checkout records current limits in `docs/platform/editor-delivery.md`.
 
 ### Recording and sharing · 462e64e
 
