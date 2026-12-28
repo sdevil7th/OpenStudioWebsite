@@ -176,3 +176,8 @@ Updated [private preview guidance](studio-preview.md) for app `bcb1ecf` on `code
 ### 28 December 2026 · Private editor checklist and client 3c737aa
 
 Updated the maintainer preview against the application worktree, including the new capture, arrangement, mix, timed text and trusted desktop workflows. Documented local-only template copies, whole project privacy, the unqualified ACE-Step path and the difference between room curation and a public identity badge. No public route, domain, pricing, release feed, binary, credential or visibility changes. The 99-workflow checklist and QA records are in the app repository under `docs/platform`.
+
+### 28 December 2026 · Recording and ruler controls
+
+- Updated the [maintainer guide](studio-preview.md) to match OpenStudio `f3e0e43`. Covered one-take input destinations, protection, reversible overlap replacement, interruption recovery and loop edges during capture.
+- **pass** Four website entry, build and public metadata checks with Studio disabled. The only website changes are private documentation. No changes to public access, payment, domain configuration, pilot or hosting.

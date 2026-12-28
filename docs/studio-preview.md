@@ -1,10 +1,14 @@
 # Studio preview and release kits
 
-**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `3c737aa` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `f3e0e43` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
 
-### Private editor workflows · 3c737aa
+### Private editor workflows · f3e0e43
 
 Use **Session options** on phones and tablets. **Tuner** has a dry microphone meter with an adjustable A4 reference. **Input monitoring & latency** can split a stereo interface into two mono tracks. For a single input, **Vocal tuning** affects headphone monitoring only. Actual input latency, quality and route changes need device testing.
+
+In **Input monitoring & latency**, choose **Arm for next take**. Assign each channel to a new or existing track. **Layer** plays both performances. **Replace** mutes the overlap on the original and keeps the source files. Undo reverses the take. **Track properties → Record-safe** protects a track in the editable project. Assignments are temporary and cannot be restored by opening a project. After an interruption, check for separate recovered tracks.
+
+Drag a loop edge to resize, use Shift-drag for a new loop or enter exact limits in **Loop and punch**. While recording over an arrangement, the view holds the loop edge under your pointer until release. Changes apply to subsequent playback. An active punch stays locked.
 
 **Project templates** keep the complete local sources. A template copy starts with sync off and its own project identity. **More edits** includes lossless joining of compatible slices and repeated selections. **Sample pads** plays a row of up to four assigned clips and inserts it as separate tracks. **Chord track** and **Beat library** produce editable instrument notes. **Balance tracks** offers fader reductions for review and undo.
 
