@@ -1,8 +1,8 @@
 # Studio preview and release kits
 
-**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `0599b61` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `462e64e` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
 
-### Recording and sharing · 0599b61
+### Recording and sharing · 462e64e
 
 **Quick practice** works before the first take. In the bottom transport, tap **▶ Click** beside the metronome. The same button stops practice. The metronome icon switches the monitor click during song playback. The gear opens sound, accent, count-in and practice settings. The click enters an export only if printed to its own audible track.
 
@@ -12,7 +12,7 @@
 
 **Clip FX and mastering** have separate paths. Search **Browse FX presets**, choose a preset and use **Rack blend**. A second tap before editing the effects returns to the previous draft. Render and check the clip before applying. For the whole mix choose **Mastering → Apply to mix**. The mixer can bypass the saved effect during playback. **Prepare master** creates a separate normalized WAV and offers a short reference comparison.
 
-**Save as & share** is under **Export**. For one track, open **Track mixer**, tap its name and choose **Export track**. Save a WAV or PNG locally. M4A requires an AAC encoder and the still-cover MP4 also needs AVC. Android offers the system chooser. Sharing sends the selected file only when you pick a destination. Keep an editable backup for earlier preview builds. Public feeds, Open Mic, open editing invitations, AI Video and Music Quiz are outside this pilot.
+**Save as & share** is under **Export**. For one track, open **Track mixer**, tap its name and choose **Export track**. Save a WAV or PNG locally. M4A requires a successful local AAC timing check and the still-cover MP4 also needs AVC. Android offers the system chooser. Sharing sends the selected file only when you pick a destination. Keep an editable backup for earlier preview builds. Public feeds, Open Mic, open editing invitations, AI Video and Music Quiz are outside this pilot.
 
 ### Earlier private editor workflows · 3c71a34
 

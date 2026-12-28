@@ -201,3 +201,7 @@ All four `test/studio-entry.test.mjs` checks passed with the public entry opt-in
 The [maintainer preview](studio-preview.md) follows the local OpenStudio editor at `0599b61` and the website branch from `8ba9655`. Added the adjacent standalone click, Create panel, project timing, backing takes, saved master switch and device export instructions. Checked the labels against the shared client source. No public guide, opt-in change, appcast, DNS, billing, deployment or store submission.
 
 **pass** All four studio entry checks ran with the public editor flag unset. The hosted private pilot still uses its earlier build. Device support and listening checks remain separate.
+
+### 28 December 2026 · Private encoder update · 462e64e
+
+The local editor now checks AAC timing before making M4A or still MP4 files. Updated the private build reference and encoder requirements. The four studio entry checks passed again with the opt-in unset. The public website stays on its current deployment.
