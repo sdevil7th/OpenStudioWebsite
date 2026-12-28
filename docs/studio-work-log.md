@@ -138,3 +138,9 @@ Updated the [maintainer guide](studio-preview.md) on top of `9cbf3ce` for editor
 ## 2026-12-28 · Private delivery and room limits
 
 Updated the maintainer draft from `f7ac05b` for app helper `eae6311` and private room `3deb212`. Added the private installation reference, same-disk delivery and separate-drive copy guidance and the distinction between the daily report budget and retained case capacity. Four Studio entry checks passed with the public entry disabled. No deployed changes, new service, billing or public guide entry.
+
+## 2026-12-28 · On-device separation and private transfer recovery
+
+Started at `d7fb09f` in the isolated platform worktree. Updated the [private editor draft](studio-preview.md) for client `5896dbf`. Documented local file selection, optional session reuse, worker GPU limits, model rights, review, the separate helper and a three-minute retry for the same encrypted file. Android phone emulation exercised BS-RoFormer. Mobile DeFormer hardware, Apple devices and listening quality remain unqualified. The live pilot stays on its prior build. No public page, navigation, download, DNS, hosting, sign-in, appcast, billing or store change.
+
+- **pass** · `env -u VITE_STUDIO_ENABLED node --test test/studio-entry.test.mjs` passed all four cases with the optional entry disabled. `git diff --check` passed. Only the two maintainer documents changed.
