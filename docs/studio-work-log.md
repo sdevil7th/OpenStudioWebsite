@@ -114,3 +114,7 @@ The [preview guide](studio-preview.md) remains outside the public catalog. Websi
 Advanced the maintainer preview from OpenStudio `7813f15` to `91dc7cd` on `codex/web-mobile-platform`, starting from website `9779a91`. The [preview guide](studio-preview.md) covers instrument editing, separate drum tracks, clip FX, nested groups, send automation, Android USB input, MIDI Learn, offline FLAC, queue recovery and consented mix review. Verified the labels and limits against the portable source and tests. Physical controllers, mobile file providers, listening and device qualification remain open.
 
 Kept all changes in private documentation. No live links, public catalog updates, hosting, release surfaces, billing or account changes.
+
+### 28 December 2026 · Meter, layers and patch controls
+
+Updated the internal [preview guide](studio-preview.md) for application revision `c439e05`, starting from website `e61c1e9` on `codex/web-mobile-platform`. Added phone and larger-screen checks for section accents, overlapping clips and fades, modulation routes, A/B preview, output changes, local note-range separation and private timed mix review. Clarified desktop, MIDI and editable ZIP timing differences. Four local entry checks passed with Studio disabled. No public guide, release feed, hosting, DNS, billing or download changes.

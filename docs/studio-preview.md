@@ -1,10 +1,21 @@
 # Studio preview and release kits
 
-**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `91dc7cd` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `c439e05` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+
+### Time signatures, layers and playable sounds
+
+Use `docs/platform/meter-and-layers.md` in the private OpenStudio checkout. Keep older projects and backups separate while checking these changes. Repeat at phone width and on a larger screen.
+
+1. From **Session options → Tempo map → Time signatures**, choose **Next bar**, **7/8** and **2+2+3**. Save. Check that beats 1, 3 and 5 are accented after reopening. Move the change inside an earlier measure and try Undo. The ruler, click, navigation and Warp use the new downbeat. Regenerate printed clicks after a change.
+2. From **Clip properties → Audio edit → Track layers**, copy a clip across the ending of the first clip. Compare **None · Mix both** with a paired fade. Both layers use one channel. Undo the placement and fades together. A fifth concurrent clip must be refused without changing the project.
+3. In **Instruments & drums → Synth**, add a **Matrix** route from a macro to filter cutoff. Open the keyboard and compare **A · Prior** and **B · Draft**. Save a copy in **My sounds**. Apply the draft to a pattern. The device library stays local. The pattern carries its chosen sound. Check a relative knob separately in **MIDI Learn**.
+4. Open **Input monitoring & latency**. Where **Find outputs** appears, check changing and reconnecting a listening device. Changing output clears monitoring confirmation and delay compensation. The choice lasts for this window. Elsewhere use system sound settings.
+5. Open **Audio to notes & stems → Separate by note range · Basic Pitch**. Select a register, preview the remainder and add only one part. Check Undo and reload. This uses local pitch detection. Two instruments sharing a note can remain audible together.
+6. With a private review partner, loop a timed comment and compare the current and proposed mixes. Keep the change only after review. Do not make a public release for this check.
 
 ### Instruments, routing and export checks
 
-The current app guide is `docs/platform/instruments-and-routing.md` in OpenStudio. Keep a separate editable Studio ZIP before using new instrument or rack settings. Older readers can reject them. Use a stereo print to share the whole mix with a desktop listener.
+The earlier app guide is `docs/platform/instruments-and-routing.md` in OpenStudio. Keep a separate editable Studio ZIP before using new instrument or rack settings. Older readers can reject them. Use a stereo print to share the whole mix with a desktop listener.
 
 - Choose a starter from **Instruments**, change a synth envelope, piano tone, guitar pickup or drum pad and audition the loop. Export and reload a local preset. Try **MIDI → Repeat on timeline → Separate drum tracks** on a new kit. Check that the hats share a track. Undo should remove the split in one step.
 - Open a clip in **Effects, pitch & NAM → FX rack**. Compare the original with a gate, saturation, modulation and limiter. Check order, bypass and dry restore. These processors render into the clip. Only use live monitoring options the device has passed.
@@ -29,7 +40,7 @@ The app-side guide is `docs/platform/advanced-editing.md` in OpenStudio. These a
 - On a wide screen open a project and drag the divider above the docked mixer. Check that playback continues while changing a strip level, muting and soloing. Use **Routing & automation** for Touch writing. On phones, use **Mixer and recording settings**. Release the slider before Stop. Undo should remove only the last pass.
 - Select two clips and group them. Check **Select groups together**, edit locks and the numeric timing controls in **Clip properties**. Save an action that duplicates a clip and mutes the copy. Pin it using **Toolbar Editor**, run it and undo both steps with one Undo. Check the pointer profile separately from keyboard shortcuts.
 - Try a project at 137.3 BPM in 7/8. Test the click, Pause and resume inside a loop. Record a pattern, edit expression and pitch bend, then try a reordered rack and a bypassed stage. Keep the source and confirm that restoring dry respects the clip name.
-- **Editable project · ZIP** is the web and mobile backup. For a new desktop arrangement choose **Desktop arrangement · ZIP**, extract it and open `OpenStudio-arrangement.osproj` to retain the tempo map, meter, clip mute, gain and fades. Instruments and processed clips arrive as audio. ZIP exports may include full takes beyond the trims. Keep a separate WAV for the audible mix. **Render settings** offers selected audio, stems and region batches. A desktop overdub still uses **Return to desktop** with its original project.
+- **Editable project · ZIP** is the web and mobile backup. For a new desktop arrangement choose **Desktop arrangement · ZIP**, extract it and open `OpenStudio-arrangement.osproj` to retain the tempo map, starting meter, clip mute, gain and fades. Later time signatures and custom click accents stay in the Studio backup. MIDI can carry meter changes without custom accents. Instruments and processed clips arrive as audio. ZIP exports may include full takes beyond the trims. Keep a separate WAV for the audible mix. **Render settings** offers selected audio, stems and region batches. A desktop overdub still uses **Return to desktop** with its original project.
 
 - On slow storage the editor shows the current startup step. Keep local site data intact if a reload is needed. Verify that a cached editor still opens offline and that a cache error can recover an available application script while online.
 - From **Session options**, open **Project Settings**, set the time signature and save notes. **Undo History** lets you revisit edits in this window. **Grid settings** keeps track height, snap, ruler, division and playhead following on the device. Clear notes before sharing a ZIP with an older portable reader.
