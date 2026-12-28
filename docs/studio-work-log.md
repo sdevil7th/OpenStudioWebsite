@@ -102,3 +102,9 @@ Updated the private guide from `2f604ef` to `79eeb06` for the startup status, re
 ### 28 December 2026 · Editor and desktop transfer
 
 Updated the private guide from OpenStudio `79eeb06` to `b3b3feb` on the existing website development branch at `55cfaf6`. It now covers the wide mixer, Touch passes, locks, timeline controls, expression, offline rack order and the distinction between editable backups and desktop arrangements. The four entry checks passed with `VITE_STUDIO_ENABLED=false` using the existing website build. No public catalog, download, metadata, provider, Netlify or domain changes.
+
+### 28 December 2026 · Advanced editing
+
+Updated the private maintainer checklist from app `b3b3feb` to `7813f15` on the web and mobile development branch, starting from website `e114319`. Reviewed track-specific selection edits, playlist and warp workflows, clock changes, mixer automation, pitch, desktop transfer, local review and encrypted listener feedback. The compatibility project inside an editable ZIP has reduced mix controls. The desktop arrangement and added overdub tracks now preserve clip mutes and use sampled gain envelopes for fades cut through their interiors.
+
+The [preview guide](studio-preview.md) remains outside the public catalog. Website promotion stays off. No landing page, production deployment, stable download metadata, pricing or account change.

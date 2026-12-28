@@ -1,13 +1,24 @@
 # Studio preview and release kits
 
-**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `b3b3feb` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `7813f15` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+
+### Advanced editing checks
+
+The app-side guide is `docs/platform/advanced-editing.md` in OpenStudio. These are checks for the private web bundle and Android test package. The preview does not require a public profile.
+
+- In **Loop and punch → Edit time selection**, check **Razor edit by track** and mute a short range on one row. Undo, redo and reopen. Export a **Desktop arrangement** and verify that the muted middle stays muted. A compatibility file extracted from an editable web ZIP has fewer controls and can play muted clips.
+- Select two overlapping takes. In **Clip properties**, choose the partner and fade shapes. Under **Audio edit → Time stretch and warp**, change an anchor and compare the source and result. For several phrases use **Alternate takes → New comp playlist** and audition each selection. Keep the original recordings.
+- **Detect tempo** compares a recording with a click. Try the alternatives and apply the preferred tempo. Add a tempo change in **Tempo map**. Check MIDI import and export with a 7/8 song that changes speed. A populated workspace keeps its own clock.
+- In **Mixer and recording settings**, check a group send, channel FX bypass and the master meters. Try **Latch** and end the pass before leaving the channel. Undo once. Render a 44.1 kHz WAV, reopen the project and verify the editor still uses its 48 kHz clock.
+- Under **Effects, pitch & NAM**, analyze a monophonic clip, split a note and audition the result. Reopen the rack and restore the original. The added 48 kHz mono NAM 1 × 3 LSTM path works offline for a specific model shape. Live monitoring retains separate device checks.
+- Choose **Private collaboration → Live review on local network** with the same project on two devices. Confirm the pairing, exchange a cue and a region, then approve or dismiss the change. To request comments without sharing tracks, choose **Artist preview → Listen**. Preview the excerpt before saving its encrypted file and share the code separately.
 
 ### Local development checkpoints
 
 - On a wide screen open a project and drag the divider above the docked mixer. Check that playback continues while changing a strip level, muting and soloing. Use **Routing & automation** for Touch writing. On phones, use **Mixer and recording settings**. Release the slider before Stop. Undo should remove only the last pass.
 - Select two clips and group them. Check **Select groups together**, edit locks and the numeric timing controls in **Clip properties**. Save an action that duplicates a clip and mutes the copy. Pin it using **Toolbar Editor**, run it and undo both steps with one Undo. Check the pointer profile separately from keyboard shortcuts.
 - Try a project at 137.3 BPM in 7/8. Test the click, Pause and resume inside a loop. Record a pattern, edit expression and pitch bend, then try a reordered rack and a bypassed stage. Keep the source and confirm that restoring dry respects the clip name.
-- **Editable project · ZIP** is the web and mobile backup. For a new desktop arrangement choose **Desktop arrangement · ZIP**, extract it and open `OpenStudio-arrangement.osproj` to retain tempo and meter. Instruments and processed clips arrive as audio. ZIP exports may include full takes beyond the trims. Keep a separate WAV for the audible mix. **Render settings** offers selected audio, stems and region batches. A desktop overdub still uses **Return to desktop** with its original project.
+- **Editable project · ZIP** is the web and mobile backup. For a new desktop arrangement choose **Desktop arrangement · ZIP**, extract it and open `OpenStudio-arrangement.osproj` to retain the tempo map, meter, clip mute, gain and fades. Instruments and processed clips arrive as audio. ZIP exports may include full takes beyond the trims. Keep a separate WAV for the audible mix. **Render settings** offers selected audio, stems and region batches. A desktop overdub still uses **Return to desktop** with its original project.
 
 - On slow storage the editor shows the current startup step. Keep local site data intact if a reload is needed. Verify that a cached editor still opens offline and that a cache error can recover an available application script while online.
 - From **Session options**, open **Project Settings**, set the time signature and save notes. **Undo History** lets you revisit edits in this window. **Grid settings** keeps track height, snap, ruler, division and playhead following on the device. Clear notes before sharing a ZIP with an older portable reader.
