@@ -166,3 +166,9 @@ The preview now references the app revision with native range dragging preserved
 Updated the [private preview](studio-preview.md) for OpenStudio `a100816` on `codex/web-mobile-platform`. Documented the measured VST3 scope, optional musical grid exchange, marker replies, continuing live review and one-time private appeals. The app checkpoint records the signed debug APK and web ZIP. Six two-profile runs each covered 32 simulated days against local provider fixtures. No live availability or hardware claim.
 
 **pass** · All four disabled-entry tests passed with `env -u VITE_STUDIO_ENABLED node --test test/studio-entry.test.mjs`. Documentation only. No public guides, launcher, website deployment, pilot service, app metadata or billing changes.
+
+### 28 December 2026 · Instrument and direct sync preview
+
+Updated [private preview guidance](studio-preview.md) for app `bcb1ecf` on `codex/web-mobile-platform`. Included the measured macOS instruments and effects, instrument sharing controls and a way to open a local copy immediately during sync. With the `93638f6` editor isolated in two temporary browser profiles per service, both approved real accounts passed synthetic restore and receipt of an offline split. Earlier restricted-editor failures, timing and scope are recorded in the app's `docs/platform/work-log.md`. No live editor upgrade was performed.
+
+**pass** · All four disabled-entry, routing and metadata checks passed with `env -u VITE_STUDIO_ENABLED node --test test/studio-entry.test.mjs`. Private documentation only. Public content, billing, DNS, distribution and listing settings remain unchanged.

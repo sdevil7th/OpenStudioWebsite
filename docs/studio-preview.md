@@ -1,8 +1,16 @@
 # Studio preview and release kits
 
-**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `a100816` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 28 December 2026.** The local editor described here is OpenStudio `bcb1ecf` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
 
-### Desktop return and private review
+### Check what leaves the device
+
+Use **Private collaboration → Invite a collaborator**. Check a track and expand **Review available patterns**. The initial choice is **Sending audio only**. Choose **Include editable patterns** to share notes, expression and instrument settings for complete patterns on this track. Check the indicator again after clearing and reselecting the track. Only the rendered spans of split, trimmed or processed patterns travel with the copy. On the receiving device, use **Review received patterns** before opening the project. Returning edits requires a fresh choice. Use the same updated editor on both ends.
+
+With automatic cloud updates enabled, let the local editor check a verified successor on restart. **Open local copy now** cancels that check. Check cloud versions before making changes in the older copy. Two temporary Chromium profiles per service tested the revised sync code in `93638f6` with the approved private Drive and Hugging Face accounts. Both restored synthetic audio and retrieved an offline edit on the first restart. The later changes in `bcb1ecf` affect pattern review and test coverage. Keep the sign-in service and deployed editor unchanged. Real phones and sustained availability still require checks.
+
+See `docs/platform/instrument-sync-checkpoint.md` in the app checkout. Additional native checks covered OpenStudio synth, piano and drums, Apple's DLSMusicDevice and AUSampler and two ordered Audio Unit filters. The tests used a separate process and the desktop engine on macOS. Other vendors, visible desktop project recall and listening quality are unverified.
+
+### Earlier desktop return and private review
 
 See `docs/platform/roundtrip-checkpoint.md` in the app checkout. In private tests the macOS desktop engine restored 17 settings from AmpliTube 5.12.0 VST3 after each of three browsers exported the project. Keep the collected original and portable ZIP. The plug-in runs on desktop. The test covered one effect through the offline engine. It did not evaluate the desktop window, instrument plug-ins or listening quality.
 
