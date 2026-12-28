@@ -134,3 +134,7 @@ Updated the private [preview guide](studio-preview.md) from website `8c3ba44` fo
 ## 2026-12-28 · Local model exchange
 
 Updated the [maintainer guide](studio-preview.md) on top of `9cbf3ce` for editor `d035a5b` and helper `f6fc145`. Described individual and grouped DeFormer results, permissions, the paired desktop boundary and the real synthetic-input exchange. Checked controls against the private source. The disabled-entry suite passed four tests. No public route, deployment, account, subscription, model file or download metadata changed.
+
+## 2026-12-28 · Private delivery and room limits
+
+Updated the maintainer draft from `f7ac05b` for app helper `eae6311` and private room `3deb212`. Added the private installation reference, same-disk delivery and separate-drive copy guidance and the distinction between the daily report budget and retained case capacity. Four Studio entry checks passed with the public entry disabled. No deployed changes, new service, billing or public guide entry.
