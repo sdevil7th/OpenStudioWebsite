@@ -24,7 +24,7 @@ Use **Private collaboration → Invite a collaborator**. Check a track and expan
 
 With automatic cloud updates enabled, let the local editor check a verified successor on restart. **Open local copy now** cancels that check. Check cloud versions before making changes in the older copy. Two temporary Chromium profiles per service tested the revised sync code in `93638f6` with the approved private Drive and Hugging Face accounts. Both restored synthetic audio and retrieved an offline edit on the first restart. The later changes in `bcb1ecf` affect pattern review and test coverage. Keep the sign-in service and deployed editor unchanged. Real phones and sustained availability still require checks.
 
-See `docs/platform/instrument-sync-checkpoint.md` in the app checkout. Additional native checks covered OpenStudio synth, piano and drums, Apple's DLSMusicDevice and AUSampler and two ordered Audio Unit filters. The tests used a separate process and the desktop engine on macOS. Other vendors, visible desktop project recall and listening quality are unverified.
+See `docs/platform/instrument-sync-checkpoint.md` in the app checkout. Additional native checks covered OpenStudio synth, piano and drums, Apple's DLSMusicDevice and AUSampler and two ordered Audio Unit filters. The tests used a separate process and the older desktop engine in the web/mobile worktree. Current desktop `9d99538` refuses to load Audio Units. Keep a rendered substitute and an original project for a compatible host. Other vendors, visible desktop project recall and listening quality are unverified.
 
 ### Earlier desktop return and private review
 

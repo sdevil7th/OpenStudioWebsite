@@ -185,3 +185,7 @@ Updated the maintainer preview against the application worktree, including the n
 ### 28 December 2026 · Private build 9f36e9b
 
 The desktop build caught a type dependency in the portable sampler. The app worktree separated the project schema from browser storage. Updated the preview revision to match the rebuilt web and Android packages. No change to public pages, editor access or hosting.
+
+### Desktop compatibility note
+
+Clarified the scope of the earlier Apple instrument and filter tests in the maintainer preview. Desktop `9d99538` rejects Audio Unit instantiation. The isolated development host used by those tests predates that change. Preserve a printed track when moving projects. No public website changes.
