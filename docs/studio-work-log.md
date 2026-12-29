@@ -249,3 +249,8 @@ Updated [Studio preview](studio-preview.md) against the private app worktree. Co
 - The matching desktop option creates a separate project and shares the original media. Added phone takes start muted. Keep the regular reference option for listening. Real plug-in loading, device use and sustained sync still require qualification.
 - No public catalog, destination, sign-in, tracking, billing or deployment changes.
 - All four local Studio entry tests passed. These cover the existing website entry points. The editor and APK checks are recorded in the app repository.
+
+### Private transfer recovery through OpenStudio `678350c7`
+
+- Documented the difference between verifying a completed upload and choosing to stop retries for an interrupted one. The latter keeps the original and its named hidden WAV on the Mac when the user opens the phone copy. Remote chunks can still use the user's quota.
+- Staff checked this guide against the private branch. All four website entry tests passed. Final helper and browser checks used local providers and a simulated native bridge respectively. No hosted content or settings changed.

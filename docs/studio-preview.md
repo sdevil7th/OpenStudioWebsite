@@ -1,8 +1,8 @@
 # Studio preview and release kits
 
-**Maintainer draft · 29 December 2026.** The local editor described here is OpenStudio `0a81f45b` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 29 December 2026.** The local editor described here is OpenStudio `678350c7` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
 
-### Private editor changes in `0a81f45b`
+### Private editor changes through `678350c7`
 
 - **Starting a project**. The private Android Quick recorder validates interrupted takes. After a save failure, use **Choose take** to select an older recording explicitly. The new single-take continuation option requires microphone access and a visible Stop notification. Confirm your route, test recovery and keep a local copy. Browser capture can stop on suspension.
 - **Editing on a narrow screen**. Drag the clip grip to a track or drop below the last track for new rows. In **More edits → Alternate takes**, swipe a source lane into the playlist, listen at the handoff and save the draft before leaving. Painting a lane selection and setting a loop are separate actions. A parked project can be resumed from **Switch projects**. Only one workspace writes at a time. With the OpenStudio keyboard profile, use **F6** to reach the clips, the arrow keys to explore them, **Enter** to select and **Shift + Enter** for multi-selection.
@@ -21,6 +21,8 @@ The temporary sign-in PIN belongs to the current connection attempt. Keep its di
 3. Choose **Open cloud project…** and match the private folder or bucket label. Enter the recovery code inside Studio, confirm automatic sync and choose a local folder. For a desktop song, save locally first, then use **Sync this project…** and keep its new recovery code.
 4. Play the reference mix. Mute it before remixing the separate sources. Use the normal desktop tools. Save and leave the app on that project while playback is stopped. After verification, reopen a clean phone project with verified updates enabled or check the most recent version. The new mix is locked stereo. Add overdubs normally.
 5. **Open phone update** creates a separate local desktop copy with a stereo reference for the saved phone mix. If there is a newer local save, confirm which copy will keep syncing. Keep the earlier native project with its plug-in settings. No automatic plug-in or instrument conversion occurs.
+
+**If the desktop upload was interrupted**, choose **Retry queued mix**. The Mac can verify a finished upload even when a phone edit arrived before the confirmation. If a mix is still waiting on a previously synced project, choose **Check for updates**. Opening a phone copy can stop retries for the named mix and move sync to that copy. Confirm only if you want that switch. Your original project and the hidden WAV stay together on the Mac. Uploaded parts can still count against provider storage. If the account has competing versions, review them in Studio on the phone or web.
 
 **To keep an editable desktop arrangement**, choose **Open with desktop tracks** when it appears for a matching collected project. Studio downloads the phone version again, creates a sibling desktop project and moves sync to it. It keeps the local desktop tracks and plug-in state. Added phone tracks start as muted audio. Unmute to remix. Keep the original media in place because both desktop projects depend on it. Original media checks cover file presence and type. They cannot detect changes to an existing recording or confirm that a plug-in will load. If the phone or desktop version changes during review, recheck both before switching.
 
