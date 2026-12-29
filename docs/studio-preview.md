@@ -1,8 +1,18 @@
 # Studio preview and release kits
 
-**Maintainer draft · 29 December 2026.** The local editor described here is OpenStudio `678350c7` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 29 December 2026.** The local editor described here is OpenStudio `ee0873ab` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
 
-### Private editor changes through `678350c7`
+### Private editor changes through `ee0873ab`
+
+- Keep a project archive and a reference mix before changing builds. Older apps may reject newer settings. When desktop sync checks a large incoming project, a newer remote save can send you back to review.
+- If Studio reports **Incomplete recording information**, inspect the saved project first. **Set aside empty take and reopen** preserves the information separately and resumes normal saving only when no audio blocks exist. The native Android Quick recorder has its own WAV recovery.
+- Use **Range → Saved edit ranges → Save In and Out** to name a passage. **Recall as edit selection** leaves loop and punch unchanged. Visual folders in the track manager do not change audio routing. Switching among recent local songs can retain a limited Undo history while the same media is available.
+- **Sidechain ducking** follows a chosen track before its fader, even if the track is muted. Use **Enable live ducking** for a continuous response. In **Effects, pitch & NAM → Rack macro**, capture two compatible settings and adjust their linked controls. Render before applying. Save both endpoints as separate presets to keep them after closing.
+- **Stop and insert played bars** commits the played scene bars. For a shared pad sample, review loop points before replacing its source. Reassign a pad or clear a dialogue approval before cutting a referenced clip. **Start all mapped clips muted** lets you check desktop template routing before playback.
+- Compare the separation input and selected parts without restarting the excerpt. Review the requested and actual times for desktop generation jobs. Picture trim stays local. The two-microphone tool creates muted alternatives for overlapping speakers. Each take still needs approval.
+- In **Discover**, use **Only this release** for separate follow and hide choices when artist names match. In a private room, use an exact @handle to find a member. **My links → Compare links on this device** checks local metadata. No private project reference or listener information is posted by this check. Use matching room and editor builds for showcase changes.
+
+### Earlier private editor changes through `678350c7`
 
 - **Starting a project**. The private Android Quick recorder validates interrupted takes. After a save failure, use **Choose take** to select an older recording explicitly. The new single-take continuation option requires microphone access and a visible Stop notification. Confirm your route, test recovery and keep a local copy. Browser capture can stop on suspension.
 - **Editing on a narrow screen**. Drag the clip grip to a track or drop below the last track for new rows. In **More edits → Alternate takes**, swipe a source lane into the playlist, listen at the handoff and save the draft before leaving. Painting a lane selection and setting a loop are separate actions. A parked project can be resumed from **Switch projects**. Only one workspace writes at a time. With the OpenStudio keyboard profile, use **F6** to reach the clips, the arrow keys to explore them, **Enter** to select and **Shift + Enter** for multi-selection.

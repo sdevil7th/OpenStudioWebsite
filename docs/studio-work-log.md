@@ -254,3 +254,9 @@ Updated [Studio preview](studio-preview.md) against the private app worktree. Co
 
 - Documented the difference between verifying a completed upload and choosing to stop retries for an interrupted one. The latter keeps the original and its named hidden WAV on the Mac when the user opens the phone copy. Remote chunks can still use the user's quota.
 - Staff checked this guide against the private branch. All four website entry tests passed. Final helper and browser checks used local providers and a simulated native bridge respectively. No hosted content or settings changed.
+
+### Private development through OpenStudio `ee0873ab`
+
+- Updated [Studio preview](studio-preview.md) for saved ranges, folders, sidechains, macros, assigned samples, scene recording, desktop returns, empty-take recovery, picture trim and private version comparisons. Added the matching room host requirement for showcase actions.
+- Staff reviewed the private draft. All four local Studio entry tests passed. The source checklist records 58 local baselines, 30 partial workflows, five desktop-only workflows and six deferrals. Local evidence excludes physical devices and fresh account transfers.
+- The site entry remains closed. No change to public guides, addresses, deployments, billing or access.
