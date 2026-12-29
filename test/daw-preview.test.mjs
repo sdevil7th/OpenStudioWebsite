@@ -5,6 +5,7 @@ import { createServer } from "vite";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const vendorScript = read("scripts/vendor-openstudio-ui.mjs");
+const speechSha = read("scripts/vendor-speech-lane.mjs").match(/revision = "([0-9a-f]{40})"/);
 const shaMatch = vendorScript.match(/OPENSTUDIO_SHA = "([0-9a-f]{40})"/);
 
 const walk = (base, prefix = "") =>
@@ -21,6 +22,7 @@ const stagesDir = new URL("stages/", dawDir);
 const HAND_WRITTEN = new Set(["README.md", "nativeBridgeTypes.ts", "parameterWheel.ts", "namCaptureType.ts", "namRackMixerTypes.ts"]);
 
 test("vendor script pins a full OpenStudio commit", () => {
+  assert.ok(speechSha, "speech renderer must pin a 40-char commit");
   assert.ok(shaMatch, "OPENSTUDIO_SHA must be a 40-char commit");
 });
 
@@ -29,7 +31,7 @@ test("every vendored OpenStudio file carries its source header at the pinned com
   assert.ok(files.length >= 8, `expected vendored files, found ${files.length}`);
   for (const name of files) {
     const text = readFileSync(new URL(name, vendorDir), "utf8");
-    assert.match(text.slice(0, 400), new RegExp(`Source: OpenStudio frontend/src/.* @ ${shaMatch[1]}`), name);
+    assert.match(text.slice(0, 400), new RegExp(`Source: OpenStudio frontend/src/.* @ ${name.startsWith("speech/") ? speechSha[1] : shaMatch[1]}`), name);
   }
 });
 

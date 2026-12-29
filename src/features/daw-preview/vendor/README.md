@@ -53,3 +53,11 @@ until the initial load has settled and a timeline is eligible to play. See
 [illustration loading](../../../../docs/illustration-loading.md).
 
 Website integration patches also keep source-flow effects synchronized with their configuration. Eight upstream `!important` declarations remain in `NAMRackHardware.css` to preserve the control geometry; authored site CSS uses none. The no-JavaScript loader override is separately scoped in `index.html`.
+
+## Speech & Voices
+
+Run `node scripts/vendor-speech-lane.mjs` with the desktop repo next to the
+website to refresh the separately pinned speech component. It copies CueLane
+and cueWindow, narrowing LyricCue to the four fields read by the renderer.
+SpeechStage uses them inside the inert StageFrame. The illustrated session
+has synthetic waveform geometry and no access to recordings or voice services.

@@ -220,6 +220,9 @@ test("redesigned navigation, fragments, decorative stages and chunk failures", {
         await ready(page);
         const tabs = page.getByRole("tablist", { name: "Highlights" });
         await tabs.scrollIntoViewIfNeeded();
+        assert.deepEqual(await tabs.getByRole("tab").evaluateAll(nodes => nodes.map(n => n.id)), [
+          "sp-showcase-tab-ai", "sp-showcase-tab-nam", "sp-showcase-tab-pitch", "sp-showcase-tab-voice", "sp-showcase-tab-plugins",
+        ]);
         const first = tabs.getByRole("tab").first();
         await first.focus();
         await page.keyboard.press("ArrowRight");

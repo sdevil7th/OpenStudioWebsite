@@ -183,7 +183,7 @@ const ComparePage = () => {
             </div>
             <p className="sp-body text-[13.5px] text-[var(--sp-dark-body)]">
               Multitrack recording, MIDI and graphical pitch editing, VST3 / CLAP / LV2 / ARA2 hosting, local AI
-              generation, variation, and stem separation, and a NAM guitar rig with pedals, cab, EQ, and effects, all in
+              music generation, stem separation, voice cloning, video dubbing and a NAM guitar rig, all in
               the same project with no paid edition.
             </p>
           </div>

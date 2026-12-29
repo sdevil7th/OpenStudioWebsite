@@ -91,6 +91,10 @@ test("production route payloads and phone actions", { timeout: 90_000 }, async t
       await ready(page);
       const main = page.locator("#sp-main");
       if (route === "docs") {
+        const actions = main.getByRole("link", { name: "Get started", exact: true }).locator("..");
+        assert.deepEqual(await actions.getByRole("link").allTextContents(),
+          ["Get started", "Open an issue", "Docs source on GitHub"]);
+        assert.ok(await main.locator('a[href="/docs/speech-and-dubbing"]').count() > 0);
         const search = main.getByRole("searchbox", { name: "Search guides" });
         await search.fill("does-not-exist");
         await main.getByText("No guides found").waitFor();
@@ -115,6 +119,32 @@ test("production route payloads and phone actions", { timeout: 90_000 }, async t
       await link.click();
       await main.locator(body).waitFor();
       assert.equal(articles.length, 1, "one body, reused on navigation");
+      await page.close();
+    });
+    await t.test("blog cards use one named link across the cover, copy and Read label", async () => {
+      const page = await browser.newPage({ ...devices["Pixel 5"], reducedMotion: "reduce" });
+      await page.route("https://**/*", route => route.abort());
+      await page.addInitScript(() => {
+        localStorage.setItem("openstudio.analytics-consent.v1", JSON.stringify({ choice: "rejected", time: Date.now() }));
+      });
+      const cards = page.locator("#sp-main .sp-card");
+      for (const [index, target] of [[0, "img"], [1, "p"], [2, "h2"], [1, ".sp-link"], [0, "keyboard"]]) {
+        await page.goto(base + "blog/");
+        await ready(page);
+        assert.ok(await cards.count() >= 3);
+        assert.ok(await cards.evaluateAll(items => items.every(card =>
+          card.matches('a[href^="/blog/"]') && !card.querySelector("a, button") &&
+          card.getAttribute("aria-labelledby") === card.querySelector("h2")?.id
+        )));
+        const card = cards.nth(index);
+        const href = await card.getAttribute("href");
+        const title = await card.locator("h2").innerText();
+        if (target === "keyboard") await card.press("Enter");
+        else await card.locator(target).tap();
+        await page.waitForURL(url => url.pathname === href, { timeout: 5000 });
+        await page.locator(".sp-article").waitFor({ timeout: 5000 });
+        assert.equal(await page.locator("#sp-main h1").innerText(), title);
+      }
       await page.close();
     });
   } finally {

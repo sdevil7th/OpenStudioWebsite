@@ -46,7 +46,7 @@ export const getHomeJsonLd = () => ({
       "@type": "SoftwareApplication",
       "@id": `${SITE_URL}/#application`,
       name: SITE_NAME,
-      description: "Free, open-source digital audio workstation for recording, editing, mixing and music production.",
+      description: "Free, open-source digital audio workstation for recording, mixing, music production, voice cloning and video dubbing.",
       applicationCategory: "MultimediaApplication",
       operatingSystem: "Windows, macOS, Linux",
       url: absolute("/download"),

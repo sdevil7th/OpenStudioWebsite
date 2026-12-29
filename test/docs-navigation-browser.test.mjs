@@ -73,7 +73,13 @@ test("documentation navigation follows the reader without moving the article or 
 
     await page.setViewportSize({ width: 390, height: 844 });
     await visit("/docs/keyboard-shortcuts#input-profiles");
-    await page.waitForFunction(() => Math.abs(document.getElementById("input-profiles").getBoundingClientRect().top - 84) < 2);
+    // Revisiting this hash keeps the same document. The browser can align the
+    // heading before the media query closes the desktop sidebar groups.
+    await page.waitForFunction(() => {
+      const groups = document.querySelectorAll(".sp-docs-sidebar details");
+      return groups.length === 2 && Array.from(groups).every(group => !group.open) &&
+        Math.abs(document.getElementById("input-profiles").getBoundingClientRect().top - 84) < 2;
+    }, undefined, { timeout: 5000 });
     assert.equal(await page.locator(".sp-docs-sidebar details[open]").count(), 0);
     await page.setViewportSize({ width: 1040, height: 540 });
     await visit("/docs/keyboard-shortcuts#input-profiles");

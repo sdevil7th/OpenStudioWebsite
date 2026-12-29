@@ -2,7 +2,7 @@ import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { AudioWaveform, Cpu, File, Map, Mic, Music, Plug, Scale, SlidersHorizontal, Terminal, Zap } from "lucide-react";
 import PageSeo from "@/components/PageSeo";
 import { REPO, SHOTS } from "@/data/siteContent";
-import { SITE_PATHS, docPath } from "@/constants/routes";
+import { SITE_PATHS, blogPostPath, docPath } from "@/constants/routes";
 import { LiveStage } from "@/features/daw-preview/stage/LiveStage";
 import ArrangementStage from "@/features/daw-preview/stages/ArrangementStage";
 import MixerStage from "@/features/daw-preview/stages/MixerStage";
@@ -86,20 +86,40 @@ const FEATURE_CARDS = [
 
 const SPOTLIGHTS = [
   {
+    id: "ai-tools",
     icon: Cpu,
     eyebrow: "Optional · Local",
     title: "AI Tools",
-    copy: "Six-stem separation, plus generation, variation, and continuation from a prompt. It runs on your machine after a guided setup, or you simply never install it.",
+    copy: "Separate instruments with BS-RoFormer SW or DeFormer. Turn lyrics into a song with YuE2. Check the requirements and license for each model in AI Tools Setup.",
     linkLabel: "How the AI tools work",
     to: SITE_PATHS.ai,
   },
   {
+    id: "nam-rack",
     icon: Zap,
     eyebrow: "Built in · No paid tier",
     title: "NAM Rack",
     copy: "A full Neural Amp Modeler rig in the base app: captures, a native pedalboard, cabinet IRs, EQ, effects, a tuner, and presets. There is no add-on and no paid tier.",
     linkLabel: "Explore the NAM Rack",
     to: SITE_PATHS.namRack,
+  },
+  {
+    id: "speech-and-dubbing",
+    icon: Mic,
+    eyebrow: "Speech & Voices",
+    title: "Voice cloning & dubbing",
+    copy: "Choose a sentence you recorded and use it to narrate a video. Rewrite a line, compare readings and add a voice track for each language.",
+    linkLabel: "Use your own voice",
+    to: docPath("speech-and-dubbing"),
+  },
+  {
+    id: "video",
+    icon: File,
+    eyebrow: "Video & Export",
+    title: "Video & subtitles",
+    copy: "Edit a screen recording alongside its sound. Match each instruction to a click and send the viewer a video with the right voice and subtitles.",
+    linkLabel: "How we made the OpenStudio demo",
+    to: blogPostPath("making-our-demo-in-openstudio"),
   },
 ];
 
@@ -109,17 +129,17 @@ const FeaturesPage = () => {
   return (
     <>
       <PageSeo
-        description="Every feature in OpenStudio: multitrack recording, piano roll and instruments, a full mixer, VST3/CLAP/LV2 hosting, pitch editing, Lua scripting, export, local AI tools, and the NAM Rack."
+        description="Explore OpenStudio recording, MIDI, mixing, plugins, NAM Rack, voice cloning, video dubbing, subtitles and local music generation."
         path={SITE_PATHS.features}
-        title="Features: Recording, MIDI, Mixing & Plugins | OpenStudio"
+        title="Features: Recording, Mixing, Voice Cloning & Dubbing | OpenStudio"
       />
 
       <div className="sp-container pt-[64px]" data-sp-reveal="hero">
-        <Eyebrow icon={Map}>What ships in the base app</Eyebrow>
+        <Eyebrow icon={Map}>OpenStudio 0.1.10</Eyebrow>
         <h1 className="sp-h1">Every feature in OpenStudio.</h1>
         <p className="sp-lede max-w-[680px]">
-          The map of what you get for free on Windows, macOS, and Linux. Each area links to the guide that walks through
-          it, and the full inventory, including what is still partial, is public in the repository.
+          Record music, turn a mic take into narration and export video with your mix on Windows, macOS and Linux.
+          Speech and music models are optional downloads with their own hardware and license requirements.
         </p>
         <ArrowLink href={REPO.implementedFeatures}>The complete feature inventory on GitHub</ArrowLink>
       </div>
@@ -161,7 +181,7 @@ const FeaturesPage = () => {
           {SPOTLIGHTS.map((spotlight) => (
             <div
               key={spotlight.title}
-              id={spotlight.title === "NAM Rack" ? "nam-rack" : "ai-tools"}
+              id={spotlight.id}
               className="sp-card sp-card--dark p-[30px_32px]"
             >
               <Eyebrow icon={spotlight.icon} tone="teal">

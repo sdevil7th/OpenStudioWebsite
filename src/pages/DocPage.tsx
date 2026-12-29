@@ -125,7 +125,7 @@ const DocArticle = ({ doc }: { doc: DocMeta }) => {
               {content ? <span className="sp-mono">Last updated {formatDate(content.updated)}</span> : null}
               {content ? (
                 <span className="sp-mono">
-                  {content.appReference.channel === "release"
+                  {content.appReference.channel !== "development"
                     ? `Applies to v${content.appReference.version}`
                     : "Development build reference"}
                 </span>

@@ -70,6 +70,13 @@ test("phone illustrations animate at every size and pause outside the viewport",
           await page.waitForFunction(({ selector, paused }) => document.querySelector(selector)?.textContent !== paused,
             { selector: clockSelector, paused }, { timeout: 3000 });
 
+          const voiceTab = page.getByRole("tab", { name: "Voice cloning & dubbing" });
+          await voiceTab.click();
+          const speech = page.locator('.sp-showcase [data-stage="speech"]');
+          await expectPlayback(page, speech.locator(".daw-session__stage"));
+          await speech.locator(".scene-lane .current").waitFor({ timeout: 10000 });
+          await speech.getByText("On timeline", { exact: true }).waitFor({ timeout: 8500 });
+          assert.equal(await speech.locator('[data-lane="Hindi"] svg').count() > 0, true);
           await page.getByRole("tab", { name: "NAM Rack" }).click();
           await expectPlayback(page, page.locator('[data-stage="nam-chain"] .daw-session__stage'));
           await page.getByRole("tab", { name: "Local AI" }).click();

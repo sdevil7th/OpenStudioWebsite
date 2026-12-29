@@ -40,7 +40,7 @@ const DocsPage = () => {
   return (
     <>
       <PageSeo
-        description="Setup guides, workflow walkthroughs, keyboard shortcuts, scripting reference, and troubleshooting for OpenStudio."
+        description="Learn how to record, mix, clone a voice and dub a video in OpenStudio. Find setup help, keyboard shortcuts and troubleshooting steps."
         path={SITE_PATHS.docs}
         title="Documentation | OpenStudio"
       />
@@ -48,8 +48,8 @@ const DocsPage = () => {
       <div className="sp-container pt-[64px]" data-sp-reveal="hero">
         <h1 className="sp-h1">Documentation.</h1>
         <p className="sp-lede max-w-[640px]">
-          Everything from installing to scripting, written from the user manual in the repository. If something is
-          missing or wrong, open an issue or edit the source on GitHub.
+          Get started with OpenStudio 0.1.10 on Windows, macOS or Linux. Find step-by-step guides,
+          keyboard shortcuts and help with common problems.
         </p>
         {phone && (
           <label className="flex items-center gap-3 px-4 py-[15px] mb-5 bg-white border border-[#d9d7ff] rounded-xl text-[#536184] focus-within:ring-2 focus-within:ring-[var(--sp-accent)]">
@@ -66,7 +66,7 @@ const DocsPage = () => {
         )}
         <div className={searching ? "hidden" : "flex items-center gap-[14px] flex-wrap"}>
           <Cta icon={ChevronRight} to={docPath("getting-started")}>
-            Start with Getting started
+            Get started
           </Cta>
           <Cta href={REPO.newIssue} icon={Bug} variant="outline">
             Open an issue
@@ -87,8 +87,8 @@ const DocsPage = () => {
               </Eyebrow>
               <h2 className="sp-h2 text-[26px] mb-[10px]">The blog goes further than these guides.</h2>
               <p className="sp-body text-[14px] text-[var(--sp-dark-body)] mb-[16px]">
-                Long-form write-ups on how the NAM Rack, the MIDI editor, ARA2 hosting, and the AI runtime were built,
-                and how to get the most out of them.
+                See how we made a screen recording speak three languages. Explore the recording tools, the NAM Rack
+                and the MIDI editor through the projects that shaped them.
               </p>
               <ArrowLink to={SITE_PATHS.blog} tone="teal">
                 All posts

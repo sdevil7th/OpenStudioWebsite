@@ -23,6 +23,7 @@ export type StageSelection = (
 ) & { component: ComponentType<StageProps> };
 
 export type StageId =
+  | "speech"
   | "arrangement"
   | "mixer"
   | "piano-roll"
