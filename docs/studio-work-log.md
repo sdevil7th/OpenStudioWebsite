@@ -236,3 +236,9 @@ Updated [Studio preview](studio-preview.md) against the private app worktree. Co
 
 - Updated [the private draft](studio-preview.md) for sign-in and recovery, icon-only practice, ruler selection, range rendering, channel controls and the limited join operations. Kept the live pilot separate.
 - Checked the website entry and public metadata on the existing branch. No public guide, deployed editor, authentication permissions, paid plan, domain or distribution changes.
+
+## 29 December 2026 · Private editor guide for 61b8eec
+
+- Continued from website `cb7320d` on `codex/web-mobile-platform`. Updated the [maintainer draft](studio-preview.md) for OpenStudio `61b8eec`. It explains independent edit and transport bounds, short exports, reviewed razor edits, whole clips, moving and pasting to chosen tracks, managing channels, audio joins, batch import and recovery.
+- Added comparison and storage-limit guidance, Android Quick recorder handoff, and the differences between checked backups and older editable ZIPs. The checked format is unencrypted, requires a current Studio reader and preserves strict desktop-link recovery rules.
+- Entry tests cover local website contracts. The app repository records separate browser, host and emulator evidence. The production editor, website routes, public guides, policy, billing, DNS and sign-in service are unchanged.
