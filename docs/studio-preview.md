@@ -1,8 +1,22 @@
 # Studio preview and release kits
 
-**Maintainer draft · 29 December 2026.** The local editor described here is OpenStudio `343ea14` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 29 December 2026.** The local editor described here is OpenStudio `e9bb073` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
 
-### Finish a phone project on desktop · 343ea14
+### Connect the private Mac Debug app · e9bb073
+
+1. Connect the existing song in the Android or authorized web client. Keep the recovery code outside the project. Wait for **Synced** and keep an editable copy of your arrangement.
+2. In **File → Project Manager / Media Pool… → Cloud sync**, choose Google Drive or Hugging Face and **Connect**. Enter the displayed PIN only at the OpenStudio sign-in page. Approve the same account. In the app choose **Check sign-in**.
+3. Choose **Open cloud project…** and match the private folder or bucket label. Enter the recovery code inside Studio, confirm automatic sync and choose a local folder. For a desktop song, save locally first, then use **Sync this project…** and keep its new recovery code.
+4. Play the reference mix. Mute it before remixing the separate sources. Use the normal desktop tools. Save and leave the app on that project while playback is stopped. After verification, reopen a clean phone project with verified updates enabled or check the most recent version. The new mix is locked stereo. Add overdubs normally.
+5. **Open phone update** creates a separate local desktop copy. If there is a newer local save, confirm which copy will keep syncing. Keep the earlier native project with its plug-in settings. No automatic plug-in or instrument conversion occurs.
+
+The direct desktop path is in private development only. Keep your local originals. Stereo transfers include supported timing and at most three seconds of tail within a 30-minute limit. Automatic transfer depends on free storage, consent and a running client. The public website and hosted editor have not changed.
+
+### On the phone · e9bb073
+
+Use **Recording setup** beside Record to check channels, delay and available time. The metronome and **Click** remain adjacent. **Focus arrangement** gives the tracks more space. **Track mixer** reveals track controls, while **Mixer and recording settings** opens the inspector. Open Instruments to see the stored notes. Newly inserted block chords use the desktop key duration. You can change a shortened note to a whole number of steps.
+
+### Manual transfer from phone to desktop · 343ea14
 
 1. Connect the phone project to your private Drive or Hugging Face storage. Keep its recovery code. Wait for **Synced** before changing devices.
 2. In Studio web on the computer, use the same account and recovery code to open the existing song. Choose **Export → Desktop mix + tracks · ZIP**. Extract the entire ZIP and open **OpenStudio-reference.osproj** in OpenStudio desktop.

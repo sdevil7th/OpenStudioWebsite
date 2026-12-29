@@ -226,3 +226,8 @@ Updated [Studio preview](studio-preview.md) against the private app worktree. Co
 - App QA exercised private Google Drive restore with an offline edit and private Hugging Face return through the native JUCE probe on a synthetic fixture. Android retained both channels after the final upgrade. Live provider work used intermediate builds. No claim of Apple testing, universal model suitability, desktop GUI sign-in or sound quality.
 - No website code, public navigation, application feed, DNS, provider configuration or hosting changed. Keep the private guide out of the public build.
 - Validation passed all four tests in `test/studio-entry.test.mjs`, including built website separation and byte-for-byte public appcast and manifest checks.
+
+## 29 December 2026 · Private Mac, phone and tablet preview · e9bb073
+
+- Checked the private Mac Debug route in the app source, including recovery, the Save trigger and the separate desktop copy for phone overdubs. Retained manual transfer instructions. Added compact controls, mixer and note navigation to the unlisted guide.
+- The app's private authorization Worker and gateway were updated with approval. This website remains unchanged outside drafts. The approved providers, private audience and scopes are unchanged. No release, website publish, DNS or billing operation. No claim of a live desktop account transfer or physical Apple testing.
