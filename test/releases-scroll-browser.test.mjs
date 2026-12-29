@@ -99,6 +99,39 @@ test("release scrolling reveals every card and keeps the desktop version rail us
       }
     });
 
+    await t.test("a late release target cannot override a newer fragment", async () => {
+      const page = await browser.newPage({ viewport: { width: 1440, height: 540 }, reducedMotion: "reduce" });
+      try {
+        await page.route("https://**/*", route => route.abort());
+        const tag = desktop[1].tagName;
+        await page.goto(server.resolvedUrls.local[0] + "releases#" + tag, { waitUntil: "domcontentloaded" });
+        await page.waitForFunction(() => window.__openstudioAppReady && window.__openstudioIntroHidden);
+        await page.evaluate(() => document.fonts.ready);
+        await page.waitForFunction(id => Math.abs(document.getElementById(id).getBoundingClientRect().top - 84) < 2,
+          tag, { timeout: 4000 });
+        await checkHighlightedVersion(page, tag);
+
+        // Leave the old effect waiting for a target, then update the URL and
+        // deliver that target in the same task, before React can clean up.
+        await page.evaluate(() => { location.hash = "pending-release"; });
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        await page.evaluate(id => {
+          history.replaceState(history.state, "", "#" + id);
+          const target = document.createElement("div");
+          target.id = "pending-release";
+          target.textContent = "Late release";
+          document.getElementById("sp-main").append(target);
+        }, tag);
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
+        assert.equal(new URL(page.url()).hash, "#" + tag);
+        await page.waitForFunction(id => Math.abs(document.getElementById(id).getBoundingClientRect().top - 84) < 2,
+          tag, { timeout: 4000 });
+        await checkHighlightedVersion(page, tag);
+      } finally {
+        await page.close();
+      }
+    });
+
     for (const { width, height, motion } of [
       { width: 390, height: 844 }, { width: 768, height: 1000 },
       { width: 900, height: 900 }, { width: 901, height: 900 },
