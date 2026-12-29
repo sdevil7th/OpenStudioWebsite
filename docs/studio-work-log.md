@@ -286,3 +286,9 @@ Updated [Studio preview](studio-preview.md) against the private app worktree. Co
 
 - Updated the maintainer guide for workspace navigation, Android Back, input checks, desktop Automation Safe review, returning spoken lines, picture handoff and protected stem progress.
 - Clarified the desktop storage pause, matched room totals and limited withdrawal allowance. No public listing, authorization, hosting, release or DNS change.
+
+## 2026-12-30 · Private editor source `2b0bd123`
+
+- Website base `5ee265f`. Updated the maintainer draft for account pauses, recording routes, MIDI originals and articulation maps, muted dialogue return, local jobs, separation recovery and delivery.
+- The guide records remaining field checks. Public pages, the deployed private pilot, account permissions and billing were left alone.
+- Staff checked the private draft against the editor labels. Included the supported range and languages for word drafts. All four private entry tests passed.

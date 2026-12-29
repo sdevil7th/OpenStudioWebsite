@@ -1,6 +1,19 @@
 # Studio preview and release kits
 
-**Maintainer draft · 29 December 2026.** The local editor described here is OpenStudio `a3e339b1` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 30 December 2026.** The local editor described here is OpenStudio `2b0bd123` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+
+### Private editor changes through `2b0bd123`
+
+The 21 workflows reviewed in this pass still have field checks. The phone builds need real hardware testing and the storage tests used offline fixtures. No sign-in, publishing, billing or production site settings changed.
+
+- **Resume a transfer.** If your provider asks Studio to wait, leave the current operation open. Repeated manual checks and cleanup respect the provider pause. Drive history management depends on the chosen policy. Hugging Face keeps its history.
+- **Record another layer.** Confirm the actual input before choosing **Keep layer assignments**. Recheck monitoring and calibration when a connection changes. Review a supported desktop pitch preset before using it on a live input. Compare dry audio and the printed result separately.
+- **Keep the original MIDI.** In **Instruments & drums → MIDI**, check the file's event counts. **Keep original MIDI…** offers up to four local, unencrypted originals of at most 1 MiB each. They include device messages and private text. Retrieve them from **Original MIDI files on device…**. Back up the source separately. A normal export contains the supported edits.
+- **Use an articulation map.** In **Keyswitch MIDI export**, assign a keyswitch, controller or program change on a pitched pattern without MPE. Check channel 1 and the receiving instrument first. Save the definitions and note assignments separately. Explicit export adds the commands to the MIDI file. **Locate by MIDI timecode** locates once from a forward signal. Continuous sync uses MIDI clock.
+- **Return a spoken line.** In **Lyrics & captions**, compare the approved dry take with the backing. For **Return desktop dialogue**, choose the original ZIP and the matching desktop project to review new timing and take choices. The source audio comes from the ZIP. Selected recordings can include audio outside a later trim. Confirm credits and listen to the muted imports before approval. Import new recordings separately. Manual word drafts stay on the device and cover approved English, Spanish or German passages of 0.5 to 20 seconds.
+- **Work with a local engine.** Use **Session options → Desktop render jobs** on the requesting device. Keep the job code separate. On the private Mac Debug build, use **File → Project Manager / Media Pool… → Local jobs**. Select the encrypted request, review it and render to a local folder that supports hard links. You need an installed engine. Real music generation remains unverified.
+- **Resume a separation.** For eligible BS-RoFormer and DeFormer runs, **Keep completed windows after reload** uses one local slot up to 256 MiB. The slot stores unencrypted audio and source details. It can be evicted. Select the same source and model and review permissions when resuming. Observe the model's usage terms.
+- **Check delivery.** Preview cuts in a linked video before exporting a picture handoff. Send the original separately. Keep a rendered reference for desktop plug-ins. An encoder handoff includes a WAV and local conversion instructions.
 
 ### Private editor changes through `a3e339b1`
 
