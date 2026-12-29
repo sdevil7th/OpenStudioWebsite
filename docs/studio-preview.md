@@ -1,8 +1,10 @@
 # Studio preview and release kits
 
-**Maintainer draft · 29 December 2026.** The local editor described here is OpenStudio `e9bb073` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 29 December 2026.** The local editor described here is OpenStudio `5390e27` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
 
-### Connect the private Mac Debug app · e9bb073
+### Connect the private Mac Debug app · 5390e27
+
+The temporary sign-in PIN belongs to the current connection attempt. Keep its dialog visible while approving the request. The project recovery code is a different secret. If another device has a newer edit, preserve both copies and compare before changing the synced version. Save locally when offline. Verify the provider status before leaving the project.
 
 1. Connect the existing song in the Android or authorized web client. Keep the recovery code outside the project. Wait for **Synced** and keep an editable copy of your arrangement.
 2. In **File → Project Manager / Media Pool… → Cloud sync**, choose Google Drive or Hugging Face and **Connect**. Enter the displayed PIN only at the OpenStudio sign-in page. Approve the same account. In the app choose **Check sign-in**.
@@ -12,9 +14,14 @@
 
 The direct desktop path is in private development only. Keep your local originals. Stereo transfers include supported timing and at most three seconds of tail within a 30-minute limit. Automatic transfer depends on free storage, consent and a running client. The public website and hosted editor have not changed.
 
-### On the phone · e9bb073
+### On the phone · 5390e27
 
-Use **Recording setup** beside Record to check channels, delay and available time. The metronome and **Click** remain adjacent. **Focus arrangement** gives the tracks more space. **Track mixer** reveals track controls, while **Mixer and recording settings** opens the inspector. Open Instruments to see the stored notes. Newly inserted block chords use the desktop key duration. You can change a shortened note to a whole number of steps.
+- **Loop from the ruler**. With audio in the project, hold the time ruler still for about 0.4 seconds until it highlights, then drag in either direction. Release to set a loop. Drag either edge to adjust. You can also choose **Range → Select on timeline**, or Shift-drag with a mouse. A quick tap seeks.
+- **Render just the selection**. Use **Render** in the range bar. Check the selected bounds and choose the mix or stems. For precise bounds open **Range**, set In and Out, then choose **Render range**. Loops and punch need at least 250 ms. Exact renders can be shorter. Clear the range to restore the whole-project view and the clip actions on short screens.
+- **Track effects**. Use **FX** on a track header to open that channel’s width, saturation, blend, bypass and sends. This preserves your selected clip. Use the clip processor for a printed rack. Full desktop insert chains and input FX are separate development work.
+- **Join**. Select the left half of a compatible split and choose **More edits → Join split to right**. For two to eight adjacent, whole MIDI patterns on one track choose **More edits → Join selected MIDI clips**. Use matching tempo, sound and groove with a combined length of 2, 4 or 8 bars. The editor explains incompatible combinations. The current audio is kept until you edit the joined notes. General audio glue remains open.
+
+Use **Recording setup** beside Record to check channels, delay and available time. The yellow practice triangle sits beside the metronome. The green triangle starts the song. **Focus arrangement** gives the tracks more space. **Track mixer** reveals track controls, while **Mixer and recording settings** opens the inspector. Open Instruments to see the stored notes. Newly inserted block chords use the desktop key duration. You can change a shortened note to a whole number of steps.
 
 ### Manual transfer from phone to desktop · 343ea14
 
@@ -53,7 +60,7 @@ Keep the default conservative during the pilot. Song accuracy, physical-device p
 
 ### Recording and sharing · 462e64e
 
-**Quick practice** works before the first take. In the bottom transport, tap **▶ Click** beside the metronome. The same button stops practice. The metronome icon switches the monitor click during song playback. The gear opens sound, accent, count-in and practice settings. The click enters an export only if printed to its own audible track.
+**Quick practice** works before the first take. In the bottom transport, tap the yellow triangle beside the metronome. The same button stops practice. The metronome icon switches the monitor click during song playback. The gear opens sound, accent, count-in and practice settings. The click enters an export only if printed to its own audible track.
 
 **Create & recent versions** opens a picker on an empty timeline. Use **Add track** after the first take. Choose an input, import a file or browse instruments. **Project Settings** saves a major or minor key for new pitch edits and an optional count-in. A narrow recording lane follows the cursor and draws saved audio blocks. Check the saved take for final placement. Use headphones and measure delay again after changing devices or audio safe mode.
 
@@ -85,7 +92,7 @@ Use **Session options** on phones and tablets. **Tuner** has a dry microphone me
 
 In **Input monitoring & latency**, choose **Arm for next take**. Assign each channel to a new or existing track. **Layer** plays both performances. **Replace** mutes the overlap on the original and keeps the source files. Undo reverses the take. **Track properties → Record-safe** protects a track in the editable project. Assignments are temporary and cannot be restored by opening a project. After an interruption, check for separate recovered tracks.
 
-Drag a loop edge to resize, use Shift-drag for a new loop or enter exact limits in **Loop and punch**. While recording over an arrangement, the view holds the loop edge under your pointer until release. Changes apply to subsequent playback. An active punch stays locked.
+Drag a loop edge to resize, use Shift-drag for a new loop or enter exact limits in **Range**. While recording over an arrangement, the view holds the loop edge under your pointer until release. Changes apply to subsequent playback. An active punch stays locked.
 
 **Project templates** keep the complete local sources. A template copy starts with sync off and its own project identity. **More edits** includes lossless joining of compatible slices and repeated selections. **Sample pads** plays a row of up to four assigned clips and inserts it as separate tracks. **Chord track** and **Beat library** produce editable instrument notes. **Balance tracks** offers fader reductions for review and undo.
 
@@ -175,7 +182,7 @@ The earlier app guide is `docs/platform/instruments-and-routing.md` in OpenStudi
 
 The app-side guide is `docs/platform/advanced-editing.md` in OpenStudio. These are checks for the private web bundle and Android test package. The preview does not require a public profile.
 
-- In **Loop and punch → Edit time selection**, check **Razor edit by track** and mute a short range on one row. Undo, redo and reopen. Export a **Desktop arrangement** and verify that the muted middle stays muted. A compatibility file extracted from an editable web ZIP has fewer controls and can play muted clips.
+- In **Range → Edit time selection**, check **Razor edit by track** and mute a short range on one row. Undo, redo and reopen. Export a **Desktop arrangement** and verify that the muted middle stays muted. A compatibility file extracted from an editable web ZIP has fewer controls and can play muted clips.
 - Select two overlapping takes. In **Clip properties**, choose the partner and fade shapes. Under **Audio edit → Time stretch and warp**, change an anchor and compare the source and result. For several phrases use **Alternate takes → New comp playlist** and audition each selection. Keep the original recordings.
 - **Detect tempo** compares a recording with a click. Try the alternatives and apply the preferred tempo. Add a tempo change in **Tempo map**. Check MIDI import and export with a 7/8 song that changes speed. A populated workspace keeps its own clock.
 - In **Mixer and recording settings**, check a group send, channel FX bypass and the master meters. Try **Latch** and end the pass before leaving the channel. Undo once. Render a 44.1 kHz WAV, reopen the project and verify the editor still uses its 48 kHz clock.
@@ -191,7 +198,7 @@ The app-side guide is `docs/platform/advanced-editing.md` in OpenStudio. These a
 
 - On slow storage the editor shows the current startup step. Keep local site data intact if a reload is needed. Verify that a cached editor still opens offline and that a cache error can recover an available application script while online.
 - From **Session options**, open **Project Settings**, set the time signature and save notes. **Undo History** lets you revisit edits in this window. **Grid settings** keeps track height, snap, ruler, division and playhead following on the device. Clear notes before sharing a ZIP with an older portable reader.
-- Choose **Loop and punch → Edit time selection** to split, copy, cut, clear, insert silence or close a gap across editable takes. Check fades and markers after reopening. A locked desktop reference prevents changes that move project time.
+- Choose **Range → Edit time selection** to split, copy, cut, clear, insert silence or close a gap across editable takes. Check fades and markers after reopening. A locked desktop reference prevents changes that move project time.
 - In the mixer, swipe across strips and adjust gain or balance automation for the active range. Try selecting notes across different pattern pages, importing sustain and editing their velocity together. The optional short cabinet requires the amp and cabinet to pass the same device speed check. Recording stays dry.
 - For a local collaboration test, exchange an offer and answer privately and compare the displayed codes before accepting a transfer. Keep the decryption code separate. Use an encrypted file if the devices cannot connect. Review each incoming take before insertion.
 - A private split sheet stays on the device. Select the intended draft and check rights, participants and totals before explicitly exporting JSON or CSV. These files can include private notes. No payouts or distribution take place.
@@ -252,7 +259,7 @@ Browser profiles, standalone installations and native apps can have different st
 - **Stereo mix** gives a listener an audio file. Check playback and levels before sharing.
 - **Editable project** keeps source recordings, including audio hidden by trims. Keep this ZIP private unless every source is intended for the recipient.
 - **Return to desktop** is for a collected desktop project and a matching reference mix rendered from time zero. Verify alignment. Keep the reference track locked, add a new take, then select the unchanged collected descriptor when returning. Extract the result into a duplicate of the collection. Confirm that the original desktop tracks and effects remain and that the new take plays once. A mismatch should stop the return.
-- **Range** opens Loop and punch. Check a nonaligned duration, let playback cross the loop end, then punch a new take and undo it. The original track should survive.
+- **Range** opens the loop, punch and rendering controls. Check a nonaligned duration, let playback cross the loop end, then punch a new take and undo it. The original track should survive.
 - **Input monitoring & latency** enables a single headphone take. Leave it off without wired headphones. Live NAM accepts a compatible A1 file only after a local timing check. A wired line loopback is required to measure recording delay. No quality or latency claim is approved.
 - **MIDI** lets a musician import a part, review its step conversion and save a MIDI file. Compatible browsers can request a controller for audition and step input. Test the note count button for copy, transpose and undo.
 - **Export web page** saves a standalone HTML file. Only the approved artist and title are included by default. Extras need separate selection. Test that it opens offline and loads no third-party resources.

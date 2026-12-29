@@ -231,3 +231,8 @@ Updated [Studio preview](studio-preview.md) against the private app worktree. Co
 
 - Checked the private Mac Debug route in the app source, including recovery, the Save trigger and the separate desktop copy for phone overdubs. Retained manual transfer instructions. Added compact controls, mixer and note navigation to the unlisted guide.
 - The app's private authorization Worker and gateway were updated with approval. This website remains unchanged outside drafts. The approved providers, private audience and scopes are unchanged. No release, website publish, DNS or billing operation. No claim of a live desktop account transfer or physical Apple testing.
+
+## 29 December 2026 · Private development guide · 5390e27
+
+- Updated [the private draft](studio-preview.md) for sign-in and recovery, icon-only practice, ruler selection, range rendering, channel controls and the limited join operations. Kept the live pilot separate.
+- Checked the website entry and public metadata on the existing branch. No public guide, deployed editor, authentication permissions, paid plan, domain or distribution changes.
