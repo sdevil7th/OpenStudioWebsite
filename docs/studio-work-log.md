@@ -266,3 +266,9 @@ Updated [Studio preview](studio-preview.md) against the private app worktree. Co
 - Updated the development preview for OpenStudio `58c668ba`. It now covers ripple review, fixed timeline data, saved rack pairs, filtering and auditioning the key track.
 - The app branch includes additional layout checks for touch tablets. These are simulated browser checks. The private deployment, live site, store listings and public entry remain unchanged.
 - Staff reviewed the draft against the app changes. Four local Studio entry tests passed.
+
+## 2026-12-29 · Private guide for OpenStudio `fa3f2a2a`
+
+- Updated [Studio preview](studio-preview.md) from website `0200e911` after reviewing the app's private branch and manual. Described linked mixing and routing, job returns, reversible edits, local release-kit import and device-only controls. Kept the older instructions as history.
+- Checked command names, local reference behavior, the separate reconnect decision, guide links and the four passing Studio entry tests. The app audit counts 63 local, 25 partial, five desktop and six deferred workflows. The hardware and provider limits still apply.
+- Only maintainer documentation changed. The hosted editor, public guides, domain configuration, billing and release metadata are unchanged.

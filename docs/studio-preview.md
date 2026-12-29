@@ -1,8 +1,19 @@
 # Studio preview and release kits
 
-**Maintainer draft · 29 December 2026.** The local editor described here is OpenStudio `58c668ba` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 29 December 2026.** The local editor described here is OpenStudio `fa3f2a2a` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
 
-### Private editor changes through `58c668ba`
+### Private editor changes through `fa3f2a2a`
+
+- **Move a passage to another track.** In **More edits → Clip ripple**, review which clips will move before accepting. Selected clips can change tracks. Following clips keep their tracks. Markers and automation keep their times.
+- **Mix on a second display.** On browsers that allow pop-ups, use **Open mixer in new window**. Keep Studio visible alongside it. Both windows use the same Undo. Choose **Return mixer** to dock the controls again.
+- **Choose a send.** Stop playback and select **Pre-FX** for dry audio, **Pre-fader** to include inserts or **Post-fader** to follow the channel. Set the range and curve for each compatible rack macro target. Include a printed mix when the destination cannot reproduce the routing or plug-ins.
+- **Review hardware before monitoring.** Match **Receiver bend range** when using **Single voice · Expression**. Select the input and confirm your headphones again when changing live amp or cabinet settings. Timing tests can decline a live effect and leave dry recording available.
+- **Take a separation job in stages.** Keep Audio tools open and use **Run first window**, then **Run next window** if offered. Resume to finish. Changing the file, range or outputs discards the in-panel progress. The user supplies authorized weights. Meta DeFormer remains restricted to noncommercial use.
+- **Reuse a desktop return.** Select a shorter passage starting at the same frame to enable **Trim clip to selection end**. Clip properties can restore the full audio. Review an edited translation again before insertion. Align a picture by a source point or frame, then compare dialogue takes against the approved cue.
+- **Restore a release kit** from **Local release versions**. Check the metadata, restore the project ZIP separately and explicitly reconnect the project. A kit does not include the audio or publish anything. My links counts visible links on your own page. Private showcase consent can expire if membership or entry details change.
+- **Recover safely.** If a pending desktop download is damaged, use **Download fresh copy** and review the result. A cancelled share keeps the file ready in the open export panel. Keep an editable project archive and reference mix until you have confirmed the other installation can open the project.
+
+### Earlier private editor changes through `58c668ba`
 
 - Keep a project archive and a reference mix before changing builds. Older apps may reject newer settings. When desktop sync checks a large incoming project, a newer remote save can send you back to review.
 - If Studio reports **Incomplete recording information**, inspect the saved project first. **Set aside empty take and reopen** preserves the information separately and resumes normal saving only when no audio blocks exist. The native Android Quick recorder has its own WAV recovery.
