@@ -277,3 +277,7 @@ Updated [Studio preview](studio-preview.md) against the private app worktree. Co
 
 - Reviewed the app manual and current source from the development branch. Updated [Studio preview](studio-preview.md) for the one-take Android background setting, recovery, overlap controls, input and MIDI changes, separation pause, picture and export fallback, private room ownership and storage safeguards.
 - On the V2309, private APK `107cd2862153…` received the recording check. The final `25bb0e9b` APK received the control and project-integrity checks with microphone and notification permissions off. Staff reviewed the guide and all four local Studio entry tests passed. Physical MIDI, iOS and full-duration sync qualification are still open. The hosted site, public guide catalog, distribution channels and account configuration remain unchanged.
+
+## 2026-12-29 · Desktop compatibility follow-up at `d26363de`
+
+- Updated the private guide for the reviewed Apple Audio Units warning. Desktop branch `0963568e` rejects these plug-ins. The earlier private host's instrument checks cannot guarantee playback on that branch. The guide still describes development only.

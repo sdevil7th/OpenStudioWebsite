@@ -1,8 +1,10 @@
 # Studio preview and release kits
 
-**Maintainer draft · 29 December 2026.** The local editor described here is OpenStudio `25bb0e9b` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 29 December 2026.** The local editor described here is OpenStudio `d26363de` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
 
-### Private editor changes through `25bb0e9b`
+### Private editor changes through `d26363de`
+
+- **Check a desktop transfer.** In **Use desktop plug-ins**, look for an Apple Audio Units warning. A desktop build without AU support cannot run that instrument or effect. Keep a muted backup for instrument notes and a rendered reference mix for comparison on the destination.
 
 - **Record a take on Android.** Open **Quick recorder** from the command palette. Switching apps normally ends a recording and saves the available audio. On supported Android devices, choose **Keep recording this take when locked or in another app** for one dry take. Wait for confirmation before leaving. The next recording starts with the default setting. Reopen Quick to check for recovered takes after an interruption.
 - **Manage overlapping clips.** Use the lane button on a track with overlapping clips. Shift+F10 opens the lane of a focused clip. Check the linked selection count before selecting. You can mute a lane or move lanes to separate tracks. Separate effects processing can change the sound. Undo restores the previous layout.
