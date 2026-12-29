@@ -281,3 +281,8 @@ Updated [Studio preview](studio-preview.md) against the private app worktree. Co
 ## 2026-12-29 · Desktop compatibility follow-up at `d26363de`
 
 - Updated the private guide for the reviewed Apple Audio Units warning. Desktop branch `0963568e` rejects these plug-ins. The earlier private host's instrument checks cannot guarantee playback on that branch. The guide still describes development only.
+
+## 2026-12-29 · Private workflow review at `a3e339b1`
+
+- Updated the maintainer guide for workspace navigation, Android Back, input checks, desktop Automation Safe review, returning spoken lines, picture handoff and protected stem progress.
+- Clarified the desktop storage pause, matched room totals and limited withdrawal allowance. No public listing, authorization, hosting, release or DNS change.
