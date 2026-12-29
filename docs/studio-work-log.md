@@ -242,3 +242,10 @@ Updated [Studio preview](studio-preview.md) against the private app worktree. Co
 - Continued from website `cb7320d` on `codex/web-mobile-platform`. Updated the [maintainer draft](studio-preview.md) for OpenStudio `61b8eec`. It explains independent edit and transport bounds, short exports, reviewed razor edits, whole clips, moving and pasting to chosen tracks, managing channels, audio joins, batch import and recovery.
 - Added comparison and storage-limit guidance, Android Quick recorder handoff, and the differences between checked backups and older editable ZIPs. The checked format is unencrypted, requires a current Studio reader and preserves strict desktop-link recovery rules.
 - Entry tests cover local website contracts. The app repository records separate browser, host and emulator evidence. The production editor, website routes, public guides, policy, billing, DNS and sign-in service are unchanged.
+
+## 29 December 2026 · Private editor guide for 0a81f45b
+
+- From website `c245743a` on `codex/web-mobile-platform`. Updated the maintainer draft for direct sync, skippable startup, two desktop return choices, failed Android takes, clip keyboard focus, arrangement and mixing, dialogue, creator privacy and recovery.
+- The matching desktop option creates a separate project and shares the original media. Added phone takes start muted. Keep the regular reference option for listening. Real plug-in loading, device use and sustained sync still require qualification.
+- No public catalog, destination, sign-in, tracking, billing or deployment changes.
+- All four local Studio entry tests passed. These cover the existing website entry points. The editor and APK checks are recorded in the app repository.
