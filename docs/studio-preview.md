@@ -1,16 +1,22 @@
 # Studio preview and release kits
 
-**Maintainer draft · 29 December 2026.** The local editor described here is OpenStudio `8306e44` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 29 December 2026.** The local editor described here is OpenStudio `6438e6c` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
 
-### First-import tempo and Mix & Master · 8306e44
+### First-import tempo and Mix & Master · 6438e6c
 
-The same private editor runs on web, Android phones and tablets and the installed iPhone or iPad web app. Device testing and listening approval remain open. Both features run locally. They need no storage connection, paid service or desktop companion.
+The same private editor runs on web, Android phones and tablets and the installed iPhone or iPad web app. An Android phone completed a limited private check. Wider device testing and listening approval remain open. Both features run locally. They need no storage connection, paid service or desktop companion.
 
 1. Start an empty project. Import a beat or select several stems together. **Project Settings → First audio import on this device** defaults to **Detect and ask**. Choose **Auto if clear** to accept a strong steady pulse or **Keep project BPM** to skip analysis. Deliberately entering 120 BPM protects that choice.
-2. When more than one pulse fits, use **Review**, choose the rhythm track and **Listen with click**. Choosing 96 or 192 BPM changes the grid without moving the audio. Fractional suggestions are supported. Undo restores the previous tempo separately from the audio import.
+2. When more than one pulse fits, use **Review**, choose the rhythm track and **Listen with click**. Choosing 96 or 192 BPM changes the grid without moving the audio. Fractional suggestions are supported. Undo restores the previous tempo separately from the audio import. The tempo choices follow the selected rhythm track. If there is no clear beat, tap **Tap beat** several times and choose **Use** to commit the displayed estimate.
 3. Open **Mastering** from the mixer or Export. On desktop use **MASTER ▾** or **Mix & Master** in the Command Palette. Nine new styles include Universal, Fire, Clarity, Tape, Spiral, Natural, Cinematic, Spatial and Punch. Hiss is optional. **My presets** stores copies on this device.
-4. **Balance tracks and review** samples eligible audio, offers track roles and small fader changes, and lets users pin channels or opt into pan. A separate vocal track can receive its own gain. Playback of a stereo file does not separate the singer. Use **Apply balance only** to keep an existing master. **Apply to mix** commits both steps together. A changed balance preserves a mixer snapshot when a slot is free.
-5. On web and mobile use **Play loop** and **Original** to compare the same passage. **Prepare master** creates a separate 48 kHz, 24-bit stereo WAV. For the nine new styles the estimated peak ceiling takes priority over the loudness target. Desktop previews the style at actual level, applies balance on confirmation and uses its normal render path.
+4. **Balance tracks and review** samples eligible audio, offers track roles and small fader changes, and lets users pin channels or opt into pan. A separate vocal track can receive its own gain. Playback of a stereo file does not separate the singer. Use **Apply balance only** to keep an existing master. **Apply to mix** commits both steps together. A changed balance preserves a mixer snapshot when a slot is free. Review each track’s **EQ** and **Compression** before applying them. The proposed level stays within 3 dB of the starting point on repeat passes. Changing a previously balanced fader or pan pins that channel on the next review. Use **Applied channel strips** to remove a strip without changing user inserts.
+5. On web and mobile use **Play loop** and **Original** to compare the same passage. **Prepare master** creates a separate 48 kHz, 24-bit stereo WAV. For the nine new styles the estimated peak ceiling takes priority over the loudness target. On desktop, pause transport and use **Play loop** and **Hear original** to compare the draft with the saved mix. The loop runs on the system audio output, which can differ from the DAW device. **Match level** affects comparison only. Desktop keeps its normal render path.
+
+### Recovery and transfer · 6438e6c
+
+The foreground recorder reports the amount of audio saved locally and the last confirmed block. When a take awaits recovery, export an editable backup if needed. Retry recovery before editing or mastering. Check the recovered duration and track count before continuing.
+
+**Desktop arrangement · ZIP** can reopen a supported standalone arrangement on another portable client. Keep a separate editable ZIP for dry sources, processing recipes and mixer snapshots. For a collected project with a monitor print, a timing map outside supported limits prompts before using a separate 120 BPM 4/4 overdub grid. Declining leaves the current project in place. The original timing is retained for return.
 
 Keep the default conservative during the pilot. Song accuracy, physical-device performance, whole-session parity and subjective sound are unqualified. The app checkout records current limits in `docs/platform/editor-delivery.md`.
 

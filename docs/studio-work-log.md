@@ -213,3 +213,9 @@ The owner also deferred Voice Trainer and camera-based Video Mix. The preview co
 Updated the private [preview notes](studio-preview.md) for local OpenStudio `8306e44`. Checked menu names and controls against the shared tempo and finish panels, portable Mastering view and desktop mixer. This documentation change leaves the live editor, public navigation, account settings, DNS, manifests and store links unchanged. No publishing or paid services. Physical-device and listening approval remain outstanding.
 
 **Pass** · All four `node --test test/studio-entry.test.mjs` checks passed against the existing private checkout, including the built site, opt-in behavior and public metadata.
+
+## 29 December 2026 · Private qualification · 6438e6c
+
+Updated [Studio preview](studio-preview.md) against the private app worktree. Covered the tap review, saved and proposed mix comparison, channel EQ and compression, per-channel removal, interrupted takes and arrangement transfer limits. A physical Android checkpoint exercised synthetic imports, saved state and master preparation. Later recovery and narrow-layout changes require separate physical verification. No public guide, installer, metadata, deployment, account, billing or production changes.
+
+**Pass** · Four existing `node --test test/studio-entry.test.mjs` checks passed. This change affects private documentation only.
