@@ -1,8 +1,18 @@
 # Studio preview and release kits
 
-**Maintainer draft · 29 December 2026.** The local editor described here is OpenStudio `fa3f2a2a` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 29 December 2026.** The local editor described here is OpenStudio `25bb0e9b` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
 
-### Private editor changes through `fa3f2a2a`
+### Private editor changes through `25bb0e9b`
+
+- **Record a take on Android.** Open **Quick recorder** from the command palette. Switching apps normally ends a recording and saves the available audio. On supported Android devices, choose **Keep recording this take when locked or in another app** for one dry take. Wait for confirmation before leaving. The next recording starts with the default setting. Reopen Quick to check for recovered takes after an interruption.
+- **Manage overlapping clips.** Use the lane button on a track with overlapping clips. Shift+F10 opens the lane of a focused clip. Check the linked selection count before selecting. You can mute a lane or move lanes to separate tracks. Separate effects processing can change the sound. Undo restores the previous layout.
+- **Check an input change.** Recheck the cable and delay after an input change during calibration. If MIDI thru loses a device, use fresh discovery before reconnecting. A replacement with the same name does not inherit the previous connection.
+- **Pause stem separation.** Choose **Keep outputs** to reduce storage before processing. During a long local job, **Pause after window** completes the current section. Keep the editor visible until the window count appears, then use **Resume**. The final window opens review. Progress stays in memory while this panel is open. Changing the range, file or output selection clears it.
+- **Check exports.** Use **Resync picture** if the video reference drifts. If the browser cannot verify AAC encoding and timing, export the audio as WAV or FLAC.
+- **Review private activity.** In the local room pilot, **Review my entry** finds a showcase entry hidden by a filter. In **My links**, **Compare with a room export** compares historical likes and replies for matching links on this page. The file stays on your device and may include activity since removed. If the file picker hid the room, refresh your links and confirm the comparison within a minute. No visitor or playback tracking is involved.
+- **Storage.** The running editor respects the provider wait even if the clock advances. A changed Drive inventory during cleanup postpones removal. This development check used offline provider simulations.
+
+### Earlier private editor changes through `fa3f2a2a`
 
 - **Move a passage to another track.** In **More edits → Clip ripple**, review which clips will move before accepting. Selected clips can change tracks. Following clips keep their tracks. Markers and automation keep their times.
 - **Mix on a second display.** On browsers that allow pop-ups, use **Open mixer in new window**. Keep Studio visible alongside it. Both windows use the same Undo. Choose **Return mixer** to dock the controls again.

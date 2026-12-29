@@ -272,3 +272,8 @@ Updated [Studio preview](studio-preview.md) against the private app worktree. Co
 - Updated [Studio preview](studio-preview.md) from website `0200e911` after reviewing the app's private branch and manual. Described linked mixing and routing, job returns, reversible edits, local release-kit import and device-only controls. Kept the older instructions as history.
 - Checked command names, local reference behavior, the separate reconnect decision, guide links and the four passing Studio entry tests. The app audit counts 63 local, 25 partial, five desktop and six deferred workflows. The hardware and provider limits still apply.
 - Only maintainer documentation changed. The hosted editor, public guides, domain configuration, billing and release metadata are unchanged.
+
+## 2026-12-29 · Private guide for OpenStudio `25bb0e9b`
+
+- Reviewed the app manual and current source from the development branch. Updated [Studio preview](studio-preview.md) for the one-take Android background setting, recovery, overlap controls, input and MIDI changes, separation pause, picture and export fallback, private room ownership and storage safeguards.
+- On the V2309, private APK `107cd2862153…` received the recording check. The final `25bb0e9b` APK received the control and project-integrity checks with microphone and notification permissions off. Staff reviewed the guide and all four local Studio entry tests passed. Physical MIDI, iOS and full-duration sync qualification are still open. The hosted site, public guide catalog, distribution channels and account configuration remain unchanged.
