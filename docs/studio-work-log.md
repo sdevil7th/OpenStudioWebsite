@@ -260,3 +260,9 @@ Updated [Studio preview](studio-preview.md) against the private app worktree. Co
 - Updated [Studio preview](studio-preview.md) for saved ranges, folders, sidechains, macros, assigned samples, scene recording, desktop returns, empty-take recovery, picture trim and private version comparisons. Added the matching room host requirement for showcase actions.
 - Staff reviewed the private draft. All four local Studio entry tests passed. The source checklist records 58 local baselines, 30 partial workflows, five desktop-only workflows and six deferrals. Local evidence excludes physical devices and fresh account transfers.
 - The site entry remains closed. No change to public guides, addresses, deployments, billing or access.
+
+## 2026-12-29 · Private editor follow-up from 74dc6718
+
+- Updated the development preview for OpenStudio `58c668ba`. It now covers ripple review, fixed timeline data, saved rack pairs, filtering and auditioning the key track.
+- The app branch includes additional layout checks for touch tablets. These are simulated browser checks. The private deployment, live site, store listings and public entry remain unchanged.
+- Staff reviewed the draft against the app changes. Four local Studio entry tests passed.

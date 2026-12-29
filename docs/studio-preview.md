@@ -1,13 +1,15 @@
 # Studio preview and release kits
 
-**Maintainer draft · 29 December 2026.** The local editor described here is OpenStudio `ee0873ab` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 29 December 2026.** The local editor described here is OpenStudio `58c668ba` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
 
-### Private editor changes through `ee0873ab`
+### Private editor changes through `58c668ba`
 
 - Keep a project archive and a reference mix before changing builds. Older apps may reject newer settings. When desktop sync checks a large incoming project, a newer remote save can send you back to review.
 - If Studio reports **Incomplete recording information**, inspect the saved project first. **Set aside empty take and reopen** preserves the information separately and resumes normal saving only when no audio blocks exist. The native Android Quick recorder has its own WAV recovery.
 - Use **Range → Saved edit ranges → Save In and Out** to name a passage. **Recall as edit selection** leaves loop and punch unchanged. Visual folders in the track manager do not change audio routing. Switching among recent local songs can retain a limited Undo history while the same media is available.
-- **Sidechain ducking** follows a chosen track before its fader, even if the track is muted. Use **Enable live ducking** for a continuous response. In **Effects, pitch & NAM → Rack macro**, capture two compatible settings and adjust their linked controls. Render before applying. Save both endpoints as separate presets to keep them after closing.
+- In **More edits → Clip ripple**, choose **Per track** or **All tracks** to review which clips will follow a horizontal move, cut or deletion. Markers and mixer automation stay fixed. Confirm once or cancel. Reopening a project turns this mode off.
+- **Sidechain ducking** follows a chosen track before its fader, even if the track is muted. Use **Low cut on key** and **Listen to key** to check up to three seconds of the filtered detector input. **Enable live ducking** follows later changes to the key. Writing points produces a fixed volume lane.
+- In **Effects, pitch & NAM → Rack macro**, capture two compatible settings and adjust their linked controls. Render before applying. **Saved macro pairs** keeps up to 32 named pairs on this device. **Recall pair at A** returns to the first endpoint. Retain the required original files separately. The pair library stays local.
 - **Stop and insert played bars** commits the played scene bars. For a shared pad sample, review loop points before replacing its source. Reassign a pad or clear a dialogue approval before cutting a referenced clip. **Start all mapped clips muted** lets you check desktop template routing before playback.
 - Compare the separation input and selected parts without restarting the excerpt. Review the requested and actual times for desktop generation jobs. Picture trim stays local. The two-microphone tool creates muted alternatives for overlapping speakers. Each take still needs approval.
 - In **Discover**, use **Only this release** for separate follow and hide choices when artist names match. In a private room, use an exact @handle to find a member. **My links → Compare links on this device** checks local metadata. No private project reference or listener information is posted by this check. Use matching room and editor builds for showcase changes.
