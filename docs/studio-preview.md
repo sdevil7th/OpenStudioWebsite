@@ -1,6 +1,23 @@
 # Studio preview and release kits
 
-**Maintainer draft · 29 December 2026.** The local editor described here is OpenStudio `6438e6c` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 29 December 2026.** The local editor described here is OpenStudio `343ea14` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+
+### Finish a phone project on desktop · 343ea14
+
+1. Connect the phone project to your private Drive or Hugging Face storage. Keep its recovery code. Wait for **Synced** before changing devices.
+2. In Studio web on the computer, use the same account and recovery code to open the existing song. Choose **Export → Desktop mix + tracks · ZIP**. Extract the entire ZIP and open **OpenStudio-reference.osproj** in OpenStudio desktop.
+3. The desktop app plays a stereo copy of your phone mix first. Mute it before unmuting the source tracks. Full desktop tools are available. For a remix, rebuild the signal chain where needed. The audio tracks do not reconstruct instrument settings, plug-ins or automation. Source files can include audio outside trims. Keep this archive private and keep the original editable Studio song.
+4. Save the desktop project and stop playback. Choose **Project Manager / Media Pool… → Prepare for phone…**. In the same linked browser project choose **Export → Bring back desktop mix**. Select **session.osproj** and its matching **StudioMix** WAV from the new folder. Review the replacement carefully. Any phone edits made since export will not merge. The browser saves the old arrangement in Project library on that device.
+5. Wait for **Synced**. Use **Open verified updates on a clean restart** or choose **Sync now** and review **Latest** under **Versions** on the phone. Add takes over the locked stereo mix. Keep the desktop folder for all multitrack edits. A native desktop save alone does not sync.
+
+The return supports a collected descriptor up to 8 MiB and 48 kHz stereo audio up to 30 minutes including up to three seconds of tail. Actual memory and storage limits may be lower. The provider receives the mix and timing through Studio. It does not get the native desktop project through this action. Equal samples in a synthetic transfer do not establish identical playback on every device.
+
+### More private tools · 343ea14
+
+- In Starter Library, **Combine my loops** searches local WAV filenames and uses reviewed timing and key labels to create editable sections. MIDI includes custom drum triggers, chord sequences across tempo changes and velocity ranges for samples.
+- Channel tools support ducking from another channel, parallel effects and attack protection during pitch editing. Live vocal tuning and guitar models have separate eligibility checks. Keep LSTM 1×3 offline.
+- Job history is optional, encrypted and local to this browser. Dialogue approvals and alternatives stay in an editable Studio ZIP. Picture references require relinking. Model terms and hardware requirements still apply.
+- **Artist preview → Credits, rights & splits → Prepare a delivery ZIP** checks a stereo master, square PNG, rights and allocations. The package contains private notes. Nothing is submitted. Private band membership and reply management are available only on the separate local room host. Public sharing and distribution remain off.
 
 ### First-import tempo and Mix & Master · 6438e6c
 

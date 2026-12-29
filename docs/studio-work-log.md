@@ -219,3 +219,10 @@ Updated the private [preview notes](studio-preview.md) for local OpenStudio `830
 Updated [Studio preview](studio-preview.md) against the private app worktree. Covered the tap review, saved and proposed mix comparison, channel EQ and compression, per-channel removal, interrupted takes and arrangement transfer limits. A physical Android checkpoint exercised synthetic imports, saved state and master preparation. Later recovery and narrow-layout changes require separate physical verification. No public guide, installer, metadata, deployment, account, billing or production changes.
 
 **Pass** · Four existing `node --test test/studio-entry.test.mjs` checks passed. This change affects private documentation only.
+
+## 29 December 2026 · Private desktop return · 343ea14
+
+- Updated the unlisted guide for the private web and Android client. It describes the account and recovery steps, desktop reference and muted tracks, explicit stereo return, recovery, manual sync, local loops and delivery kit. Linked accounts stay in Studio. Native desktop Save remains local.
+- App QA exercised private Google Drive restore with an offline edit and private Hugging Face return through the native JUCE probe on a synthetic fixture. Android retained both channels after the final upgrade. Live provider work used intermediate builds. No claim of Apple testing, universal model suitability, desktop GUI sign-in or sound quality.
+- No website code, public navigation, application feed, DNS, provider configuration or hosting changed. Keep the private guide out of the public build.
+- Validation passed all four tests in `test/studio-entry.test.mjs`, including built website separation and byte-for-byte public appcast and manifest checks.
