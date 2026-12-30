@@ -6,7 +6,7 @@ import { REPO } from "@/data/siteContent";
 import { SITE_PATHS, docPath } from "@/constants/routes";
 import { SITE_URL, STUDIO_URL } from "@/constants/site";
 import { abbreviateDigest, formatBytes, formatLongDate } from "@/lib/format";
-import { ArrowLink, Cta, DownloadCta, Eyebrow, GradIcon, StudioCta, WarnCallout } from "@/components/ui/primitives";
+import { ArrowLink, Cta, DownloadCta, Eyebrow, GradIcon, SmartLink, StudioCta, WarnCallout } from "@/components/ui/primitives";
 import { orderPlatforms, PLATFORMS, PLATFORM_ORDER, usePlatform, type PlatformId } from "@/hooks/usePlatform";
 import { useReleaseInfo, type PlatformArtifact } from "@/hooks/useReleaseInfo";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
@@ -18,31 +18,62 @@ interface PlatformCopy {
   steps: ReactNode[];
 }
 
+const installGuide = (section: string) => `${docPath("troubleshooting")}#${section}`;
+
 const PLATFORM_COPY: Record<PlatformId, Omit<PlatformCopy, "icon">> = {
   macos: {
     requires: "macOS 12 or later · Apple silicon & Intel",
     steps: [
-      "Open the DMG, drag OpenStudio and the optional OpenStudio Support app to Applications, then eject the DMG.",
-      "Open OpenStudio from Applications and follow the macOS prompts.",
-      "Check the release notes for the signing and notarization status of your download.",
+      <>
+        <SmartLink className="sp-text-link" href={installGuide("mac-install")}>Verify the download</SmartLink>,
+        then double-click the DMG.
+      </>,
+      <>
+        If Apple can’t verify the DMG, click <strong>Done</strong>. Go to <strong>System Settings → Privacy &amp; Security</strong>.
+        Scroll to <strong>Security</strong>, click <strong>Open Anyway</strong> beside the DMG, then <strong>Open</strong>.
+      </>,
+      <>
+        Inside the DMG, drag <strong>OpenStudio</strong> and the optional <strong>OpenStudio Support</strong> into
+        the same <strong>Applications</strong> folder. Eject the DMG.
+      </>,
+      <>
+        Launch <strong>OpenStudio</strong> from Applications. If Apple can’t verify the app, click <strong>Done</strong>.
+        In <strong>System Settings → Privacy &amp; Security</strong>, click <strong>Open Anyway</strong> beside{" "}
+        <strong>OpenStudio</strong>, then <strong>Open</strong>. Support may need separate approval.
+      </>,
     ],
   },
   windows: {
     requires: "Windows 10 and 11 · x64",
     steps: [
-      "Run the installer. It sets up the WebView2 and VC++ prerequisites.",
       <>
-        If SmartScreen warns, choose <strong>More info</strong> → <strong>Run anyway</strong>.
+        <SmartLink className="sp-text-link" href={installGuide("install-and-launch")}>Verify the download</SmartLink>,
+        then double-click the .exe installer.
       </>,
-      "Launch OpenStudio and pick your audio device.",
+      <>
+        If SmartScreen says <strong>Windows protected your PC</strong>, select <strong>More info</strong>.
+        Choose <strong>Run anyway</strong> only if you trust the verified installer.
+      </>,
+      <>
+        If <strong>Run anyway</strong> is missing, keep security protections on. Use the Microsoft Store or contact your administrator.
+      </>,
+      "Approve the installation when prompted. Follow the setup wizard, then open OpenStudio from the Start menu.",
     ],
   },
   linux: {
     requires: "DEB · x86-64 · Ubuntu 22.04+ (including 24.04) / Ubuntu-based Mint",
     steps: [
-      "Open the .deb with Ubuntu App Center or Software, or Linux Mint’s package installer.",
-      "Install the package, then launch OpenStudio from the application menu.",
-      "Select JACK or ALSA in audio settings.",
+      <>
+        <SmartLink className="sp-text-link" href={installGuide("linux-install")}>Verify the download</SmartLink>,
+        then double-click the .deb file.
+      </>,
+      <>
+        If <strong>Archive Manager</strong> opens, close it without extracting. Right-click the .deb and choose{" "}
+        <strong>Open With</strong>. Select Ubuntu App Center or Software, or Linux Mint’s package installer.
+      </>,
+      <>
+        Click <strong>Install</strong>, authenticate when asked, then launch OpenStudio from the application menu.
+      </>,
     ],
   },
 };
@@ -50,9 +81,9 @@ const PLATFORM_COPY: Record<PlatformId, Omit<PlatformCopy, "icon">> = {
 const APPIMAGE_COPY: Omit<PlatformCopy, "icon"> = {
   requires: "AppImage · x86-64 · compatible Linux host required",
   steps: [
-    "Download the AppImage.",
-    <>Run <code className="sp-code text-[12px]">chmod +x OpenStudio-*.AppImage</code>.</>,
-    "Launch it, and select JACK or ALSA in audio settings.",
+    <SmartLink className="sp-text-link" href={installGuide("linux-install")}>Verify the downloaded AppImage.</SmartLink>,
+    <>Right-click the AppImage. In <strong>Properties → Permissions</strong>, allow it to run as a program.</>,
+    "Close Properties and double-click the AppImage itself.",
   ],
 };
 
@@ -203,7 +234,7 @@ const DownloadPage = () => {
             return (
               <div
                 key={entry.id}
-                className={`p-[24px_24px_26px] ${`sp-card${isDetected ? " sp-platform-card--detected" : ""}`}`}
+                className={`sp-card flex flex-col p-[24px_24px_26px]${isDetected ? " sp-platform-card--detected" : ""}`}
                 id={entry.id}
               >
                 <div className="flex items-center gap-[10px] [font:700_20px/1.2_'Space_Grotesk',_sans-serif] tracking-[-0.02em] mb-[16px]">
@@ -220,25 +251,18 @@ const DownloadPage = () => {
                       <span title={artifact?.sha256 ?? undefined}>{digest}</span>
                     ) : (
                       <a className="sp-text-link" href={checksumsUrl} rel="noreferrer" target="_blank">
-                        checksums.txt on the release
+                        View release checksums
                       </a>
                     )}
                   </Spec>
                 </div>
-                <ol className="m-[0_0_18px] pl-[18px] flex flex-col gap-[8px] [font:400_13px/1.55_'Space_Grotesk',_sans-serif] text-[var(--sp-body)]">
+                <ol className="list-decimal m-0 pl-[18px] flex flex-col gap-[10px] marker:font-semibold marker:text-[var(--sp-accent)] [font:400_13px/1.55_'Space_Grotesk',_sans-serif] text-[var(--sp-body)]">
                   {copy.steps.map((step, index) => (
                     <li key={index}>{step}</li>
                   ))}
                 </ol>
-                <Cta
-                  href={artifactFor(entry.id)?.directUrl ?? entry.href}
-                  icon={Download}
-                  variant={isDetected ? "primary" : "outline"}
-                >
-                  Download for {entry.label}
-                </Cta>
                 {entry.id === "windows" && (
-                  <div className="mt-[16px] text-[12px] text-[var(--sp-body)]">
+                  <div className="mt-3 text-[13px] text-[var(--sp-body)]">
                     <a className="sp-text-link inline-flex min-h-[24px] items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sp-accent)]" href="https://apps.microsoft.com/detail/9N3MQ442VXGW">
                       Get OpenStudio from Microsoft Store
                     </a>
@@ -246,21 +270,31 @@ const DownloadPage = () => {
                   </div>
                 )}
                 {isLinuxDeb && release.linuxAppImage?.directUrl ? (
-                  <div className="mt-[16px] flex flex-col gap-[8px] [font:400_12px/1.55_'Space_Grotesk',_sans-serif] text-[var(--sp-body)]">
+                  <div className="mt-3 flex flex-col gap-1 [font:400_13px/1.55_'Space_Grotesk',_sans-serif] text-[var(--sp-body)]">
                     <a className="sp-text-link inline-flex min-h-[24px] self-start items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sp-accent)]" href={release.linuxAppImage.directUrl} rel="noreferrer">
                       Optional AppImage download
                     </a>
-                    <p className="m-0">For compatible hosts; requires executable permission and host GTK/WebKit and FFmpeg libraries. Use the .deb on Ubuntu and Linux Mint.</p>
+                    <p className="m-0">In Properties → Permissions, allow the AppImage to run as a program, then double-click it. Use the .deb on Ubuntu and Linux Mint.</p>
                   </div>
                 ) : null}
                 {entry.id === "linux" && release?.linuxSupportBundleUrl && (
-                  <div className="mt-[16px] text-[12px] text-[var(--sp-body)]">
+                  <div className="mt-2 text-[13px] text-[var(--sp-body)]">
                     <a className="sp-text-link inline-flex min-h-[24px] items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sp-accent)]" href={release.linuxSupportBundleUrl}>
                       AppImages with OpenStudio Support
                     </a>
-                    <p className="m-0">Extract the archive for both launchers. Open Support separately after closing the DAW.</p>
+                    <p className="m-0">Extract the bundle to get both launchers.</p>
                   </div>
                 )}
+                <div className="mt-auto pt-5">
+                  <Cta
+                    href={artifact?.directUrl ?? entry.href}
+                    className="w-full justify-center"
+                    icon={Download}
+                    variant={isDetected ? "primary" : "outline"}
+                  >
+                    Download for {entry.label}
+                  </Cta>
+                </div>
               </div>
             );
           })}
@@ -270,10 +304,14 @@ const DownloadPage = () => {
       {/* Before you install */}
       <div className="sp-container pt-[38px]" data-sp-reveal="rise" id="before-you-install">
         <WarnCallout label="Before you install">
-          For direct downloads, check the release notes for signing details and compare the file’s SHA-256 with the
-          published checksums. Windows or macOS may show a first-launch warning. For Linux,
-          open the .deb in your package installer. If it opens Archive Manager, choose <strong>Open With</strong> and select
-          the package installer. The optional AppImage needs <code className="sp-code">chmod +x</code>.
+          Compare your file’s SHA-256 with the full checksum in{" "}
+          <a className="sp-text-link" href={checksumsUrl} rel="noreferrer" target="_blank">OpenStudio-checksums.txt on GitHub</a>.
+          Stop if they differ or your computer reports malware or damage. Only approve files from a source you trust.
+          <span className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+            <SmartLink className="sp-text-link" href={installGuide("install-and-launch")}>Windows blocked the installer</SmartLink>
+            <SmartLink className="sp-text-link" href={installGuide("mac-install")}>Mac only shows “Move to Trash” and “Done”</SmartLink>
+            <SmartLink className="sp-text-link" href={installGuide("linux-install")}>Linux opens Archive Manager</SmartLink>
+          </span>
           <span className="block mt-3">{downloadUpgradeNote}</span>
         </WarnCallout>
       </div>

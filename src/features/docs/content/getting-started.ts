@@ -1,10 +1,10 @@
-import { REPO, SHOTS } from "@/data/siteContent";
+import { SHOTS } from "@/data/siteContent";
 import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
-  updated: "2026-12-28",
-  appReference: { commit: "9d99538bf0e789d3592ba425c0c1e1a375c70238", channel: "coordinated", version: "0.1.10" },
+  updated: "2026-12-30",
+  appReference: { commit: "3f6910e9adfad45d4949405bd30cabf3f139c34b", channel: "release", version: "0.1.10" },
   blocks: [
     {
       type: "p",
@@ -16,18 +16,18 @@ const doc: DocContent = {
     { type: "h2", id: "download-and-install", text: "Download and install" },
     {
       type: "p",
-      text: `Grab the build for your platform from the [download page](${SITE_PATHS.download}). Signing and notarization depend on the build, so your OS may warn or block first launch. Follow the release notes for that download.`,
+      text: `Choose your operating system on the [download page](${SITE_PATHS.download}).`,
     },
     {
       type: "kv",
       rows: [
         [
           "Windows",
-          "Run the installer from the official download. It handles the WebView2 and Visual C++ prerequisites. Check the publisher and download source if Windows shows a warning.",
+          `Double-click the .exe and follow the setup wizard. If you see **Windows protected your PC**, [check the installer and review the SmartScreen warning](${SITE_PATHS.docs}/troubleshooting#install-and-launch). Launch OpenStudio from Start.`,
         ],
         [
           "macOS",
-          `In Finder, drag OpenStudio and the optional OpenStudio Support app from the DMG into the same Applications folder. Eject the DMG and open the installed app. If macOS cannot verify the developer, follow the [first launch instructions](${SITE_PATHS.docs}/troubleshooting#install-and-launch).`,
+          `Double-click the DMG. If you see only **Move to Trash** and **Done**, click **Done** and follow the [Mac verification and Open Anyway steps](${SITE_PATHS.docs}/troubleshooting#mac-install). Drag OpenStudio and the optional OpenStudio Support app into the same Applications folder. Eject the DMG and open OpenStudio from Applications. If Apple blocks the app too, click **Done** and return to **System Settings → Privacy & Security**. Choose **Open Anyway** beside **OpenStudio**, then **Open**.`,
         ],
         [
           "Linux",
@@ -37,7 +37,7 @@ const doc: DocContent = {
     },
     {
       type: "p",
-      text: `If you prefer the optional AppImage for Linux, make it executable with \`chmod +x OpenStudio-*.AppImage\` and launch the AppImage itself. Check [GitHub releases](${REPO.releases}) for the host library requirements of your build.`,
+      text: `For the optional AppImage, open **Properties → Permissions** and allow it to run as a program. [Linux installation help](${SITE_PATHS.docs}/troubleshooting#linux-install) covers missing installers and executable permissions.`,
     },
     {
       type: "callout",
