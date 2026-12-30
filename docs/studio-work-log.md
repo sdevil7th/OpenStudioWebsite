@@ -318,3 +318,6 @@ The original checkout had pre-merge generated GitHub data and older local update
 
 - Updated the NAM Rack setup guide against the desktop development commit `dd1b1a26`. The guide covers selecting a tone, connecting with the provider toolbar ×, closing the browser tab early and switching back after confirmation.
 - Passed strict application TypeScript, the guide lint check and all four NAM Rack content tests. The local guide rendered with normal and reduced motion at widths of 360, 768, 899, 901 and 1366 pixels. Checked the ordered instructions and horizontal fit. No public rollout or live provider sign-in.
+
+- The website's independent `develop` update at `12be99f` also documented the released 0.1.10 flow. Matched those setup instructions and brought across the linked TONE3000 troubleshooting section. Kept the new wording and **Cancel request** clearly marked as development work for desktop `dd1b1a26`. Verified the old status text against the release tag.
+- Repeated the content checks and both browser motion settings at all five widths. Followed the retry link and its return link in each mode. A three-way comparison against `12be99f` showed no conflict in either guide. The prior download page conflict is separate. No website merge, push or deployment.

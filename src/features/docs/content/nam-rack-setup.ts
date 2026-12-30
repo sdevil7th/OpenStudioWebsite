@@ -4,7 +4,7 @@ import type { DocContent } from "../types";
 
 const doc: DocContent = {
   updated: "2026-12-30",
-  appReference: { commit: "dd1b1a26de333f9cb400f19d413be41849a3ad27", channel: "development" },
+  appReference: { commit: "3f6910e9adfad45d4949405bd30cabf3f139c34b", channel: "release", version: "0.1.10" },
   blocks: [
     {
       type: "p",
@@ -52,23 +52,46 @@ const doc: DocContent = {
     },
     { type: "callout", tone: "warn", label: "Check the whole session", text: "In 30-minute tests on Mac and Linux, four monitored racks at 48 kHz with 4× oversampling missed audio deadlines at both 16 and 64 samples. The dry recordings survived those tests, but some effects dropped out of the monitor mix. Try a larger buffer and listen to all active tracks, captures and pedals together before recording." },
 
-    { type: "h2", id: "load-a-capture", text: "Load a capture" },
+    { type: "h2", id: "tone3000-sign-in", text: "Sign in to TONE3000 and return to NAM Rack" },
     {
       type: "p",
-      text: `A capture is either a local \`.nam\` file or a tone pack from [TONE3000](${TONE3000_URL}). Local loading never needs an account or a network connection. For a TONE3000 pack:`,
+      text: `After you sign in, [TONE3000](${TONE3000_URL}) shows a list of tones in your browser. NAM Rack waits for you to finish on that page, even if you only want to sign in.`,
     },
     {
       type: "ol",
       items: [
-        "Open the amp, pedal or cabinet IR library. Choose **Browse** beside the T3K logo or **Connect TONE3000**. If the introduction appears, choose **Continue**.",
-        "Sign in to open the tone picker in your browser. Select a tone to bring its pack back to the rack. To connect without choosing a tone, click **× in TONE3000’s toolbar** after signing in. Clicking it before sign-in cancels the request.",
-        "Keep the browser tab open until **Connected to OpenStudio** appears, then switch back to NAM Rack. Closing the tab early prevents the return. If you closed it, choose **Cancel request** in NAM Rack if still waiting, then **Browse** again.",
-        "Use the returned pack or search for another one. Each result shows how many captures it contains.",
-        "Open **View Captures** on a pack to list its children with name, NAM architecture, and a topology badge.",
-        "Select the exact child. Selecting only changes the pending choice; the rack still sounds the same.",
-        "Click **Audition** to download that child and route it through your live input. Audition another to compare. **Stop** or Cancel restores everything loaded before, cabinet and mix values included.",
-        "Click **Use** to commit it. The capture is recalled with the project.",
+        "In NAM Rack, open the library from **Amp**, **Pedal NAM** or **Cab**. Choose **Connect TONE3000** or **Browse** beside the T3K logo.",
+        "If you see the community introduction, choose **Continue**. Sign in to TONE3000 in your browser.",
+        "When the tone list appears, **select a tone** to open its pack in NAM Rack. To **connect without a tone**, click the **×** in TONE3000’s own toolbar. Leave the browser tab open.",
+        "Wait for **Connected to OpenStudio** in the browser. Switch back to OpenStudio and look for **Connected** in NAM Rack. You can now close the browser tab.",
       ],
+    },
+    {
+      type: "callout",
+      tone: "note",
+      label: "Closed the browser tab too soon?",
+      text: `Closing the tab before TONE3000 sends the result can leave NAM Rack waiting. See [how to retry the connection](${SITE_PATHS.docs}/troubleshooting#tone3000-return).`,
+    },
+
+    { type: "h2", id: "load-a-capture", text: "Load a capture" },
+    {
+      type: "p",
+      text: `You can load a local \`.nam\` file offline without an account. Once you [connect to TONE3000](${SITE_PATHS.docs}/nam-rack-setup#tone3000-sign-in), open the pack you chose in the browser or search for one in NAM Rack. Each pack lists how many captures it contains.`,
+    },
+    {
+      type: "ol",
+      items: [
+        "Open **View Captures** to see the recordings in a pack. Check the name, NAM architecture and whether the capture includes a cabinet.",
+        "Select a capture. Your sound stays the same until you audition or use it.",
+        "Click **Audition** to hear the capture through your live input. Try another to compare. **Stop** or **Cancel** restores your previous sound, including cabinet and mix settings.",
+        "Click **Use** to keep the capture in the rack. Save the project to recall it next time.",
+      ],
+    },
+    {
+      type: "callout",
+      tone: "note",
+      label: "In development · NAM Rack sign-in",
+      text: "The development build (`dd1b1a26`) keeps the browser instructions visible while you wait. If you closed the tab early, choose **Cancel request** and then **Browse**. Closing the picker with **×** after sign-in shows **Connected to TONE3000. No tone selected.** Closing it before sign-in cancels the request.",
     },
     {
       type: "callout",

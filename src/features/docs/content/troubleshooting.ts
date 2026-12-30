@@ -3,8 +3,8 @@ import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
-  updated: "2026-12-28",
-  appReference: { commit: "9d99538bf0e789d3592ba425c0c1e1a375c70238", channel: "coordinated", version: "0.1.10" },
+  updated: "2026-12-30",
+  appReference: { commit: "3f6910e9adfad45d4949405bd30cabf3f139c34b", channel: "release", version: "0.1.10" },
   blocks: [
     {
       type: "p",
@@ -138,6 +138,16 @@ const doc: DocContent = {
         "Check the plugin's documentation for channel configuration requirements.",
         "Update the plugin to its latest version.",
         "Remove and re-add the plugin to reset its state.",
+      ],
+    },
+
+    { type: "h2", id: "tone3000-return", text: "NAM Rack still says “Connecting…”" },
+    {
+      type: "ul",
+      items: [
+        "**The tone list is open.** After signing in, select a tone or click the **×** in TONE3000’s toolbar to connect without one. Leave the browser tab open until you see **Connected to OpenStudio**.",
+        "**The browser says Connected to OpenStudio.** Switch back to NAM Rack. If you used the toolbar ×, the message **Tone selection canceled** means you skipped choosing a tone. Your account is connected.",
+        `**You closed the browser tab.** Check NAM Rack first. If it still says **Connecting…**, click **Cancel** if available or wait for the request to time out (up to 10 minutes). Choose **Connect TONE3000** and [repeat the sign-in steps](${SITE_PATHS.docs}/nam-rack-setup#tone3000-sign-in).`,
       ],
     },
 
