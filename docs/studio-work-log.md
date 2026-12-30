@@ -300,3 +300,11 @@ From website `6761a58`, updated the private maintainer guide only. Covered named
 ## 2026-12-30 · Editor controls at `5fd7fd1a`
 
 Updated the private guide from website `38e9a0d`. Covered the desktop merge, clip tools, paste and slip, track keyboard focus, per-strip effects, numeric levels, Solo Safe, import tempo and desktop transfer notices. Documentation only. No public claims, deploy, download or sign-in changes.
+
+## 2026-12-30 · Node 26 LTS and platform branch integration
+
+Merged website develop `0aac708` into the private platform branch at `9b64c35`, preserving the opt-in Studio link and iPad desktop mode detection. The former local guide checkout only fetched a retired topic branch. The local origin now tracks all branches. Public main and develop already used 26.15.1 for CI and Netlify builds. No publishing or hosting settings changed.
+
+The project now requires Node 26 LTS from 26.15.1 with npm 11. The toolchain regression checks the lockfile, manifest, CI, statistics, publishing and Netlify. A Node 24 npm command was rejected. The clean build used Node 26.15.1, npm 11.21.3 and the published 0.1.10 inputs. An offline install lacked cached packages. The regular locked install succeeded. A source archive needed the real checkout's Git ignore checks. Lint, production build and all 269 tests then passed with no skips.
+
+The original checkout had pre-merge generated GitHub data and older local update files. Preserved the old generated inputs, refreshed the GitHub summary, staged and validated the published manifests locally, then reran type checking, lint and all five toolchain and Studio entry checks. Staff review covered both merge resolutions and toolchain enforcement. Provider-managed production runtimes were not changed.
