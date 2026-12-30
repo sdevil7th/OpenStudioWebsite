@@ -207,6 +207,16 @@ const doc: DocContent = {
       ],
     },
 
+    { type: "h2", id: "tone3000-return", text: "NAM Rack still says “Connecting…”" },
+    {
+      type: "ul",
+      items: [
+        "**The tone list is open.** After signing in, select a tone or click the **×** in TONE3000’s toolbar to connect without one. Leave the browser tab open until you see **Connected to OpenStudio**.",
+        "**The browser says Connected to OpenStudio.** Switch back to NAM Rack. If you used the toolbar ×, the message **Tone selection canceled** means you skipped choosing a tone. Your account is connected.",
+        `**You closed the browser tab.** Check NAM Rack first. If it still says **Connecting…**, click **Cancel** if available or wait for the request to time out (up to 10 minutes). Choose **Connect TONE3000** and [repeat the sign-in steps](${SITE_PATHS.docs}/nam-rack-setup#tone3000-sign-in).`,
+      ],
+    },
+
     { type: "h2", id: "recording-and-midi", text: "Recording and MIDI" },
     { type: "h3", text: "Record is greyed out, or the recorded clip is empty" },
     {

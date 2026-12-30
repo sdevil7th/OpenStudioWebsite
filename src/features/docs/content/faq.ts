@@ -87,6 +87,12 @@ const doc: DocContent = {
       text: `The connected catalog requires TONE3000 approval for each release. If it is unavailable, you can still load your own local captures and cabinet files. Setup is in [NAM Rack setup](${SITE_PATHS.docs}/nam-rack-setup).`,
     },
 
+    { type: "h2", id: "tone3000-sign-in", text: "I signed in to TONE3000. Why am I still in the browser?" },
+    {
+      type: "p",
+      text: `TONE3000 waits for you to finish with the tone list. **Select a tone** to open its pack, or click the **×** in TONE3000’s toolbar to connect without picking one. Keep the browser tab open until you see **Connected to OpenStudio**, then switch back to NAM Rack. See the [step-by-step sign-in guide](${SITE_PATHS.docs}/nam-rack-setup#tone3000-sign-in).`,
+    },
+
     { type: "h2", id: "is-ai-required", text: "Is AI required, and does it run locally?" },
     {
       type: "p",

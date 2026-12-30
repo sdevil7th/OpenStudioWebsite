@@ -70,7 +70,7 @@ export const DOCS: DocMeta[] = [
   {
     slug: "nam-rack-setup",
     title: "NAM Rack setup",
-    summary: "Loading captures and IRs, TONE3000 packs, the pedalboard, presets, and A/B.",
+    summary: "Connect TONE3000, return to NAM Rack, load captures and IRs, and compare presets.",
     group: "working",
     sourceUrl: REPO.namRackDoc,
   },
