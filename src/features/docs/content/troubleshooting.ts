@@ -3,8 +3,8 @@ import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
-  updated: "2026-12-28",
-  appReference: { commit: "9d99538bf0e789d3592ba425c0c1e1a375c70238", channel: "coordinated", version: "0.1.10" },
+  updated: "2026-12-30",
+  appReference: { commit: "3f6910e9adfad45d4949405bd30cabf3f139c34b", channel: "release", version: "0.1.10" },
   blocks: [
     {
       type: "p",
@@ -13,40 +13,106 @@ const doc: DocContent = {
 
     { type: "h2", id: "install-and-launch", text: "Install and first launch" },
     {
+      type: "p",
+      text: `Choose your platform on the [download page](${SITE_PATHS.download}). For a blocked disk image, see [Mac installation](${SITE_PATHS.docs}/troubleshooting#mac-install). For a .deb or AppImage, see [Linux installation](${SITE_PATHS.docs}/troubleshooting#linux-install).`,
+    },
+    { type: "h3", text: "Windows protected your PC" },
+    {
+      type: "p",
+      text: `The direct Windows installer for 0.1.10 is unsigned. SmartScreen may warn that the app is unrecognized. The [Microsoft Store](https://apps.microsoft.com/detail/9N3MQ442VXGW) handles installation separately and may offer an earlier version until certification finishes.`,
+    },
+    {
+      type: "ol",
+      items: [
+        `On the [OpenStudio releases page](${REPO.releases}), find the version you downloaded. Under **Assets**, open **OpenStudio-checksums.txt** and find **OpenStudio-Setup-x64.exe**.`,
+        "Open **Command Prompt**. Type `certutil -hashfile`, add a space, drag the installer into the window, then add a space and type `SHA256`. Press **Enter**. Compare the full result with the published checksum.",
+        "Stop if the checksum differs, the source is unfamiliar or Windows reports a threat. If you trust the verified download, double-click the installer.",
+        "If SmartScreen shows **Windows protected your PC**, click **More info**. Check the file name and choose **Run anyway** if available.",
+        "Windows may ask whether to allow the installer to make changes. Check the name again before choosing **Yes**. Finish the setup wizard and open **OpenStudio** from Start.",
+      ],
+    },
+    {
       type: "callout",
       tone: "note",
-      label: "The Windows app opens to a blank window",
+      label: "No Run anyway button?",
+      text: "Smart App Control or an organization’s policy may block the installer. Leave those protections on. Try the Microsoft Store or ask your administrator for help.",
+    },
+    { type: "h3", text: "The Windows app opens to a blank window" },
+    {
+      type: "p",
       text: "If startup offers **Repair Dependencies**, run it and wait for the installers to finish. OpenStudio checks WebView2 again before continuing. If the window is still blank, note the exact error and collect an offline support report after closing the app.",
     },
-    { type: "h3", text: "The OS warns or blocks first launch" },
+
+    { type: "h2", id: "mac-install", text: "Mac installation and first launch" },
     {
       type: "p",
-      text: "Signing and notarization depend on the build. Check the release notes; a signature does not guarantee that SmartScreen or Gatekeeper will accept a download without a warning.",
+      text: "If the alert says “OpenStudio-macOS.dmg” Not Opened and offers only **Move to Trash** and **Done**, click **Done**. OpenStudio 0.1.10 uses an ad hoc signature and hasn’t been notarized by Apple. macOS can ask you to approve the disk image and then the installed app separately.",
     },
+    { type: "h3", text: "Check the disk image first" },
     {
       type: "ol",
       items: [
-        "On Windows, verify the source and checksum before approving an installer. If either looks wrong, stop and download a new copy.",
-        "On macOS, verify the source and SHA-256 checksum. If macOS cannot verify the developer of a trusted, unnotarized build, dismiss the warning. Go to **System Settings → Privacy & Security → Security**, choose **Open Anyway** for OpenStudio and confirm **Open**. Stop if macOS reports damage or malware. OpenStudio Support may need its own approval. Microphone and folder prompts come separately.",
-        "Ubuntu or Ubuntu-based Linux Mint: open the .deb with **Ubuntu App Center or Software**, or **Linux Mint’s package installer**, install it, then launch OpenStudio from the application menu.",
-        "Optional AppImage: run `chmod +x OpenStudio-*.AppImage` before launching. It requires compatible host GTK/WebKit and FFmpeg libraries.",
-        "For the optional AppImage, launch the AppImage itself, rather than an extracted `usr/bin/OpenStudio` binary, so its bundled assets and startup environment are available.",
-        `Verify the SHA-256 on the [download page](${SITE_PATHS.download}) to check file integrity.`,
+        `Find your version on the [OpenStudio releases page](${REPO.releases}). Under **Assets**, open **OpenStudio-checksums.txt** and find the line for **OpenStudio-macOS.dmg**.`,
+        "Open **Terminal**. Type `shasum -a 256`, add a space, then drag the downloaded DMG from Finder into Terminal. Press **Return**.",
+        "Compare all 64 characters at the start of the result with the checksum for the DMG. A match means the file matches that release.",
       ],
     },
-    { type: "h3", text: "The DEB opens Archive Manager or does not install" },
     {
-      type: "p",
-      text: "The Linux .deb is for x86-64 Ubuntu 22.04+ (including 24.04) and compatible Ubuntu-based Linux Mint installations. If double-clicking shows the contents of the package, change the application that opens it.",
+      type: "callout",
+      tone: "warn",
+      label: "When to stop",
+      text: "Only continue if you trust the source and the checksum matches. If macOS says the file is damaged or contains malware, do not open it.",
     },
+    { type: "h3", text: "Open the disk image" },
     {
       type: "ol",
       items: [
-        "Use **Open With** and select **Ubuntu App Center or Software**, or **Linux Mint’s package installer**. Archive Manager extracts files; it does not install the package.",
-        "If the graphical installer cannot upgrade the package, close OpenStudio and install the downloaded .deb with the distribution’s package manager.",
-        "Read any dependency error before retrying. The package is for x86-64; it is not an ARM installer. Do not run OpenStudio as root.",
+        "Double-click the DMG in Finder. If the disk image opens, continue to the next section. If Apple can’t verify it, click **Done**.",
+        "Open the Apple menu → **System Settings → Privacy & Security**. Scroll down to **Security**. On macOS Monterey, use **System Preferences → Security & Privacy → General**.",
+        "Find **OpenStudio-macOS.dmg**, click **Open Anyway** and confirm **Open**. Use Touch ID or your Mac login password if asked.",
       ],
     },
+    { type: "h3", text: "Copy the apps and open OpenStudio" },
+    {
+      type: "ol",
+      items: [
+        "Inside the disk image, drag **OpenStudio** and the optional **OpenStudio Support** app to the same **Applications** folder. Moving the .dmg file alone won’t install them.",
+        "Eject the disk image in Finder. Go to the Applications folder you chose and double-click **OpenStudio**.",
+        "If Apple can’t verify **OpenStudio**, click **Done**. Go back to **System Settings → Privacy & Security** and scroll down to **Security**.",
+        "This time look for **OpenStudio** instead of the DMG. Click **Open Anyway**, authenticate if prompted and confirm **Open**.",
+        "If you later open **OpenStudio Support** and see the same alert, click **Done** and choose **Open Anyway** for **OpenStudio Support** in Privacy & Security. Microphone and folder access are separate permissions.",
+      ],
+    },
+    {
+      type: "p",
+      text: "Can’t see **Open Anyway**? [Apple’s guide](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac) says it appears for about an hour after a blocked attempt. Try opening the file again, click **Done** and return to **Privacy & Security**. On a managed Mac, your administrator may restrict this option.",
+    },
+
+    { type: "h2", id: "linux-install", text: "Linux installation and permissions" },
+    {
+      type: "p",
+      text: `For x86-64 Ubuntu 22.04+ (including 24.04) or Ubuntu-based Linux Mint, choose the .deb. On the [OpenStudio releases page](${REPO.releases}), open **OpenStudio-checksums.txt** under **Assets** for your version. In Terminal, type \`sha256sum\`, add a space, drag in the downloaded file and press **Enter**. Check the full result against that file’s entry. Stop if it differs.`,
+    },
+    { type: "h3", text: "The .deb opens Archive Manager" },
+    {
+      type: "ol",
+      items: [
+        "Close Archive Manager without extracting anything. Right-click the .deb in your file manager and choose **Open With** or **Open With Other Application**.",
+        "Choose **Ubuntu App Center or Software**, **Software Install**, or **Linux Mint’s package installer**. If none appears, install a package installer from your distribution’s software center.",
+        "Click **Install** or **Upgrade** and authenticate when asked. Open **OpenStudio** from the application menu as your usual user.",
+      ],
+    },
+    { type: "h3", text: "The optional AppImage won’t open" },
+    {
+      type: "ol",
+      items: [
+        "Right-click the verified AppImage and choose **Properties → Permissions**. Select **Allow executing file as program** or **Is executable**, depending on your file manager.",
+        "If there’s no checkbox, open Terminal. Type `chmod +x`, add a space, drag that AppImage into the window and press **Enter**.",
+        "Double-click the AppImage itself. If a drive blocks execution, move the file to your home folder and check its permissions again. The AppImage needs compatible GTK and WebKit libraries. Some features also need FFmpeg.",
+      ],
+    },
+
+    { type: "h2", id: "ai-tools-and-voices", text: "AI Tools and voices" },
     { type: "h3", text: "AI Tools are missing, or a generation dialog says the runtime is absent" },
     {
       type: "p",

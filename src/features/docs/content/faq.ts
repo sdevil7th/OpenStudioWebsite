@@ -3,8 +3,8 @@ import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
-  updated: "2026-12-28",
-  appReference: { commit: "9d99538bf0e789d3592ba425c0c1e1a375c70238", channel: "coordinated", version: "0.1.10" },
+  updated: "2026-12-30",
+  appReference: { commit: "3f6910e9adfad45d4949405bd30cabf3f139c34b", channel: "release", version: "0.1.10" },
   blocks: [
     {
       type: "p",
@@ -36,7 +36,7 @@ const doc: DocContent = {
     },
     {
       type: "p",
-      text: "Open the .deb with **Ubuntu App Center or Software**, or **Linux Mint’s package installer**. If it opens in Archive Manager, choose **Open With** to select the installer. For the optional AppImage, make the file executable and launch the AppImage itself.",
+      text: "Open the .deb with **Ubuntu App Center or Software**, or **Linux Mint’s package installer**. If it opens in Archive Manager, choose **Open With** to select the installer. For the optional AppImage, allow it to run as a program under **Properties → Permissions**.",
     },
     {
       type: "p",
@@ -46,11 +46,11 @@ const doc: DocContent = {
     { type: "h2", id: "why-does-the-installer-warn", text: "Why does the installer warn me?" },
     {
       type: "p",
-      text: "Signing and notarization vary by build. SmartScreen on Windows and Gatekeeper on macOS can block a first launch. Check the source and checksum before proceeding. If the checksum differs, stop and download a fresh copy.",
+      text: "Windows SmartScreen may warn when you run the installer. On a Mac, Apple can block the disk image before you even see the app. OpenStudio 0.1.10 for Mac is not notarized by Apple.",
     },
     {
       type: "p",
-      text: `Use the [download page](${SITE_PATHS.download}) or the official [GitHub releases](${REPO.releases}). See [Troubleshooting](${SITE_PATHS.docs}/troubleshooting#install-and-launch) for platform-specific steps.`,
+      text: `If the Mac alert only offers **Move to Trash** and **Done**, click **Done**. [Check the file and find Open Anyway](${SITE_PATHS.docs}/troubleshooting#mac-install) in Privacy & Security. Stop if the checksum differs or macOS reports malware or damage. The installed app may need its own **Open Anyway** approval. See [Windows SmartScreen](${SITE_PATHS.docs}/troubleshooting#install-and-launch) or [Linux installation help](${SITE_PATHS.docs}/troubleshooting#linux-install) for other platforms.`,
     },
 
     { type: "h2", id: "which-plugin-formats", text: "Which plugin formats work, and how well?" },
