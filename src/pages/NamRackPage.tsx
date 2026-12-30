@@ -178,13 +178,17 @@ const NamRackPage = () => {
         <div className="sp-row min-[901px]:grid-cols-[.9fr_1.1fr]">
           <div data-sp-reveal="rise">
             <Kicker>TONE3000</Kicker>
-            <h2 className="sp-h2 text-[30px]">Find captures without leaving the rack.</h2>
+            <h2 className="sp-h2 text-[30px]">Find a tone for your rack.</h2>
             <p className="sp-body max-w-[420px] mb-[14px]">
-              Search TONE3000 tone packs in-app, open a pack to see each capture and whether it is amp-only or has the
-              cab embedded, audition through your live input, and commit the one you like. Sign-in happens in your
-              browser; local <code className="sp-inline-code">.nam</code> files never need it.
+              After signing in, select a tone in your browser or click the <strong>×</strong> in TONE3000’s toolbar
+              to browse in NAM Rack instead. Keep the tab open until you see <strong>Connected to OpenStudio</strong>,
+              then switch back to the rack.
             </p>
-            <ArrowLink href={TONE3000_URL}>About TONE3000</ArrowLink>
+            <p className="sp-body max-w-[420px] mb-[14px]">
+              Open a pack, audition the captures through your instrument and choose <strong>Use</strong> to keep one.
+              Local <code className="sp-inline-code">.nam</code> files work without signing in.
+            </p>
+            <ArrowLink to={`${docPath("nam-rack-setup")}#tone3000-sign-in`}>Follow the sign-in steps</ArrowLink>
           </div>
           <Frame
             alt="The TONE3000 capture browser inside OpenStudio"

@@ -357,10 +357,13 @@ const GetStartedLead = () => {
             Before you install
           </div>
           <p className="[font:400_13.5px/1.65_'Space_Grotesk',_sans-serif] text-[#d7dfe9] m-[0px]">
-            Builds are currently unsigned, so Windows SmartScreen or macOS Gatekeeper may warn on first launch.{" "}
-            <ArrowLink to={`${SITE_PATHS.download}#before-you-install`} tone="teal">
-              Here&rsquo;s exactly what to expect and why
+            If macOS blocks the DMG or the app, click <strong>Done</strong>. You’ll find <strong>Open Anyway</strong> in Privacy &amp; Security.{" "}
+            <ArrowLink to={`${SITE_PATHS.download}#macos`} tone="teal">
+              Mac installation steps
             </ArrowLink>
+            <span className="mt-2 block">
+              <ArrowLink to={`${SITE_PATHS.download}#before-you-install`} tone="teal">Windows and Linux installation help</ArrowLink>
+            </span>
           </p>
         </div>
       </div>

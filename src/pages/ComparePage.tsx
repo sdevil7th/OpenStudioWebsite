@@ -277,8 +277,9 @@ const ComparePage = () => {
       {/* Honest note, kept short */}
       <div className="sp-container pt-[44px]" data-sp-reveal="rise">
         <HonestCallout>
-          OpenStudio is a young project and its builds are unsigned today. If your studio needs signed installers,
-          notation, or import of proprietary session formats, check the FAQ before you commit a session to it.
+          The direct Windows installer is unsigned and the Mac disk image hasn’t been notarized by Apple. See the{" "}
+          <a className="sp-text-link" href={`${SITE_PATHS.download}#before-you-install`}>installation steps</a>.
+          If you need notation or imports from proprietary session formats, check the FAQ before you commit a session.
         </HonestCallout>
       </div>
 

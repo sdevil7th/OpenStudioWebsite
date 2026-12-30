@@ -1,10 +1,10 @@
-import { REPO, SHOTS } from "@/data/siteContent";
+import { SHOTS } from "@/data/siteContent";
 import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
-  updated: "2026-12-28",
-  appReference: { commit: "9d99538bf0e789d3592ba425c0c1e1a375c70238", channel: "coordinated", version: "0.1.10" },
+  updated: "2026-12-30",
+  appReference: { commit: "3f6910e9adfad45d4949405bd30cabf3f139c34b", channel: "release", version: "0.1.10" },
   blocks: [
     {
       type: "p",
@@ -35,7 +35,8 @@ const doc: DocContent = {
       items: [
         "Press `Ctrl+T` for an audio track. Pick the guitar input in the track header and set it to **Mono**.",
         "Click **FX** on the track header, add **OpenStudio NAM Rack**, select the live instrument input inside the rack, and choose the **Guitar** or **Bass** profile.",
-        "Load a local `.nam` file, or connect TONE3000 and open a tone pack. In a multi-capture pack, click **View Captures**, pick the exact child, **Audition** it, then **Use**.",
+        "Load a local `.nam` file, or choose **Connect TONE3000** and sign in. In the browser, select a tone or click the **×** in TONE3000’s toolbar to choose one later. Wait for **Connected to OpenStudio**, then switch back to NAM Rack.",
+        "For a pack with several captures, click **View Captures**, choose one, click **Audition**, then **Use**.",
         "Check the topology badge. **RAW / AMP ONLY** needs a cabinet IR in the Cab stage; **CAB EMBEDDED** is a full rig and bypasses it.",
         "Set the input trim, then open the tuner. It listens to the dry input.",
         "With the default Automatic monitoring, click the record-arm circle to hear the guitar through the amp, even while stopped. Check the dry level at your interface and aim for input peaks around −12 to −6 dB.",
@@ -60,8 +61,8 @@ const doc: DocContent = {
     {
       type: "callout",
       tone: "note",
-      label: "Nothing bundled",
-      text: `OpenStudio ships no captures or IRs. Bring a local \`.nam\` file or sign in to TONE3000 where the build offers it ([NAM Rack guide](${REPO.namRackDoc})).`,
+      label: "Where do I get a capture?",
+      text: `OpenStudio includes no captures or cabinet IRs. Bring your own files or [connect to TONE3000](${SITE_PATHS.docs}/nam-rack-setup#tone3000-sign-in) to browse the community library.`,
     },
 
     { type: "h2", id: "add-midi-drums", text: "Add a MIDI drum part" },

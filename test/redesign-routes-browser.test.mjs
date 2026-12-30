@@ -126,6 +126,67 @@ test("every redesigned production route fits mobile, tablet and desktop", { time
         }
       });
     }
+    for (const javaScriptEnabled of [false, true]) {
+      await t.test(`TONE3000 return and recovery steps work with JavaScript ${javaScriptEnabled ? "on" : "off"}`, async () => {
+        const context = await browser.newContext({ javaScriptEnabled, viewport: { width: 390, height: 900 }, reducedMotion: "reduce" });
+        try {
+          await context.route("https://**/*", route => route.abort());
+          await context.addInitScript(() => localStorage.setItem("openstudio.analytics-consent.v1",
+            JSON.stringify({ choice: "rejected", time: Date.now() })));
+          const page = await context.newPage();
+          await page.goto(base + "nam-rack");
+          if (javaScriptEnabled) await page.waitForFunction(() => window.__openstudioAppReady && window.__openstudioIntroHidden);
+          await page.getByRole("link", { name: "Follow the sign-in steps" }).click();
+          const steps = page.locator("#tone3000-sign-in + p + ol");
+          await steps.waitFor({ state: "visible", timeout: 5000 });
+          assert.equal(new URL(page.url()).hash, "#tone3000-sign-in");
+          assert.match(await steps.innerText(), /Connect TONE3000.*Continue.*select a tone.*without a tone.*×.*toolbar.*browser tab open.*Connected to OpenStudio.*switch back/is);
+          await page.getByRole("link", { name: "how to retry the connection" }).click();
+          await page.locator("#tone3000-return").waitFor({ state: "visible", timeout: 5000 });
+          assert.equal(new URL(page.url()).hash, "#tone3000-return");
+          assert.match(await page.locator("#tone3000-return + ul").innerText(), /Tone selection canceled.*account is connected.*closed the browser tab.*Connect TONE3000/is);
+          for (const slug of ["faq", "first-session"]) {
+            await page.goto(base + "docs/" + slug);
+            if (javaScriptEnabled) await page.waitForFunction(() => window.__openstudioAppReady && window.__openstudioIntroHidden);
+            const body = page.locator(javaScriptEnabled ? "#root .sp-doc-body" : ".sp-doc-body");
+            await body.locator('a[href="/docs/nam-rack-setup#tone3000-sign-in"]').waitFor({ state: "visible", timeout: 5000 });
+            assert.match(await body.innerText(), /×.*TONE3000.*toolbar.*Connected to OpenStudio/s);
+          }
+        } finally {
+          await context.close();
+        }
+      });
+      await t.test(`Platform install steps and verification guides work with JavaScript ${javaScriptEnabled ? "on" : "off"}`, async () => {
+        const context = await browser.newContext({ javaScriptEnabled, viewport: { width: 390, height: 900 }, reducedMotion: "reduce" });
+        try {
+          await context.route("https://**/*", route => route.abort());
+          await context.addInitScript(() => localStorage.setItem("openstudio.analytics-consent.v1",
+            JSON.stringify({ choice: "rejected", time: Date.now() })));
+          const page = await context.newPage();
+          await page.goto(base + "download");
+          if (javaScriptEnabled) await page.waitForFunction(() => window.__openstudioAppReady && window.__openstudioIntroHidden);
+          const mac = page.locator("#macos ol");
+          assert.match(await mac.innerText(), /Done.*System Settings.*Privacy & Security.*Open Anyway.*Applications.*Done.*Open Anyway.*OpenStudio/s);
+          assert.equal(await mac.evaluate(el => getComputedStyle(el).listStyleType), "decimal");
+          assert.match(await page.locator("#windows ol").innerText(), /SmartScreen.*More info.*Run anyway.*Microsoft Store/s);
+          assert.match(await page.locator("#linux").innerText(), /Archive Manager.*Open With.*Install.*AppImage.*Permissions/s);
+          for (const [id, target] of [["macos", "mac-install"], ["windows", "install-and-launch"], ["linux", "linux-install"]]) {
+            const link = page.locator(`#${id} ol`).getByRole("link", { name: "Verify the download" });
+            assert.equal(await link.getAttribute("href"), `/docs/troubleshooting#${target}`);
+          }
+          await mac.getByRole("link", { name: "Verify the download" }).click();
+          await page.locator("#mac-install").waitFor({ state: "visible", timeout: 5000 });
+          assert.equal(new URL(page.url()).hash, "#mac-install");
+          const guide = await page.locator(".sp-doc-body").innerText();
+          assert.match(guide, /OpenStudio-macOS\.dmg.*Move to Trash.*Done.*shasum -a 256/s);
+          assert.match(guide, /damaged or contains malware.*Open Anyway.*Eject.*Done.*Open Anyway.*OpenStudio Support/s);
+          assert.match(guide, /certutil -hashfile.*More info.*Run anyway/s);
+          assert.match(guide, /sha256sum.*Archive Manager.*Open With.*Permissions.*chmod \+x/s);
+        } finally {
+          await context.close();
+        }
+      });
+    }
     await t.test("mobile requirements are readable without JavaScript", async () => {
       const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 900 } });
       try {

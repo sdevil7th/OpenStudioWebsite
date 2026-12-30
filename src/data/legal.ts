@@ -167,7 +167,7 @@ export const securityDocument: LegalDocument = {
     path: "/security",
   },
   facts: [
-    { label: "Last updated", value: "April 16, 2026" },
+    { label: "Last updated", value: "December 30, 2026" },
     { label: "Disclosure contact", value: projectEmails.support },
     { label: "Response target", value: "Best-effort, typically within 7 days" },
     { label: "Bug bounty", value: "None currently" },
@@ -184,12 +184,12 @@ export const securityDocument: LegalDocument = {
       title: "Verifying your download",
       paragraphs: [
         "Always download OpenStudio from openstudio.org.in or the official GitHub releases page. The website is the public distribution surface for the desktop app, and unofficial mirrors should not be treated as trusted release channels.",
-        "On macOS, you may need to approve the app manually in System Settings > Privacy & Security if Gatekeeper prompts you. Do not install builds from unofficial sources.",
+        "Check the full SHA-256 checksum for your file against OpenStudio-checksums.txt for the same release. Stop if the values differ, you do not trust the source or the system reports malware or damage.",
       ],
       bullets: [
-        "Download from openstudio.org.in or the official GitHub releases page",
-        "Check the release page for any integrity notes on the specific build",
-        "On macOS: allow the app in System Settings > Privacy & Security if Gatekeeper prompts you",
+        "On a Mac, the disk image and the installed app can each trigger a separate verification warning. For a trusted, verified download, click Done and use System Settings → Privacy & Security → Open Anyway for the item named in the alert.",
+        "On Windows, check the installer name under More info before approving a SmartScreen warning. If approval is unavailable, use the Microsoft Store or contact your administrator.",
+        "On Linux, install the .deb with your package manager. Give executable permission only to the verified AppImage if you use the portable download.",
       ],
     },
     {
