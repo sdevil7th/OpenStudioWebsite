@@ -25,6 +25,7 @@ export interface BlogPostSummary {
   image?: string;
   imageAlt?: string;
   imageFit?: "cover" | "contain";
+  imagePosition?: string;
   keywords?: readonly string[];
   seoDescription?: string;
   seoTitle?: string;
@@ -50,6 +51,7 @@ type BlogPostSeoOverride = Partial<
     | "dateModified"
     | "imageAlt"
     | "imageFit"
+    | "imagePosition"
     | "keywords"
     | "seoDescription"
     | "seoTitle"

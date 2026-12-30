@@ -57,21 +57,27 @@ export const useSpReveal = () => {
       : undefined;
     let classified = false;
 
-    const register = (node: Element) => {
-      if (registered.has(node)) {
-        return;
-      }
-      registered.add(node);
+    const register = (nodes: Iterable<Element>) => {
+      // Read all positions before starting any reveal animations. Interleaving
+      // these reads and attribute changes forces repeated style calculations.
+      const visible: Element[] = [];
+      const viewportHeight = window.innerHeight;
+      for (const node of nodes) {
+        if (registered.has(node)) continue;
+        registered.add(node);
 
-      if (!observer) {
-        reveal(node);
-      } else if (node.getBoundingClientRect().top < window.innerHeight) {
-        // On screen when mounted: animate now, never wait on the observer.
+        if (!observer) {
+          reveal(node);
+        } else if (node.getBoundingClientRect().top < viewportHeight) {
+          visible.push(node);
+        } else {
+          pending.add(node);
+          observer.observe(node);
+        }
+      }
+      for (const node of visible) {
         node.setAttribute("data-sp-first", "true");
         reveal(node);
-      } else {
-        pending.add(node);
-        observer.observe(node);
       }
     };
 
@@ -80,6 +86,7 @@ export const useSpReveal = () => {
         return;
       }
 
+      const candidates: Element[] = [];
       records.forEach((record) => {
         record.removedNodes.forEach((removed) => {
           if (!(removed instanceof Element)) {
@@ -98,11 +105,12 @@ export const useSpReveal = () => {
             return;
           }
           if (added.matches(SELECTOR)) {
-            register(added);
+            candidates.push(added);
           }
-          added.querySelectorAll(SELECTOR).forEach(register);
+          candidates.push(...added.querySelectorAll(SELECTOR));
         });
       });
+      if (candidates.length) register(candidates);
     });
     mutations.observe(main, { childList: true, subtree: true });
 
@@ -115,7 +123,7 @@ export const useSpReveal = () => {
       }
 
       classified = true;
-      main.querySelectorAll(SELECTOR).forEach(register);
+      register(main.querySelectorAll(SELECTOR));
     };
 
     const frame = window.requestAnimationFrame(classify);

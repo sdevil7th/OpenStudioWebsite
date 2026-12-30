@@ -1,17 +1,35 @@
 import { categoryOf } from "@/data/blogCategories";
 import { ResponsiveImage } from "@/components/ResponsiveImage";
-import { Book } from "lucide-react";
+import { ArrowRight, Book } from "lucide-react";
+import { Link } from "react-router-dom";
 import PageSeo from "@/components/PageSeo";
-import { blogPosts, getBlogIndexJsonLd } from "@/data/blogs";
+import { blogPosts, getBlogIndexJsonLd, getBlogPostBySlug } from "@/data/blogs";
+import { preloadBlogPostContent } from "@/data/blogContent";
+import { useContentIntent } from "@/hooks/useContentIntent";
 import { SITE_PATHS, blogPostPath } from "@/constants/routes";
 import { formatDate } from "@/lib/format";
-import { ArrowLink, Eyebrow } from "@/components/ui/primitives";
+import { Eyebrow } from "@/components/ui/primitives";
 import { useSpReveal } from "@/hooks/useSpReveal";
+
+const warmPost = (path: string) => {
+  const post = getBlogPostBySlug(path.split("/").pop());
+  if (!post || path !== blogPostPath(post.slug)) return;
+  void import("@/pages/BlogPostPage").catch(() => undefined);
+  preloadBlogPostContent(post);
+};
+
+const ReadLabel = ({ children }: { children: string }) => (
+  <span className="sp-link self-start" aria-hidden="true">
+    {children}
+    <ArrowRight size={13} strokeWidth={2} />
+  </span>
+);
 
 const BlogPage = () => {
   const [featured, ...rest] = blogPosts;
 
   useSpReveal();
+  useContentIntent(warmPost);
 
   return (
     <>
@@ -34,13 +52,19 @@ const BlogPage = () => {
       {/* Featured post */}
       {featured ? (
         <div className="sp-container pt-[34px]">
-          <div className="sp-card sp-card--interactive sp-featured-post overflow-hidden" data-sp-reveal="panel">
+          <Link
+            to={blogPostPath(featured.slug)}
+            aria-labelledby={featured.slug}
+            className="sp-card sp-featured-post overflow-hidden"
+            data-sp-reveal="panel"
+          >
             {featured.image ? (
               <ResponsiveImage
                 className="block w-full h-full object-cover"
                 sizes="(max-width: 640px) calc(100vw - 42px), (max-width: 900px) calc(100vw - 70px), (max-width: 1240px) calc((100vw - 70px) * 0.575), 673px"
                 alt={featured.imageAlt ?? featured.title}
                 src={featured.image}
+                style={{ objectPosition: featured.imagePosition }}
               />
             ) : null}
             <div className="p-[32px_34px] flex flex-col justify-center">
@@ -52,13 +76,11 @@ const BlogPage = () => {
                   {categoryOf(featured)} · {formatDate(featured.date) ?? "—"} · {featured.readTimeMinutes} min read
                 </div>
               </div>
-              <h2 className="sp-h2 text-[30px] leading-[1.15] mb-[12px]">{featured.title}</h2>
+              <h2 id={featured.slug} className="sp-h2 text-[30px] leading-[1.15] mb-[12px]">{featured.title}</h2>
               <p className="sp-body mb-[20px]">{featured.summary}</p>
-              <span>
-                <ArrowLink to={blogPostPath(featured.slug)}>Read the post</ArrowLink>
-              </span>
+              <ReadLabel>Read the post</ReadLabel>
             </div>
-          </div>
+          </Link>
         </div>
       ) : null}
 
@@ -66,7 +88,12 @@ const BlogPage = () => {
       <div className="sp-container pt-[34px] pb-[62px]">
         <div className="sp-grid-3" data-sp-reveal="stagger">
           {rest.map((post) => (
-            <div key={post.slug} className="sp-card sp-card--interactive overflow-hidden flex flex-col">
+            <Link
+              key={post.slug}
+              to={blogPostPath(post.slug)}
+              aria-labelledby={post.slug}
+              className="sp-card overflow-hidden flex flex-col"
+            >
               {post.image ? (
                 <ResponsiveImage
                   className="block w-full h-[150px] object-cover"
@@ -74,6 +101,7 @@ const BlogPage = () => {
                   alt={post.imageAlt ?? post.title}
                   loading="lazy"
                   src={post.image}
+                  style={{ objectPosition: post.imagePosition }}
                 />
               ) : null}
               <div className="p-[20px_22px_22px] flex flex-col gap-[9px] flex-1">
@@ -84,13 +112,13 @@ const BlogPage = () => {
                   <span className="text-[var(--sp-hairline)]">·</span>
                   <div className="sp-mono">{post.readTimeMinutes} min</div>
                 </div>
-                <div className="[font:700_17px/1.28_'Space_Grotesk',_sans-serif] tracking-[-0.02em]">{post.title}</div>
+                <h2 id={post.slug} className="[font:700_17px/1.28_'Space_Grotesk',_sans-serif] tracking-[-0.02em]">
+                  {post.title}
+                </h2>
                 <p className="sp-body text-[13px] leading-[1.6] flex-1">{post.summary}</p>
-                <span>
-                  <ArrowLink to={blogPostPath(post.slug)}>Read</ArrowLink>
-                </span>
+                <ReadLabel>Read</ReadLabel>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

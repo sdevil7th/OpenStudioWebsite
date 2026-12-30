@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { AudioWaveform, MoveVertical, Waves } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { DawButton } from "../DawButton";
-import { StageFrame, useStageScale } from "../stage/StageFrame";
+import { StageFrame } from "../stage/StageFrame";
 import type { StageProps } from "../stage/LiveStage";
 import { useStageTimeline } from "../stage/useStageTimeline";
 import { TransportLite } from "../TransportLite";
@@ -27,7 +27,6 @@ const rowCenterY = (row: number) => GRID_HEIGHT - (row + 0.5) * ROW_HEIGHT;
 
 const PitchEditorStage = ({ priority, className }: StageProps) => {
   const outerRef = useRef<HTMLDivElement>(null);
-  const scale = useStageScale(outerRef, STAGE_WIDTH);
   const state = useStageTimeline(SPEC, { scope: outerRef, priority, startDelay: 0.6, fps: 24 });
   const playheadX = KEYS_WIDTH + state.beat * BEAT_WIDTH;
 
@@ -38,7 +37,6 @@ const PitchEditorStage = ({ priority, className }: StageProps) => {
       height={STAGE_HEIGHT}
       label="OpenStudio pitch editor: a vocal phrase plays, a flat note is dragged onto the scale, and the correct-pitch macro flattens drift while vibrato stays."
       outerRef={outerRef}
-      scale={scale}
       width={STAGE_WIDTH}
     >
       <TransportLite loopEnabled={false} snapEnabled transport={state.transport} />

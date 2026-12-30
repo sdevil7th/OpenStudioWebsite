@@ -26,6 +26,7 @@ What the script changes on the way in:
 | `ParametricGraph/*` | `utils/parameterWheel` → `../stubs/parameterWheel`; only the EQ and compressor graphs are exported from `index.ts` |
 | `NAMRackDesignPort.tsx` | store/util imports → `./stubs/*` and sibling vendored utils; `NAMRackMixer` type → `stubs/namRackMixerTypes`; studio backdrop → `/assets/openstudio/nam/…`; `useElementSize` measures `offsetWidth/Height` so a CSS-scaled host lays out consistently |
 | `NAMRackDesignPort.tsx` initial canvas | optional `initialStageSize` seeds `useElementSize` for the website's fixed 960×540 stage; the tour uses a 668×248 inner canvas and hardware tiles 950×530, preventing cropped artwork before browser measurements |
+| `NAMRackDesignPort.tsx` startup | only the inner artboard observes dimensions. Hidden or unchanged sizes retain the previous measurement. `NAMDesignImagePriority` lets signal-chain tiles request their original images eagerly at low priority while the hero uses browser defaults. |
 | `NAMRackStage.css` | its two `font-family` declarations → `inherit` (the stage sets the family) |
 | `NAMDesignAssets.ts` | the `import.meta.glob` lookups → `/assets/openstudio/nam/design/{bodies,controls}/…` public paths |
 | `NAMToneCapturePicker.tsx` | `utils/namCaptureType` → `stubs/namCaptureType` (type only) |
@@ -52,3 +53,11 @@ until the initial load has settled and a timeline is eligible to play. See
 [illustration loading](../../../../docs/illustration-loading.md).
 
 Website integration patches also keep source-flow effects synchronized with their configuration. Eight upstream `!important` declarations remain in `NAMRackHardware.css` to preserve the control geometry; authored site CSS uses none. The no-JavaScript loader override is separately scoped in `index.html`.
+
+## Speech & Voices
+
+Run `node scripts/vendor-speech-lane.mjs` with the desktop repo next to the
+website to refresh the separately pinned speech component. It copies CueLane
+and cueWindow, narrowing LyricCue to the four fields read by the renderer.
+SpeechStage uses them inside the inert StageFrame. The illustrated session
+has synthetic waveform geometry and no access to recordings or voice services.

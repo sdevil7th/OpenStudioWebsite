@@ -1,9 +1,11 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { createServer } from "vite";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const vendorScript = read("scripts/vendor-openstudio-ui.mjs");
+const speechSha = read("scripts/vendor-speech-lane.mjs").match(/revision = "([0-9a-f]{40})"/);
 const shaMatch = vendorScript.match(/OPENSTUDIO_SHA = "([0-9a-f]{40})"/);
 
 const walk = (base, prefix = "") =>
@@ -20,6 +22,7 @@ const stagesDir = new URL("stages/", dawDir);
 const HAND_WRITTEN = new Set(["README.md", "nativeBridgeTypes.ts", "parameterWheel.ts", "namCaptureType.ts", "namRackMixerTypes.ts"]);
 
 test("vendor script pins a full OpenStudio commit", () => {
+  assert.ok(speechSha, "speech renderer must pin a 40-char commit");
   assert.ok(shaMatch, "OPENSTUDIO_SHA must be a 40-char commit");
 });
 
@@ -28,7 +31,7 @@ test("every vendored OpenStudio file carries its source header at the pinned com
   assert.ok(files.length >= 8, `expected vendored files, found ${files.length}`);
   for (const name of files) {
     const text = readFileSync(new URL(name, vendorDir), "utf8");
-    assert.match(text.slice(0, 400), new RegExp(`Source: OpenStudio frontend/src/.* @ ${shaMatch[1]}`), name);
+    assert.match(text.slice(0, 400), new RegExp(`Source: OpenStudio frontend/src/.* @ ${name.startsWith("speech/") ? speechSha[1] : shaMatch[1]}`), name);
   }
 });
 
@@ -40,6 +43,33 @@ test("no DAW code reaches back into the OpenStudio store, bridge, or Konva", () 
     const text = readFileSync(new URL(name, dawDir), "utf8");
     assert.doesNotMatch(text, /from "[^"]*(useDAWStore|NativeBridge|\/store\/|zustand|react-konva|classnames)"/, name);
     assert.doesNotMatch(text, /import\.meta\.glob/, name);
+  }
+});
+
+test("prerendered waveform paths preserve every original point without cumulative drift", async () => {
+  const vite = await createServer({ logLevel: "silent", server: { middlewareMode: true } });
+  try {
+    const { audioPeaks, waveformPolygon, compactWaveformPath } = await vite.ssrLoadModule("/src/features/daw-preview/clipArt.ts");
+    assert.equal(compactWaveformPath(" "), "");
+    const peaks = audioPeaks("vocal", 17, 1200, 100, 12, 120);
+    for (const channel of [0, 1]) {
+      const points = waveformPolygon(peaks, channel, 18, 10);
+      const path = compactWaveformPath(points);
+      const expected = points.split(" ").map(pair => pair.split(",").map(Number).map(Math.fround));
+      const actual = [];
+      let x = 0;
+      let y = 0;
+      for (const [, command, a, b] of path.matchAll(/([MLl])(-?[\d.]+),(-?[\d.]+)/g)) {
+        x = command === "l" ? x + Number(a) : Number(a);
+        y = command === "l" ? Math.fround(y + Math.fround(Number(b))) : Math.fround(Number(b));
+        actual.push([x, y]);
+      }
+      assert.ok(path.endsWith("z"));
+      assert.deepEqual(actual, expected);
+      assert.ok(path.length < points.length);
+    }
+  } finally {
+    await vite.close();
   }
 });
 

@@ -21,15 +21,16 @@ import PageSeo from "@/components/PageSeo";
 import { getHomeJsonLd } from "@/lib/structuredData";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { getPrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
-import { useGithubRepoSnapshot } from "@/hooks/useGithubRepoSnapshot";
+import { useGithubSummary } from "@/hooks/useGithubSummary";
 import { REPO } from "@/data/siteContent";
 import { SITE_PATHS, docPath } from "@/constants/routes";
-import { formatBytes, formatCount, formatDate } from "@/lib/format";
+import { formatStatsTime, formatBytes, formatCount, formatDate } from "@/lib/format";
 import { ArrowLink, Cta, DownloadCta, Eyebrow, Frame, GradIcon, Kicker } from "@/components/ui/primitives";
 import { LiveStage, type StageSelection } from "@/features/daw-preview/stage/LiveStage";
 import HeroAuraBackdrop from "@/components/HeroAuraBackdrop";
 import LiveSession from "@/features/daw-preview/LiveSession";
 import ArrangementStage from "@/features/daw-preview/stages/ArrangementStage";
+import SpeechStage from "@/features/daw-preview/stages/SpeechStage";
 import MixerStage from "@/features/daw-preview/stages/MixerStage";
 import NamChainStage from "@/features/daw-preview/stages/NamChainStage";
 import PianoRollStage from "@/features/daw-preview/stages/PianoRollStage";
@@ -64,9 +65,9 @@ const SLIDES: Slide[] = [
     tab: "Local AI",
     eyebrow: "Optional · Local · Offline after setup",
     title: "Generate, separate, and vary audio without leaving the project.",
-    copy: "ACE-Step and Stable Audio 3 turn a prompt into a clip, extend or vary what is already on the timeline, and BS Roformer pulls a mix apart into six stems. MiniMax Music 3 adds lyrics and structured songs. Processing runs locally after setup.",
+    copy: "ACE-Step and Stable Audio 3 turn a prompt into a clip, extend or vary what is already on the timeline, and BS-RoFormer SW separates a mix into six tracks. MiniMax Music 3 adds lyrics and structured songs. Processing runs locally after setup.",
     chips: [
-      "BS Roformer stems",
+      "BS-RoFormer SW",
       "ACE-Step",
       "Stable Audio 3",
       "MiniMax Music 3",
@@ -105,6 +106,19 @@ const SLIDES: Slide[] = [
     stage: { id: "pitch-editor", component: PitchEditorStage },
   },
   {
+    id: "voice",
+    icon: Mic,
+    tab: "Voice cloning & dubbing",
+    eyebrow: "Speech & Voices · Local AI",
+    title: "One sentence. Your voice in three languages.",
+    copy: "We used 4.46 seconds from a mic track to narrate our demo in English, Hindi and Bengali. Try it with your own recording. Type a new line, listen to a few takes and put the one you like under the video.",
+    chips: ["Voice cloning", "Text to speech", "Translation", "Timed subtitles"],
+    alt: "A recorded voice guides a Hindi dub on a separate track.",
+    linkLabel: "See how to dub a video",
+    to: SITE_PATHS.ai + "#speech-and-dubbing",
+    stage: { id: "speech", component: SpeechStage },
+  },
+  {
     id: "plugins",
     icon: Plug,
     tab: "Plugin hosting",
@@ -129,15 +143,25 @@ const Showcase = () => {
   const rootRef = useRef<HTMLDivElement>(null);
   const playing = !paused && !hovering && visible;
   const slide = SLIDES[index];
+  const interval = slide.id === "voice" ? 14000 : SLIDE_INTERVAL;
 
   useEffect(() => {
     if (!playing) {
       return;
     }
 
-    const timer = window.setInterval(() => setIndex((value) => (value + 1) % SLIDES.length), SLIDE_INTERVAL);
-    return () => window.clearInterval(timer);
-  }, [playing, index]);
+    let timer: number | undefined;
+    const sync = () => {
+      window.clearTimeout(timer);
+      if (!document.hidden) timer = window.setTimeout(() => setIndex((value) => (value + 1) % SLIDES.length), interval);
+    };
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [playing, index, interval]);
 
   // Stop the clock while the band is off screen so a long page never spins it for nothing.
   useEffect(() => {
@@ -164,7 +188,7 @@ const Showcase = () => {
       onFocus={() => setHovering(true)}
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
-      style={{ ["--sp-showcase-interval" as string]: `${SLIDE_INTERVAL}ms` }}
+      style={{ ["--sp-showcase-interval" as string]: `${interval}ms` }}
     >
       <div>
         <Kicker className="text-[var(--sp-teal-bright)]">What makes it different</Kicker>
@@ -344,14 +368,9 @@ const GetStartedLead = () => {
   );
 };
 
-const HomePage = () => {
+const HeroMeta = () => {
   const platform = usePlatform();
   const release = useReleaseInfo();
-  const { snapshot } = useGithubRepoSnapshot();
-
-  useSpReveal();
-  useFooterLead(useMemo(() => <GetStartedLead />, []));
-
   const size = platform ? formatBytes(release?.platforms[platform].size) : null;
   const released = formatDate(release?.publishedAt);
   const otherPlatforms = orderPlatforms(platform)
@@ -366,6 +385,11 @@ const HomePage = () => {
     .filter(Boolean)
     .join(" · ");
 
+  return <div className="sp-mono leading-[1.5] mb-[22px]">{heroMeta}</div>;
+};
+
+const OpenSource = () => {
+  const snapshot = useGithubSummary();
   const statTiles = [
     { value: formatCount(snapshot.stats.stars), label: "GitHub stars", icon: Star },
     { value: formatCount(snapshot.releaseCount ?? null), label: "Releases", icon: Tag },
@@ -374,9 +398,48 @@ const HomePage = () => {
   ];
 
   return (
+    <div className="sp-container">
+      <div
+        className="sp-row min-[901px]:grid-cols-[1fr_1fr] gap-[52px] [border-top:1px_solid_var(--sp-hairline)] p-[64px_0_78px]"
+        data-sp-reveal="stagger"
+      >
+        <div>
+          <h2 className="sp-h2 sp-h2--large leading-[1.08]">Free under AGPLv3. All of it.</h2>
+          <p className="sp-body text-[15.5px] mb-[22px]">
+            There is no trial, no paid tier, and no account. The full source is public, so you can read it, build it,
+            fork it, and send patches back.
+          </p>
+          <div className="flex gap-[22px] flex-wrap">
+            <ArrowLink href={REPO.url}>Browse the source</ArrowLink>
+            <ArrowLink to={SITE_PATHS.community}>Contribute</ArrowLink>
+            <ArrowLink to={SITE_PATHS.roadmap}>Roadmap</ArrowLink>
+          </div>
+          <p className="sp-mono mt-[12px]">GitHub stats as of {formatStatsTime(snapshot.fetchedAt)}</p>
+        </div>
+        <div className="grid [grid-template-columns:1fr_1fr] gap-[1px] [background:linear-gradient(135deg,_rgba(80,0,255,.35),_rgba(0,215,182,.3))] [border:1px_solid_transparent] rounded-[10px] overflow-hidden">
+          {statTiles.map((tile) => (
+            <div className="[background:var(--sp-honest)] p-[22px]" key={tile.label}>
+              <div className="[font:700_26px/1_'JetBrains_Mono',_monospace] mb-[6px]">{tile.value}</div>
+              <div className="sp-mono text-[11px] leading-[1] tracking-[0.1em] uppercase flex items-center gap-[6px]">
+                <tile.icon aria-hidden="true" size={12} strokeWidth={1.7} />
+                {tile.label}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const HomePage = () => {
+  useSpReveal();
+  useFooterLead(useMemo(() => <GetStartedLead />, []));
+
+  return (
     <>
       <PageSeo
-        description="A free, open-source DAW for Windows, macOS, and Linux: multitrack recording, MIDI, plugin hosting, graphical pitch editing, local AI generation and stem separation, and a built-in Neural Amp Modeler guitar rig. AGPLv3."
+        description="Record and mix music, clone your voice and dub video locally in OpenStudio, a free, open-source DAW for Windows, macOS and Linux."
         path={SITE_PATHS.home}
         jsonLd={getHomeJsonLd()}
         title="OpenStudio: Free Open-Source DAW for Windows, macOS & Linux"
@@ -394,25 +457,24 @@ const HomePage = () => {
               </h1>
               <Eyebrow icon={ShieldCheck}>Free · Open source · AGPLv3</Eyebrow>
             </div>
-            <Frame hero className="sp-home-session" reveal="rise">
+            <Frame hero className="sp-home-session max-sm:order-1" reveal="rise">
               <ErrorBoundary
                 fallback={<div className="grid h-full place-items-center text-sm text-slate-300">Illustration unavailable</div>}
               >
                 <LiveSession />
               </ErrorBoundary>
             </Frame>
-            <div className="sp-hero-stack__copy" data-sp-reveal="hero">
-              <div className="flex items-center justify-center gap-[16px] flex-wrap mb-[12px]">
-                <DownloadCta />
-                <ArrowLink to={SITE_PATHS.features} tone="plain">
-                  See all features
-                </ArrowLink>
-              </div>
-              <div className="sp-mono leading-[1.5] mb-[22px]">{heroMeta}</div>
+            <div className="flex items-center justify-center gap-[16px] flex-wrap mt-[2px] mb-[22px] sm:mt-[32px] min-[641px]:mt-[44px] sm:mb-[12px]" data-sp-reveal="hero">
+              <DownloadCta />
+              <ArrowLink to={SITE_PATHS.features} tone="plain">
+                See all features
+              </ArrowLink>
+            </div>
+            <div className="sp-hero-stack__copy max-sm:order-2 sm:mt-0" data-sp-reveal="hero">
+              <HeroMeta />
               <p className="sp-lede text-[17px] leading-[1.6] max-w-[640px] mb-[16px]">
-                Multitrack recording, MIDI, a full mixer, VST3/CLAP/LV2 hosting, graphical pitch editing, local AI
-                generation and stem separation, and a Neural Amp Modeler guitar rig. All of it is in the base app, on
-                Windows, macOS, and Linux.
+                Record, edit and mix on Windows, macOS and Linux. Clone your voice from a single sentence,
+                narrate a video and dub it in another language, all in the same project.
               </p>
             </div>
           </div>
@@ -420,7 +482,7 @@ const HomePage = () => {
       </section>
 
       {/* Showcase (dark) */}
-      <section className="sp-dark-panel" data-sp-reveal="band">
+      <section className="sp-dark-panel" id="highlights" data-sp-reveal="band">
         <div className="sp-container pt-[72px] pb-[72px]">
           <Showcase />
         </div>
@@ -485,50 +547,20 @@ const HomePage = () => {
           </div>
           <div className="sp-split-cols__b">
             <Eyebrow icon={Cpu}>Optional · Local · Offline after setup</Eyebrow>
-            <h2 className="sp-h2 leading-[1.12]">Generate, separate, and vary, all on your machine.</h2>
+            <h2 className="sp-h2 leading-[1.12]">Make the music and the voice-over here.</h2>
             <p className="sp-body mb-[14px]">
-              Set up each model from AI Tools inside the app. ACE-Step and Stable Audio 3 generate, extend, and vary
-              audio from a prompt; BS Roformer separates vocals, drums, bass, guitar, piano, and other.
+              Open AI Tools Setup to choose a model. Try ACE-Step for a backing track, DeFormer to separate
+              instruments or Qwen3-TTS to read your script in your own voice.
             </p>
             <p className="sp-body mb-[16px]">
-              Nothing is bundled into the base installer and nothing is sent to a server.
+              Your recordings stay on your computer. Check the model’s hardware needs and license before downloading.
             </p>
             <ArrowLink to={SITE_PATHS.ai}>How the AI tools work</ArrowLink>
           </div>
         </div>
       </div>
 
-      {/* Open source */}
-      <div className="sp-container">
-        <div
-          className="sp-row min-[901px]:grid-cols-[1fr_1fr] gap-[52px] [border-top:1px_solid_var(--sp-hairline)] p-[64px_0_78px]"
-          data-sp-reveal="stagger"
-        >
-          <div>
-            <h2 className="sp-h2 sp-h2--large leading-[1.08]">Free under AGPLv3. All of it.</h2>
-            <p className="sp-body text-[15.5px] mb-[22px]">
-              There is no trial, no paid tier, and no account. The full source is public, so you can read it, build it,
-              fork it, and send patches back.
-            </p>
-            <div className="flex gap-[22px] flex-wrap">
-              <ArrowLink href={REPO.url}>Browse the source</ArrowLink>
-              <ArrowLink to={SITE_PATHS.community}>Contribute</ArrowLink>
-              <ArrowLink to={SITE_PATHS.roadmap}>Roadmap</ArrowLink>
-            </div>
-          </div>
-          <div className="grid [grid-template-columns:1fr_1fr] gap-[1px] [background:linear-gradient(135deg,_rgba(80,0,255,.35),_rgba(0,215,182,.3))] [border:1px_solid_transparent] rounded-[10px] overflow-hidden">
-            {statTiles.map((tile) => (
-              <div className="[background:var(--sp-honest)] p-[22px]" key={tile.label}>
-                <div className="[font:700_26px/1_'JetBrains_Mono',_monospace] mb-[6px]">{tile.value}</div>
-                <div className="sp-mono text-[11px] leading-[1] tracking-[0.1em] uppercase flex items-center gap-[6px]">
-                  <tile.icon aria-hidden="true" size={12} strokeWidth={1.7} />
-                  {tile.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      <OpenSource />
     </>
   );
 };

@@ -38,10 +38,10 @@ export const privacyDocument: LegalDocument = {
     description:
       "How OpenStudio handles local audio and projects, TONE3000 login, optional AI downloads, website analytics, privacy choices and deletion requests.",
     path: "/privacy",
-    lastModified: "2026-11-07",
+    lastModified: "2026-12-28",
   },
   facts: [
-    { label: "Last updated", value: "November 7, 2026" },
+    { label: "Last updated", value: "December 28, 2026" },
     { label: "Maintainer", value: "Sourav Das" },
     { label: "Desktop analytics", value: "No Google Analytics or Microsoft Clarity integration" },
     { label: "Privacy contact", value: projectEmails.support },
@@ -72,7 +72,8 @@ export const privacyDocument: LegalDocument = {
     {
       title: "Optional AI tools and downloads",
       paragraphs: [
-        "Optional stem separation and music-generation workflows install or import runtime components and model files. The built-in local workflows process audio, text prompts, lyrics and generated results on your computer; they do not send that content to a hosted inference service as part of the normal workflow.",
+        "Optional voice cloning, speech generation, transcription, translation, stem separation and music generation use models installed on your computer. The built-in local workflows process recordings, scripts, prompts and lyrics on your computer without sending them to a hosted inference service.",
+        "A saved voice reference can include an excerpt from a recording, a transcript and permission details. Use your own voice or get the speaker’s permission for the intended use. Hiding a reading from speech history leaves its audio and request details on your computer so saved projects and Undo can still use them. Check the voice tracks and subtitles you include before sharing an export.",
         "Setup and model downloads can connect to OpenStudio's release site, GitHub, Hugging Face, Python package indexes, PyTorch distribution servers and model publishers. Those services receive the requested resource and normal network information. A model provider may require its own account or license acceptance. Independently installed plugins, scripts, modified builds or services can behave differently and are subject to their own policies.",
       ],
     },

@@ -3,21 +3,20 @@ import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
-  updated: "2026-11-08",
-  appReference: { commit: "ecb2a1f70fb084f43ecb71ff70054ba2e5e0f8a2", channel: "release", version: "0.1.09" },
+  updated: "2026-12-28",
+  appReference: { commit: "9d99538bf0e789d3592ba425c0c1e1a375c70238", channel: "coordinated", version: "0.1.10" },
   blocks: [
-    { type: "callout", tone: "note", label: "Native window behavior", text: "OpenStudio uses OS title bars for the main app and the implemented mixer, MIDI and built-in plugin editor windows. Startup refreshes no longer change outer window bounds; saved detached bounds stay on the relevant monitor when available. The graphical pitch editor also has a native detached window: Detach, Focus and Dock keep the existing clip session and committed history. Closing and reopening the same clip retains committed edits. WebView2 applies to Windows; macOS uses WKWebView and Linux uses WebKitGTK. Windows Debug geometry/lifecycle checks do not establish packaged Release or cross-platform results. First-launch readiness, physical drag/snap, DPI transitions and close/reopen still need qualification on each target platform." },
     {
       type: "p",
-      text: `Find the symptom, work through the list in order. Shortcuts are the OpenStudio default keyboard profile (\`Ctrl\` is \`Cmd\` on macOS). Background for each group is in [Audio setup](${SITE_PATHS.docs}/audio-setup), [Plugins & scanning](${SITE_PATHS.docs}/plugins-and-scanning), and [Keyboard shortcuts](${SITE_PATHS.docs}/keyboard-shortcuts). If nothing fits, search the [issue tracker](${REPO.issues}) before opening a new one.`,
+      text: `Start with the symptom you see. These steps use the default OpenStudio profile. Substitute \`Cmd\` for \`Ctrl\` on macOS. For settings, see [Audio setup](${SITE_PATHS.docs}/audio-setup), [Plugins & scanning](${SITE_PATHS.docs}/plugins-and-scanning) or [Keyboard shortcuts](${SITE_PATHS.docs}/keyboard-shortcuts). Search the [issue tracker](${REPO.issues}) before filing a new report.`,
     },
 
     { type: "h2", id: "install-and-launch", text: "Install and first launch" },
     {
       type: "callout",
       tone: "note",
-      label: "Startup recovery",
-      text: "The Linux release check launches the finished AppImage and verifies packaged asset lookup. On Windows, an unusable inherited `WEBVIEW2_BROWSER_EXECUTABLE_FOLDER` override can be ignored when the installed Evergreen runtime works. Startup diagnostics now record WebView2 loader and environment results; **Repair Dependencies** waits for the bundled installers, checks their exit codes, and checks browser availability again. These paths still need validation on the affected Linux and Windows 10 machines.",
+      label: "The Windows app opens to a blank window",
+      text: "If startup offers **Repair Dependencies**, run it and wait for the installers to finish. OpenStudio checks WebView2 again before continuing. If the window is still blank, note the exact error and collect an offline support report after closing the app.",
     },
     { type: "h3", text: "The OS warns or blocks first launch" },
     {
@@ -27,8 +26,8 @@ const doc: DocContent = {
     {
       type: "ol",
       items: [
-        "Windows: when SmartScreen appears, choose **More info** → **Run anyway**.",
-        "macOS: right-click the app, choose **Open**, then allow it under **System Settings → Privacy & Security** if asked.",
+        "On Windows, verify the source and checksum before approving an installer. If either looks wrong, stop and download a new copy.",
+        "On macOS, verify the source and SHA-256 checksum. If macOS cannot verify the developer of a trusted, unnotarized build, dismiss the warning. Go to **System Settings → Privacy & Security → Security**, choose **Open Anyway** for OpenStudio and confirm **Open**. Stop if macOS reports damage or malware. OpenStudio Support may need its own approval. Microphone and folder prompts come separately.",
         "Ubuntu or Ubuntu-based Linux Mint: open the .deb with **Ubuntu App Center or Software**, or **Linux Mint’s package installer**, install it, then launch OpenStudio from the application menu.",
         "Optional AppImage: run `chmod +x OpenStudio-*.AppImage` before launching. It requires compatible host GTK/WebKit and FFmpeg libraries.",
         "For the optional AppImage, launch the AppImage itself, rather than an extracted `usr/bin/OpenStudio` binary, so its bundled assets and startup environment are available.",
@@ -38,7 +37,7 @@ const doc: DocContent = {
     { type: "h3", text: "The DEB opens Archive Manager or does not install" },
     {
       type: "p",
-      text: `These native Linux installation instructions refer to published [v0.1.05](${REPO.releases}/tag/v0.1.05), app commit \`649012c\`, built for x86-64 Ubuntu 22.04+ (including 24.04) and Ubuntu-based Mint. Automated qualification installed the DEB through the package manager on Ubuntu 22.04; it does not establish every graphical installer or clean desktop environment.`,
+      text: "The Linux .deb is for x86-64 Ubuntu 22.04+ (including 24.04) and compatible Ubuntu-based Linux Mint installations. If double-clicking shows the contents of the package, change the application that opens it.",
     },
     {
       type: "ol",
@@ -51,15 +50,27 @@ const doc: DocContent = {
     { type: "h3", text: "AI Tools are missing, or a generation dialog says the runtime is absent" },
     {
       type: "p",
-      text: "AI Tools are optional runtimes installed separately so the base download stays small. Only stem separation and generation need them.",
+      text: "Recording and editing do not require the optional AI Tools. Install the runtime and model for the feature you want to use.",
     },
     {
       type: "ol",
       items: [
-        "Click the **AI Tools** button beside the Settings button, or **Install AI Tools** inside the Stem Separation dialog.",
-        "Let the setup modal finish; it can be cancelled, reset, or retried from there.",
+        "Click **AI** at the top right. You can also choose **Open AI Tools Setup** from Stem Separation.",
+        "Choose the model, review its requirements and confirm installation. When it is ready, close setup and retry the task.",
         `See [AI Tools setup](${SITE_PATHS.docs}/ai-runtime-setup) for what is installed and how to keep it offline.`,
+        `For a missing speech voice, check the selected language and open **AI Tools Setup** from [Speech & Voices](${SITE_PATHS.docs}/speech-and-dubbing). A voice reference alone does not install a model.`,
       ],
+    },
+
+    { type: "h3", text: "My voice is missing or the reading ends early" },
+    { type: "p", text: `Stop playback and select one WAV clip with 3–15 seconds of clear speech. Right-click it and choose **Use as voice reference…**. If the language is Hindi or Bengali, check [which model to install](${SITE_PATHS.docs}/ai-runtime-setup#voice-setup). For IndicF5, confirm the words in the original recording. If Qwen3-TTS cannot finish a line after its automatic retry, split it into shorter sentences and generate each one.` },
+    { type: "h3", text: "I can’t insert an approved translation" },
+    { type: "p", text: `If you edited the source line, [review the translation again](${SITE_PATHS.docs}/speech-and-dubbing#prepare-translation). Check the audio file is still the approved take. For a line already on the timeline, use **Replace on timeline** after approving the new reading.` },
+
+    { type: "h3", text: "macOS asks about Keychain when I use a saved voice" },
+    {
+      type: "p",
+      text: `Saved references use the Keychain for the Mac account that created them. Use that account and check that the login Keychain is unlocked. See [Voice reference setup](${SITE_PATHS.docs}/speech-and-dubbing#voice-reference) before trying another recording.`,
     },
 
     { type: "h2", id: "sound-and-performance", text: "No sound, latency, crackle, high CPU" },
@@ -70,7 +81,7 @@ const doc: DocContent = {
         "Open **View → Audio Settings…** and confirm the output device.",
         "Check the interface is powered on and connected.",
         "Check no track is muted and the master fader is up.",
-        "Check for a stray solo; solo mutes every other track.",
+        "Look for a lit **S** button. Turning on Solo silences tracks that have neither **Solo** nor **Solo Safe** enabled.",
         "On ASIO, make sure no other application holds the driver exclusively.",
       ],
     },
@@ -122,7 +133,7 @@ const doc: DocContent = {
     {
       type: "ol",
       items: [
-        "Open a copy in Safe Mode with `Ctrl+Shift+O`; saved instruments and FX are not loaded. Avoid overwriting the original from this mode.",
+        "Save your work. Close the affected project tab first, then open a copy in Safe Mode with `Ctrl+Shift+O`. Saved instruments and effects are skipped. Keep the original file intact.",
         "Add plugins one at a time in the copy to find the culprit.",
         "Check the plugin's documentation for channel configuration requirements.",
         "Update the plugin to its latest version.",
@@ -135,11 +146,11 @@ const doc: DocContent = {
     {
       type: "ol",
       items: [
-        "Arm at least one track; the transport Record button is disabled otherwise.",
+        "Finish any render, track freeze or previous take, then arm a track.",
         "Confirm the **Input Device** in Audio Settings.",
-        "Check the input channel chosen on the armed track's header.",
+        "Check the channel on every armed track. If you need input 5, enable inputs 1 through 5. For a stereo pair, both sides must be available. A missing channel can prevent the entire take from starting.",
         "Watch the track header's activity meter to confirm signal is arriving.",
-        "Make sure **Record Safe** is off on the track.",
+        "If you use punch recording, check that playback reaches the punch range.",
       ],
     },
     { type: "h3", text: "macOS: the input shows in Audio Settings but records silence" },
@@ -156,39 +167,79 @@ const doc: DocContent = {
         `If OpenStudio is not in the list, reset the permission for the app bundle only; the command is in [Audio setup](${SITE_PATHS.docs}/audio-setup).`,
       ],
     },
-    { type: "h3", text: "A MIDI controller is not in the input selector" },
+    { type: "h3", text: "Recorded clips play, but an armed audio input is silent" },
+    {
+      type: "p",
+      text: `Check the input meter, mute and routing. Stop transport and open **Options → Preferences → General → Audio input monitoring**. **Automatic** plays armed inputs through the mixer. Under **Manual**, enable **Monitor** on the track. Under **Direct**, listen through the interface mixer. Choose Automatic if you need to hear NAM Rack live. See [Audio setup](${SITE_PATHS.docs}/audio-setup#input-monitoring).`,
+    },
+    { type: "h3", text: "A take stopped early" },
+    {
+      type: "p",
+      text: `Stop recording and listen to the saved part of each track. For **Recording storage failed**, check free space on the recording drive and pause any large transfers. For an input gap, check the device and enabled channels. After a crash, try [Recover a recording](${SITE_PATHS.docs}/recording-and-editing#recover-a-take) before recording again.`,
+    },
+    { type: "h3", text: "A MIDI controller disappears or the input meter stops responding" },
     {
       type: "ol",
       items: [
-        "Connect and power the controller before launching OpenStudio.",
-        "Install the device's driver if it needs one.",
-        "Restart OpenStudio after connecting.",
-        "On Windows, confirm the device shows in Device Manager under Sound, video, and game controllers.",
+        "Connect and power the controller. OpenStudio tries to reopen a disconnected MIDI input automatically. Focus the input selector to refresh the list.",
+        "If the device is missing, check its driver and USB connection. On Windows, look in Device Manager under Sound, video, and game controllers.",
+        "Check the track input and channel. Arm the track and play a note. If the meter stays idle, stop playback and recording and click **Reconnect** beside the input selector. With **All Inputs**, choose the device from the reconnect menu.",
+        `Make a short test recording. If **No MIDI events recorded** appears, check the named tracks even if you see a new audio clip. See [Recording MIDI](${SITE_PATHS.docs}/midi-and-piano-roll#recording-midi).`,
       ],
     },
 
     { type: "h2", id: "projects-and-media", text: "Projects and media" },
+    { type: "h3", text: "Open Project brings back my unsaved changes" },
+    {
+      type: "p",
+      text: `Opening a path already in a [project tab](${SITE_PATHS.docs}/getting-started#project-tabs) activates its existing session. Save the edits you want to keep before closing that tab. To restore a saved tab session, start from one empty, unmodified project.`,
+    },
+    { type: "h3", text: "A session was interrupted or an update is waiting" },
+    {
+      type: "p",
+      text: "Choose **File → Check Interrupted Session Recovery…**. If two categories appear, choose **Project copies**. Select **Restore copy** to open an unsaved project. Check the tracks, then use **File → Save Project As…** with a new name. If an effect prevents recovery, try **Open without plugins for troubleshooting**. Keep the original project. Finish recovery before retrying an update.",
+    },
+    { type: "h3", text: "OpenStudio pauses a tab switch or queued render" },
+    {
+      type: "p",
+      text: `Check the open project first. If you edited it while a save or switch was pending, save the latest changes and try again. Reconnect any drive holding [NAM Rack files](${SITE_PATHS.docs}/nam-rack-setup#presets-and-recall). The job stays pending if OpenStudio cannot restore your session safely. For a job that reports an output or encoder error, see [Saved render jobs](${SITE_PATHS.docs}/rendering-and-export#saved-jobs).`,
+    },
+    { type: "h3", text: "The video or its original sound is missing" },
+    {
+      type: "p",
+      text: `Select the video segment in **View → Video & Export…**. Open **Edit selected video clip → Source files**. Use **Locate original picture** if you moved the movie, then **Rebuild linked audio** if its prepared WAV is missing. For an intentional audio removal, use **Restore original audio**. See [Linked video and export](${SITE_PATHS.docs}/rendering-and-export#video).`,
+    },
     { type: "h3", text: "Clips are empty or show a missing file warning" },
     {
       type: "p",
-      text: "Audio is referenced by path, not embedded, so moving or deleting source files breaks the link. The Missing Media dialog is the recovery path; the full Media Pool panel is not mounted in the current build.",
+      text: "Moving or deleting audio can break project references. Use the Missing Media dialog when opening a project, or fix several references together in the Media Pool.",
     },
     {
       type: "ol",
       items: [
-        "When prompted on load, browse to the moved files in the Missing Media dialog.",
-        "Resolve each referenced path; resolved paths are saved with the project.",
-        "If the originals are gone, re-record or re-import.",
+        "Stop playback and open **File → Project Manager / Media Pool… → Media**. Select **Check files**.",
+        "Use **Locate…** for a known file or **Search folder…** to find candidates by name. Choose the matching recording explicitly. If the search hits its limit, choose a narrower folder.",
+        "Review the full paths and choose **Apply relinks**. One Undo reverses the batch. Verify playback and save. Use **Collect audio copy…** to create a separate project folder with the audio.",
       ],
+    },
+    {
+      type: "callout", tone: "warn", label: "Before cleaning a project folder",
+      text: "Back up the folder before using **File → Clean Project Directory...**. Check each candidate against other projects, backups and plugin resources. Confirmed deletion is permanent.",
+    },
+    { type: "h3", text: "OpenStudio says it could not reset the project" },
+    {
+      type: "p",
+      text: "If a reset stopped after removing part of the session, OpenStudio blocks saving to protect the last good copy. Reopen the saved project or use **File → Check Interrupted Session Recovery…** to look for a recovery copy. Check the tracks and effects before you resume editing.",
     },
     { type: "h3", text: "The project will not save" },
     {
       type: "ol",
       items: [
         "Check the target directory is writable.",
-        "Try **Save As** (`Ctrl+Shift+S`) to a different location.",
+        "Try **File → Save Project As…** (`Ctrl+Shift+S`) to a different location.",
         "Check free disk space.",
         "Check antivirus software is not blocking writes.",
+        "If OpenStudio reports that it could not fully restore a project, effect or media link, a different folder will not resolve it. Follow the recovery prompt and reopen the last good saved project before editing further.",
       ],
     },
     { type: "h3", text: "Audio clips have no waveform" },
@@ -218,7 +269,7 @@ const doc: DocContent = {
       type: "callout",
       tone: "note",
       label: "MP3, OGG, and render controls",
-      text: "MP3 encoding and final sample-rate conversion need FFmpeg, bundled on Windows or supplied as a system `ffmpeg` on macOS/Linux. OpenStudio 0.1.09 uses a built-in OGG Vorbis encoder and removes the inactive **Resample Quality** dropdown; older builds use FFmpeg for OGG too. Selected-item sources require selected audio clips; the current dialog does not offer Metadata entry or Online render.",
+      text: "Windows packages include FFmpeg. On macOS and Linux, check that a system `ffmpeg` is on your `PATH` for MP3 or final sample-rate conversion. OGG Vorbis has a built-in encoder. For missing tags, enable **Embed file metadata** and choose WAV or MP3. OGG omits ISRC. FLAC and AIFF skip these fields.",
     },
 
     { type: "h2", id: "ai-and-pitch", text: "Stem separation and pitch windows" },
@@ -226,28 +277,28 @@ const doc: DocContent = {
     {
       type: "ol",
       items: [
-        "In OpenStudio 0.1.09, read the error and **Processing details** in **Separate Stems**. Try **Processing device → CPU only** to isolate a GPU-specific failure. Automatic mode already uses CPU when this model cannot run on the available backend, including the unsupported DirectML path.",
-        "For long inputs, consider **Process in 30-second sections to reduce memory use**, which may change section boundaries, or the supported Windows/Linux **Use rolling output buffers** path, which needs temporary disk space. Automatic mode can select rolling buffers when RAM is limited.",
-        "For an outdated runtime, use **AI Tools Setup → Repair Stem Separation**, save your work, close every OpenStudio session and reopen the app. Windows and Linux also offer this check after an update. **Open DAW** skips it for that version. Repair retains your downloaded models and waits until recording sessions close.",
+        "Start with a short excerpt. Check **AI Tools Setup → This computer** and the requirements for your chosen model. Try **CPU only** to check whether the problem is specific to the GPU. DeFormer can take minutes even on a short clip.",
+        "For BS-RoFormer SW, read **Processing details** in **Separate Stems**. Try **Process in 30-second sections to reduce memory use** for long recordings. The result can change near section boundaries. **Use rolling output buffers** needs temporary disk space and is available on supported Windows and Linux configurations.",
+        "For BS-RoFormer SW runtime repair, choose that model in **AI Tools Setup**. Open **Maintenance and diagnostics → Repair Stem Separation**. Save your work, close every OpenStudio session and reopen the app. For an installed DeFormer model, use **Verify and repair** on its own setup page.",
         `See [AI Tools setup](${SITE_PATHS.docs}/ai-runtime-setup#stem-memory) for supported configurations and precision tradeoffs. These controls may be absent in older releases. Ordinary failures appear in the dialog; full per-run logs and memory sampling require an explicitly launched qualification run.`,
       ],
     },
     { type: "h3", text: "A reopened detached pitch editor stays blank" },
     {
       type: "p",
-      text: "OpenStudio 0.1.09 waits for the pitch canvas to render with usable geometry before acknowledging readiness, including after a hidden view becomes visible. If an older build gets stuck, save the project and check the 0.1.09 release notes for this correction. When reporting a remaining failure, include whether the editor was detached, hidden or reopened and which app build you used.",
+      text: "Focus the window, then try **Dock** and **Detach** on the same clip. To locate floating plugin editors, open **File → Project Manager / Media Pool… → FX & windows** and choose **Focus window**. If the problem persists, include the editor, app version, display scale and monitor layout in your report.",
     },
 
     { type: "h2", id: "offline-support", text: "Create an offline support report" },
     {
       type: "p",
-      text: "OpenStudio 0.1.09 includes a separately launched **OpenStudio Support** companion. It can collect existing evidence or inspect a selected audio/MIDI export without a terminal or a separate Python installation. It starts only when opened explicitly, and nothing uploads automatically. Close OpenStudio before starting an operation, keep it closed until the operation finishes, then close Support before reopening the DAW.",
+      text: "**OpenStudio Support** runs separately. Save and close OpenStudio before collecting evidence or inspecting a file. Keep it closed until the operation finishes. Support requires no terminal or separate Python installation and does not upload reports automatically.",
     },
     {
       type: "kv",
       rows: [
         ["Windows", "Open **OpenStudio Support** from Start; portable folders include `OpenStudioSupport.exe`."],
-        ["macOS", "Copy both **OpenStudio.app** and **OpenStudio Support.app** from the 0.1.09 DMG into the same Applications folder. Open Support in Finder."],
+        ["macOS", "Open **OpenStudio Support.app** in Finder after quitting OpenStudio. It runs independently. After an in-app upgrade, copy Support from the matching DMG. Select **OpenStudio.app** in **App executable (optional)** to include its build identity."],
         ["Linux DEB / RPM", "Open **OpenStudio Support** from the desktop application menu."],
         ["Linux AppImage", "On the [download page](/download#linux), choose **AppImages with OpenStudio Support** when available. Extract the archive and open **OpenStudioSupport-…AppImage** after closing the DAW."],
       ],
@@ -265,7 +316,7 @@ const doc: DocContent = {
       type: "callout",
       tone: "warn",
       label: "Review before sharing",
-      text: "Redaction is best effort. Original audio, MIDI and project files are not bundled by evidence collection, but free-form text can still contain private information. Crash dumps are excluded by default; explicitly included dumps contain unredacted process memory. The tool cannot reconstruct past CPU scheduling, diagnose every glitch or prove that an export sounds correct. See the [offline Support guide](https://github.com/sdevil7th/OpenStudio/blob/1069786f2a55fdcf451b7d5b2327a73fe124fb83/docs/offline-support.md) for scope and limits.",
+      text: "Read the files before sharing. Evidence collection excludes original media and projects, but notes and paths may still contain private information. Leave optional crash dumps unchecked unless you intend to share unredacted process memory. Missing timing or recovery data cannot rule out a glitch. Export inspection cannot judge sound quality.",
     },
 
     { type: "h2", id: "keyboard-shortcuts", text: "Keyboard shortcuts" },

@@ -25,6 +25,18 @@ their bandwidth without fixing the scene change.
 
 ## Current implementation
 
+- While HTML streams in, the original intro covers the page. With scripting
+  enabled, the fallback inside `#root` skips layout until the bootstrap moves
+  it out for recovery. Privacy, Terms and Security stay visible immediately.
+  The Latin JetBrains Mono font preloads alongside Inter and Space Grotesk so
+  first-frame labels can use it without waiting for the fallback to lay out.
+- Fixed-size illustrations measure their zoom in `StageFrame` so scaling alone
+  leaves the controls and artwork intact. The fluid Home session also reuses
+  its artwork when only the scale changes. The reduced-motion frame is created
+  once per stage configuration.
+- The NAM Rack hero retains normal image priority. Signal-chain tiles keep
+  their eager image requests at low priority so they can share controls and
+  start downloading before a scroll. Artwork files and playback are unchanged.
 - Meter canvases use `stage/meterPlayback.ts` in addition to the GSAP gate.
   Each canvas must intersect the viewport and the document must be visible;
   continuous drawing also requires an active stage and normal motion. Pauses

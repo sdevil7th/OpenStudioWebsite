@@ -19,15 +19,32 @@ by GitHub releases and published release metadata, never by the local desktop ve
 
 For a local build with the same release inputs, run
 `npm run fetch-release-publish-inputs` followed by `npm run build`.
-GitHub JSON and fixed download redirects are static build outputs. Architecture detection uses the validated manifest bundled with the same deployment. A desktop release must trigger a website deploy to refresh these surfaces; no request-time GitHub API refresh is performed. See [API abuse protection](docs/api-abuse-protection.md).
+Public repository statistics refresh independently every six hours through GitHub Actions. The website build generates the dated fallback snapshot and fixed download redirects. Architecture detection uses the validated manifest bundled with the same deployment. A desktop release must trigger a website deploy to refresh those build outputs. See the [stats refresh schedule and fallback behavior](docs/api-abuse-protection.md).
 
 All dev/build starts run `sync-github-data` for the site's GitHub-derived labels and release history. Clean CI/Netlify builds require a successful fetch; local builds can reuse a verified snapshot less than 24 hours old after a temporary API failure. Published manifests/appcasts use a separate fetch path: builds automatically retrieve them when local inputs are absent, and Netlify refreshes them for every deployment, including previews. Existing valid local inputs are reused; malformed inputs fail validation instead of being silently replaced. The command above explicitly refreshes them.
 
 `GITHUB_TOKEN` authenticates site-data build/runtime requests. `OPENSTUDIO_RELEASE_SOURCE_TOKEN` (falling back to `GH_TOKEN`) authenticates published-metadata discovery. CI supplies its read-only token through both paths. Public release-asset downloads never receive these credentials. Configure the appropriate server-side token for each path when increasing API quota, and do not commit credentials or generated `release-input` files.
 
+## Coordinated 0.1.10 launch
+
+[Website PR 38](https://github.com/sdevil7th/OpenStudioWebsite/pull/38)
+accompanies [desktop PR 42](https://github.com/sdevil7th/OpenStudio/pull/42).
+The homepage, AI Tools, Features, Roadmap, blog and guides describe the same
+0.1.10 edition. Guide applicability is pinned to the [reviewed source](https://github.com/sdevil7th/OpenStudio/commit/9d99538bf0e789d3592ba425c0c1e1a375c70238).
+Before rollout compare the final desktop commit with that revision. Check the
+voice clip shortcut, translation review, subtitles, license notices and the
+Audio Units migration warning. Keep the tutorial and voice recordings private
+until a public video is approved. The animated illustration uses no audio.
+
+Keep the two PRs under review together. Stage the website against the existing
+signed release metadata. Its Download buttons must still show the published app
+until the release dispatch refreshes them. Check the published tag and installer
+URLs after the dispatch, then confirm the guides against that tag. Record
+verified tags as `release` in place of `coordinated` without changing the copy.
+
 ## Desktop release
 
-For 0.1.09, merge the reviewed website guides through the website's `develop` and `main` branches. Keep public version labels generated from the published app release. The Windows download card also links to the existing Microsoft Store product. Add the Ubuntu App Center link only after the public `openstudio` entry serves the expected amd64 stable revision. Microsoft certification, Snap review and website deployment can finish at different times.
+Merge the reviewed website guides through the website's `develop` and `main` branches. Keep public version labels generated from the published app release. The Windows download card also links to the existing Microsoft Store product. Add the Ubuntu App Center link only after the public `openstudio` entry serves the expected amd64 stable revision. Microsoft certification, Snap review and website deployment can finish at different times.
 
 Wait for the website's `main` build to finish and verify its live feeds before issuing the desktop tag. Production builds verify the desktop manifest with the public Ed25519 key in the app's `Source/UpdatePublicKey.h` and compare the visible metadata with the signed payload. Coordinate any change to this public key with the desktop updater. Before deployment the workflow matches the built download links, sizes and version to GitHub's most recently published stable desktop release. It also checks the signed installer hashes against GitHub's asset digests when available. A replay of a superseded dispatch stops before deployment.
 

@@ -11,20 +11,22 @@ const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLa
  * the frame like the screenshot it replaces (the UI is vector apart from the
  * 96 px knob sprites, which stay crisp to about 1.6×).
  */
-export const useStageScale = (ref: RefObject<HTMLElement>, designWidth: number) => {
-  const [scale, setScale] = useState(1);
+const useStageScale = (ref: RefObject<HTMLElement>, designWidth: number, fittedScale?: number) => {
+  // The client mounts behind a hidden root. Start at its measured scale so
+  // the first visible frame already fits. Static artwork uses its SVG viewBox.
+  const [scale, setScale] = useState(0);
 
   useBrowserLayoutEffect(() => {
     const outer = ref.current;
-    if (!outer) return;
+    if (!outer || fittedScale !== undefined) return;
     const measure = () => setScale(outer.clientWidth / designWidth);
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(outer);
     return () => observer.disconnect();
-  }, [ref, designWidth]);
+  }, [ref, designWidth, fittedScale]);
 
-  return scale;
+  return fittedScale ?? scale;
 };
 
 /**
@@ -53,7 +55,8 @@ interface StageFrameProps {
   outerRef: RefObject<HTMLDivElement>;
   width: number;
   height: number;
-  scale: number;
+  /** The fluid session measures its own available width with useStageFit. */
+  scale?: number;
   /** Read by assistive tech; the stage itself is an image, not a control. */
   label: string;
   className?: string;
@@ -67,8 +70,10 @@ interface StageFrameProps {
  * sits in. Watched, not operated: `.daw-session--showcase` turns pointer
  * events off for the whole stage (see daw.css).
  */
-export const StageFrame = ({ outerRef, width, height, scale, label, className, children, data }: StageFrameProps) => {
+export const StageFrame = ({ outerRef, width, height, scale: fittedScale, label, className, children, data }: StageFrameProps) => {
   const staticRender = useContext(StaticRenderContext);
+  // Keep the element tree supplied by the stage intact when only its zoom changes.
+  const scale = useStageScale(outerRef, width, fittedScale);
   const dataAttributes = Object.fromEntries(
     Object.entries(data ?? {})
       .filter(([, value]) => value !== undefined)

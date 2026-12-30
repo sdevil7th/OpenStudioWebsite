@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { ArrangementLanes, arrangementHeight } from "../ArrangementLanes";
 import { BigClockLite } from "../BigClockLite";
 import { rowMetrics } from "../clipArt";
-import { StageFrame, useStageScale } from "../stage/StageFrame";
+import { StageFrame } from "../stage/StageFrame";
 import type { StageProps } from "../stage/LiveStage";
 import { useStageTimeline } from "../stage/useStageTimeline";
 import { TRACK_HEADER_WIDTH } from "../TrackHeaderLite";
@@ -17,12 +17,11 @@ const HEADER_WIDTH = TRACK_HEADER_WIDTH;
 const LABELS: Record<ArrangementVariant, string> = {
   default: "OpenStudio arrangement: a clip is split with the razor, dragged to the grid, and the section is looped.",
   recording: "OpenStudio arrangement: a vocal take is punched in over four bars while the band plays.",
-  stems: "OpenStudio arrangement: BS Roformer separates a full mix and six stems arrive as new tracks.",
+  stems: "OpenStudio arrangement: BS-RoFormer SW separates a full mix and six stems arrive as new tracks.",
 };
 
 const ArrangementStage = ({ variant = "default", priority, className }: StageProps) => {
   const outerRef = useRef<HTMLDivElement>(null);
-  const scale = useStageScale(outerRef, STAGE_WIDTH);
   const kind = (variant in SPECS ? variant : "default") as ArrangementVariant;
   const state = useStageTimeline(SPECS[kind], { scope: outerRef, priority, startDelay: 0.6 });
 
@@ -43,7 +42,6 @@ const ArrangementStage = ({ variant = "default", priority, className }: StagePro
       height={STAGE_HEIGHT}
       label={LABELS[kind]}
       outerRef={outerRef}
-      scale={scale}
       width={STAGE_WIDTH}
     >
       <TransportLite

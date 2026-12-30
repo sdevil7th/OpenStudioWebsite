@@ -33,12 +33,12 @@ export const DocBlockView = ({ block }: { block: DocBlock }) => {
       );
     case "table":
       return (
-        <div className="sp-card sp-card--tight sp-scroll-x sp-doc-table-wrap">
-          <table className="sp-doc-table">
+        <div className="sp-card sp-card--tight sp-scroll-x sp-doc-table-wrap" data-table={block.layout}>
+          <table className="sp-doc-table" data-layout={block.layout}>
             <thead>
               <tr>
                 {block.head.map((cell, index) => (
-                  <th key={index}>{renderInline(cell)}</th>
+                  <th key={index} scope="col">{renderInline(cell)}</th>
                 ))}
               </tr>
             </thead>
@@ -46,7 +46,12 @@ export const DocBlockView = ({ block }: { block: DocBlock }) => {
               {block.rows.map((row, rowIndex) => (
                 <tr key={rowIndex}>
                   {row.map((cell, cellIndex) => (
-                    <td key={cellIndex}>{renderInline(cell)}</td>
+                    <td key={cellIndex}>
+                      {block.layout === "shortcuts" && cellIndex > 0 && (
+                        <span className="sp-doc-key-platform" aria-hidden="true">{block.head[cellIndex]}</span>
+                      )}
+                      {renderInline(cell)}
+                    </td>
                   ))}
                 </tr>
               ))}
