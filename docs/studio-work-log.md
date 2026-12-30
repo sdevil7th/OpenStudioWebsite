@@ -296,3 +296,7 @@ Updated [Studio preview](studio-preview.md) against the private app worktree. Co
 ## 2026-12-30 · Private input and return checks at `99694975`
 
 From website `6761a58`, updated the private maintainer guide only. Covered named input discovery, Quick return, provider and model review, dashboard expiry and showcase permissions. The app ledger records 68 Local, 20 Testing, five desktop and six deferred workflows. Two private V2309 captures stayed on the phone. The Audient stereo meter opened, eight-channel access failed and no loopback was connected. Both sync pilots stayed offline. No homepage, deployment, public listing or billing changes.
+
+## 2026-12-30 · Editor controls at `5fd7fd1a`
+
+Updated the private guide from website `38e9a0d`. Covered the desktop merge, clip tools, paste and slip, track keyboard focus, per-strip effects, numeric levels, Solo Safe, import tempo and desktop transfer notices. Documentation only. No public claims, deploy, download or sign-in changes.

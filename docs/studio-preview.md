@@ -1,8 +1,18 @@
 # Studio preview and release kits
 
-**Maintainer draft · 30 December 2026.** The local editor described here is OpenStudio `99694975` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 30 December 2026.** The local editor described here is OpenStudio `5fd7fd1a` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
 
-### Private testing at `99694975`
+### Private editing and mixing at `5fd7fd1a`
+
+This guide covers a local development branch with the desktop 0.1.10 changes. The public website, downloads and private pilot remain unchanged.
+
+- **Edit clips.** Use **Clip tool** on a selected clip or the three controls on the wide project bar. Select, Split and Mute stay active between edits. Escape returns to Select. Custom shortcuts take priority. In **More edits → Slip audio**, adjust the source while keeping the clip in place. Review the frame and rows before pasting.
+- **Choose a track.** Select a mixer strip without losing your clip selection. When a track button has focus, the OpenStudio profile uses M to mute, S to solo and Delete to confirm track removal.
+- **Mix on a phone.** The mixer opens on channel strips. Tap FX to open channel controls. The adjacent power button bypasses existing inserts. Use the dB field under a fader for precise entry up to 0 dB. A completed, pending tempo suggestion can survive a level change on the same recording.
+- **Keep a guide playing.** Enable **Solo Safe** in Track properties or the mixer channel. It stays audible during other track solos, subject to mute and routing. Use the current editor for projects with this setting. Keep a backup before moving between builds.
+- **Review desktop returns.** Check warnings about missing effects and previously saved input monitoring or recording arms. Keep the desktop original for detailed dialogue metadata, plug-ins and further editing. Use a rendered reference for sound comparisons.
+
+### Earlier private testing at `99694975`
 
 The private showcase reached the local test baseline. Twenty workflows still require verification. No public access, hosted music, sign-in or billing changes are included.
 
