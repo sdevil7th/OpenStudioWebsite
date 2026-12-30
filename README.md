@@ -79,7 +79,7 @@ coordinated MiniMax/Stable Audio release wording.
 
 The optional browser Studio link stays disabled by default. The [Studio rollout guide](docs/studio-platform.md#verify-the-optional-studio-entry) covers its build flag, isolation, tests and rollback. See the [development log](docs/studio-work-log.md) for tested behavior and remaining gates.
 
-Use Node.js 22.12 or newer (CI uses Node 22). Dev/build startup fetches current GitHub repository and release data. Clean builds require internet access; local builds can reuse a previously verified snapshot less than 24 hours old during a temporary API outage or quota limit. `GITHUB_TOKEN` increases the API rate limit, and CI supplies its read-only token. Run `npm run sync-github-data` separately when refreshing generated release data.
+Use Node.js 24 or later. Run `nvm use` to match the Node.js 26.15.1 LTS version used by CI and Netlify. Dev/build startup fetches current GitHub repository and release data. Clean builds require internet access; local builds can reuse a previously verified snapshot less than 24 hours old during a temporary API outage or quota limit. `GITHUB_TOKEN` increases the API rate limit, and CI supplies its read-only token. Run `npm run sync-github-data` separately when refreshing generated release data.
 
 A build also retrieves the published release manifests and appcasts when local
 release inputs are absent. Valid existing inputs can be reused locally; Netlify

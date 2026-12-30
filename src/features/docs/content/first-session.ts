@@ -3,12 +3,12 @@ import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
-  updated: "2026-12-19",
-  appReference: { commit: "f0ad8a45c52e366ba91d34e003438bcc55b011d4", channel: "development" },
+  updated: "2026-12-28",
+  appReference: { commit: "9d99538bf0e789d3592ba425c0c1e1a375c70238", channel: "coordinated", version: "0.1.10" },
   blocks: [
     {
       type: "p",
-      text: `Record a guitar riff through NAM Rack, build a drum groove around it and export the mix. Start with [Getting started](${SITE_PATHS.docs}/getting-started) if you have yet to hear playback. This walkthrough uses the development build and the default OpenStudio keyboard profile. Use \`Cmd\` for \`Ctrl\` on macOS unless a different shortcut is shown.`,
+      text: `Record a guitar riff through NAM Rack, build a drum groove around it and export the mix. Start with [Getting started](${SITE_PATHS.docs}/getting-started) if you have yet to hear playback. This walkthrough uses the default OpenStudio keyboard profile. Use \`Cmd\` for \`Ctrl\` on macOS unless a different shortcut is shown.`,
     },
 
     { type: "h2", id: "set-the-tempo", text: "Set the tempo and save" },
@@ -39,7 +39,8 @@ const doc: DocContent = {
         "Check the topology badge. **RAW / AMP ONLY** needs a cabinet IR in the Cab stage; **CAB EMBEDDED** is a full rig and bypasses it.",
         "Set the input trim, then open the tuner. It listens to the dry input.",
         "With the default Automatic monitoring, click the record-arm circle to hear the guitar through the amp, even while stopped. Check the dry level at your interface and aim for input peaks around −12 to −6 dB.",
-        "Press `R`, play, and press Record again or `Space` to finish. `Ctrl+R` and numpad `*` also record. Wait for the new take to appear selected on the timeline. Press `Delete` to discard it. Use `1` or `Home` to return to the project start.",
+        "Press `R` and wait for the recording indicator before playing. Press Record again or `Space` to finish. `Ctrl+R` and numpad `*` also record.",
+        "Check that your new take is selected on the timeline. Disarm the track, press `Home` to return to the start and press `Space` to listen back. If you want to discard the take, stop playback, check the selection and press `Delete`. Undo brings it back.",
       ],
     },
     {
@@ -115,7 +116,7 @@ const doc: DocContent = {
     },
     {
       type: "p",
-      text: `Sends, the routing matrix, and automation are in [Mixing & routing](${SITE_PATHS.docs}/mixing-and-routing).`,
+      text: `To hear the groove on its own, click **S** on the drum track. Click it again to hear the whole mix before exporting. See [Mixing & routing](${SITE_PATHS.docs}/mixing-and-routing#volume-pan-solo-mute) for Solo, sends and automation.`,
     },
 
     { type: "h2", id: "render", text: "Render the song" },

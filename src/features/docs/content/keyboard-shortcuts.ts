@@ -3,14 +3,14 @@ import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
-  updated: "2026-12-19",
-  appReference: { commit: "f0ad8a45c52e366ba91d34e003438bcc55b011d4", channel: "development" },
+  updated: "2026-12-28",
+  appReference: { commit: "9d99538bf0e789d3592ba425c0c1e1a375c70238", channel: "coordinated", version: "0.1.10" },
   blocks: [
-    { type: "p", text: "Want to find a command without looking up the key? Open **Help → Command Palette** with `Ctrl+Shift+P` on Windows or Linux, or `Cmd+Shift+P` on macOS. Search by name, description, keyword or binding. Use the arrow keys to choose a result and press `Enter`. An unavailable action tells you what it needs." },
+    { type: "p", text: "Press `Ctrl+Shift+P` on Windows or Linux, or `Cmd+Shift+P` on macOS, to open the **Command Palette**. You can also find it in **Actions** or **Help**. Type a name, description, keyword or shortcut. Use the arrow keys to choose a result and press `Enter`. An unavailable action tells you what it needs." },
     { type: "h2", id: "how-to-read-this-page", text: "How to read this page" },
     {
       type: "p",
-      text: "The keyboard tables show the **OpenStudio** profile active on a fresh install, with separate Windows/Linux and macOS columns. The app's portable keyboard `Ctrl` maps to Cmd on macOS, and its legacy keyboard `Alt` maps to physical Ctrl on macOS. Mouse gestures use `Primary` for Ctrl/Cmd and `Alt/Option` for physical Alt/Option.",
+      text: "The tables use the **OpenStudio** profile. Where one shortcut covers all three systems, `Primary` means `Ctrl` on Windows and Linux or `Cmd` on macOS. For keyboard shortcuts with `Alt`, check the Mac column. For example, `Ctrl+Alt+T` becomes `Cmd+Ctrl+T`. For mouse gestures, `Alt/Option` means the physical Alt or Option key.",
     },
     {
       type: "p",
@@ -20,13 +20,30 @@ const doc: DocContent = {
       type: "callout",
       tone: "note",
       label: "Help and guided setup",
-      text: "`F1` opens the **Help Reference**, a searchable guide to the app. Choose **Help → Keyboard, Mouse & Trackpad** to search bindings, or open **Actions** to revisit recent commands. **Help → Getting Started Guide** walks through navigation gestures and the first-session hotkeys.",
+      text: "`F1` opens the **Help Reference**, a searchable guide to the app. Choose **Help → Keyboard, Mouse & Trackpad** to search bindings, or **Actions → Recent Actions** to repeat a command. **Help → Getting Started Guide** walks through navigation gestures and the first-session hotkeys.",
     },
+
+    { type: "h2", id: "voice-and-video-actions", text: "Find the commands for a narrated demo" },
+    { type: "p", text: "Already recorded a sentence on a track? Select its audio clip on the timeline. Open the Command Palette, type `my voice` and choose **Use as voice reference**. Check the track name and play the preview. You can use the recording directly without exporting it first. With the default profile, press `F1` for Help Reference. Open **Help → Keyboard, Mouse & Trackpad** to check the bindings on your computer." },
+    { type: "p", text: "These commands start without a shortcut in the OpenStudio profile. Search for the bold names in the Command Palette, or assign your own keys in **Keyboard, Mouse & Trackpad**." },
+    {
+      type: "table",
+      head: ["What you want to do", "Command to search for"],
+      rows: [
+        ["Install a model or check your hardware", "**Open AI Tools Setup** opens the same window as **AI** at the top right."],
+        ["Hear the drums or bass on their own", "Select a song clip on the timeline and choose **Separate Selected Audio Clip into Stems**. Use **Stem Results & History** to hear or insert the results."],
+        ["Try a different version of generated music", "Use **AI Alternatives & History** to compare takes."],
+        ["Add narration at the playhead", "**Speech & Voices** opens **Narrate**. You can also use **Insert → Text to Speech…**."],
+        ["Import a screen recording or export the finished video", "Choose **Video & Export**. **Toggle Video Window** shows or hides the preview."],
+        ["Match speech to the video or translate a line", "**Dialogue & Dubbing** opens **Dub to picture**."],
+      ],
+    },
+    { type: "p", text: `See [AI Tools setup](${SITE_PATHS.docs}/ai-runtime-setup) for downloads and [Speech and dubbing](${SITE_PATHS.docs}/speech-and-dubbing) for recording, reviewing and inserting a take.` },
 
     { type: "h2", id: "default-profile", text: "Default keyboard profile" },
     {
       type: "p",
-      text: "Choose a shortcut by the part of the app you are working in. With a track header selected, `S` solos that track. On the timeline it splits clips at the playhead. Menus and the Command Palette use the editor you opened them from.",
+      text: "The part of the app receiving your keystrokes has focus. With the track controls focused, `S` toggles Solo for the selected tracks. With the timeline focused, `S` splits clips at the playhead. Menus and the Command Palette use the editor you opened them from.",
     },
 
     { type: "h3", text: "Transport" },
@@ -52,7 +69,7 @@ const doc: DocContent = {
       type: "callout",
       tone: "note",
       label: "Click-only shortcut",
-      text: "Ctrl+Shift+Space (Cmd+Shift+Space on macOS) mirrors Play click only / Stop click only in Metronome Settings, including with the dialog closed. It is assigned in all 19 built-in profiles and can be customized or disabled. It changes standalone practice only. Transport, recording and Enable remain unchanged. If Enable is on during playback or recording, Stop click only can leave the transport-driven click sounding. Plain Space continues to start/stop transport, including an active recording. The Play/Pause button can pause separately.",
+      text: "To practise to a click before recording, press `Primary+Shift+Space` twice, once to start and again to stop. This works in all 19 built-in profiles unless you change it. If you still hear a click during playback or recording, check **Enable** in **Metronome Settings**. That setting is independent. With the timeline focused, `Space` starts or stops playback and finishes an active recording.",
     },
 
     { type: "h3", text: "File" },
@@ -74,6 +91,8 @@ const doc: DocContent = {
         ["Quit", "`Ctrl+Q`", "`Cmd+Q`"],
       ],
     },
+
+    { type: "p", text: "To keep your song open while you work on another project, choose **File → Project Tabs → Open Project in New Tab…**. For a blank tab, choose **New Project Tab**. These commands and **Close Project Tab** have no default keys. Search for their full names to assign them separately from New, Open and Close Project." },
 
     { type: "h3", text: "Edit" },
     {
@@ -164,8 +183,8 @@ const doc: DocContent = {
         ["Help Reference", "`F1`", "`F1`"],
         ["Keyboard, Mouse & Trackpad", "Options or Help menu", "Options or Help menu"],
         ["Zoom to Time Selection", "`Ctrl+Shift+E`", "`Cmd+Shift+E`"],
-        ["Zoom In", "`+`, `=`, numpad `+`, `Ctrl++` retained", "`+`, `=`, numpad `+`, `Cmd++` retained"],
-        ["Zoom Out", "`-`, numpad `-`, `Ctrl+-` retained", "`-`, numpad `-`, `Cmd+-` retained"],
+        ["Zoom In", "`+`, `=`, numpad `+`, `Ctrl++` or `Ctrl+=`", "`+`, `=`, numpad `+`, `Cmd++` or `Cmd+=`"],
+        ["Zoom Out", "`-`, numpad `-` or `Ctrl+-`", "`-`, numpad `-` or `Cmd+-`"],
         ["Zoom to Full Project", "`Ctrl+0`", "`Cmd+0`"],
         ["Save Screenset 1", "`Ctrl+Shift+1`", "`Cmd+Shift+1`"],
         ["Save Screenset 2", "`Ctrl+Shift+2`", "`Cmd+Shift+2`"],
@@ -182,6 +201,7 @@ const doc: DocContent = {
     },
 
     { type: "h3", text: "Navigation" },
+    { type: "p", text: "Select an audio clip on the timeline. A transient is a sudden change in the sound, like the start of a drum hit. Use these keys to move the playhead between hits." },
     {
       type: "table",
       layout: "shortcuts",
@@ -199,7 +219,7 @@ const doc: DocContent = {
       head: ["Action", "Windows / Linux", "macOS"],
       rows: [
         ["Preferences", "`Ctrl+,`", "`Cmd+,`"],
-        ["Tap Tempo", "`T`", "`T`"],
+        ["MIDI Panic", "`Ctrl+Alt+P`", "`Cmd+Ctrl+P`"],
       ],
     },
 
@@ -220,8 +240,9 @@ const doc: DocContent = {
         ["Invert MIDI Note Pitches", "via menu or command palette", "via menu or command palette"],
         ["Select All Notes", "`Ctrl+A`", "`Cmd+A`"],
         ["Piano Roll Range Tool", "`Ctrl+Shift+R`", "`Cmd+Shift+R`"],
-        ["Pitch Editor Select Tool", "`V`", "`V`"],
-        ["MIDI Panic", "`Ctrl+Alt+P`", "`Cmd+Ctrl+P`"],
+        ["Cut / Copy / Paste", "`Ctrl+X` / `Ctrl+C` / `Ctrl+V`", "`Cmd+X` / `Cmd+C` / `Cmd+V`"],
+        ["Duplicate MIDI Selection", "`Ctrl+D`", "`Cmd+D`"],
+        ["Delete MIDI Selection or Range", "`Delete` or `Backspace`", "`Delete` or `Backspace`"],
       ],
     },
     {
@@ -245,10 +266,11 @@ const doc: DocContent = {
         ["Piano Roll · Split / Glue / Mute / Velocity", "`B` / `G` / `M` / `Y`"],
         ["Piano Roll · Line / Zoom / Pan / Range", "`L` / `Z` / `H` / `Primary+Shift+R`"],
         ["Piano Roll · Repeat the selection or range", "`Shift+R`"],
-        ["Piano Roll · Move notes left or right by the step size", "`Shift+Left` or `Shift+Right`"],
+        ["Piano Roll · Move selected notes by one grid division", "`Left` or `Right`"],
+        ["Piano Roll · Move selected notes by the step size", "`Shift+Left` or `Shift+Right`"],
         ["Piano Roll · Transpose a semitone / octave", "`Up` or `Down` / hold `Shift` for octaves"],
         ["Step Input · Enter notes / add a sharp", "`A` to `G` / hold `Shift`"],
-        ["Step Input · Move cursor / change octave", "`Left` or `Right` / `Up` or `Down`"],
+        ["Step Input · Move cursor / change octave with no notes selected", "`Left` or `Right` / `Up` or `Down`"],
         ["Pitch Editor · Select / Drift / Vibrato", "`V` / `2` / `3`"],
         ["Pitch Editor · Transition / Draw / Split", "`4` / `5` / `6`"],
         ["Pitch Editor · Move a semitone / 10 cents", "`Up` or `Down` / hold `Shift` for 10 cents"],
@@ -258,6 +280,7 @@ const doc: DocContent = {
       ],
     },
     { type: "p", text: "After a complete recording, a timeline `Delete` removes the new clips together. Check the focus first. In track controls or the mixer that key can remove tracks. Use **View → Undo History** to inspect your edits. The Pitch Editor uses its own Undo history." },
+    { type: "p", text: "While typing in **Speech & Voices**, `Primary+Z` edits the text. To undo a change to a take, move focus out of the text box and check whether **Undo** is available in the workspace. If the latest change belongs to another part of the project, return there first." },
 
     { type: "h2", id: "workspace-navigation", text: "Navigate with the keyboard" },
     { type: "p", text: "Open **View → Navigate Workspace & Clips…**. Choose a panel, track or clip. **Reveal** expands any closed parent folders, which you can undo. **Edit MIDI** opens or focuses the Piano Roll. Search for **Focus Track Controls**, **Focus Timeline**, **Focus Transport**, **Focus Mixer**, **Focus MIDI Editor** or **Focus Main Toolbar** to give those destinations keys of their own. These commands start unassigned." },
@@ -268,7 +291,7 @@ const doc: DocContent = {
     { type: "h2", id: "mouse-and-scroll-gestures", text: "Mouse and scroll gestures" },
     {
       type: "p",
-      text: "Most gestures live on the timeline. `Primary+Scroll` zooms around the pointer, from 1 to 1000 pixels per second. The rest are in the table.",
+      text: "Point at the part of the timeline you want to inspect. Use `Primary+Scroll` to zoom around that point. On a trackpad that sends pinch gestures, you can also pinch over the timeline, Piano Roll or Pitch Editor. A two-finger scroll can move the view in both directions.",
     },
     {
       type: "table",
@@ -370,7 +393,8 @@ const doc: DocContent = {
       items: [
         "Search for the action and check its scope. For example, `Primary+J` in the Pitch Editor merges pitch notes. On the timeline `Ctrl/Cmd+J` joins selected MIDI clips.",
         "Expand **Custom profiles & platform overrides**, choose **Edit overrides for** and select **All platforms**, one operating system or **Other / fallback**. A platform-specific list replaces the shared list on that platform.",
-        "Choose **Add key**, press your combination and review conflicts. Repeat to give the same command several bindings.",
+        "Choose **Add key** beside the action, then press your combination. Clicking the action name runs the command. Press `Esc` to cancel while OpenStudio is listening.",
+        "If another action uses the same key, check the listed editors and platforms before accepting the conflict. Repeat **Add key** to give the same command several bindings.",
         "Use **Disable** to leave it unassigned or **Inherit** to go back to the base mapping.",
       ],
     },

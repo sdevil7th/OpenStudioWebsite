@@ -3,15 +3,16 @@ import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
-  updated: "2026-12-19",
-  appReference: { commit: "f0ad8a45c52e366ba91d34e003438bcc55b011d4", channel: "development" },
+  updated: "2026-12-28",
+  appReference: { commit: "9d99538bf0e789d3592ba425c0c1e1a375c70238", channel: "coordinated", version: "0.1.10" },
   blocks: [
     {
       type: "p",
       text: "Start with a saved project and a short test take. If you have no microphone or instrument connected, follow the starter session below. It uses sounds included with OpenStudio.",
     },
 
-    { type: "callout", tone: "note", label: "Which version am I using?", text: "This guide includes features in the development build. Check the release notes for your download if a menu item is missing." },
+    { type: "callout", tone: "note", label: "Which version am I using?", text: "These steps cover OpenStudio 0.1.10. If a command is missing, check your installed version and look it up in the Command Palette." },
+    { type: "p", text: `Here to narrate a video? Follow [Voice cloning from a track](${SITE_PATHS.docs}/speech-and-dubbing#voice-reference) if you have recorded a sentence. You can also [try a stock voice](${SITE_PATHS.docs}/speech-and-dubbing#first-reading) without a microphone.` },
     { type: "h2", id: "download-and-install", text: "Download and install" },
     {
       type: "p",
@@ -26,7 +27,7 @@ const doc: DocContent = {
         ],
         [
           "macOS",
-          "Open the DMG and drag OpenStudio into Applications. Copy OpenStudio Support to the same folder if you want the offline troubleshooting tools.",
+          `In Finder, drag OpenStudio and the optional OpenStudio Support app from the DMG into the same Applications folder. Eject the DMG and open the installed app. If macOS cannot verify the developer, follow the [first launch instructions](${SITE_PATHS.docs}/troubleshooting#install-and-launch).`,
         ],
         [
           "Linux",
@@ -62,7 +63,7 @@ const doc: DocContent = {
     },
     {
       type: "p",
-      text: "Press `F1` at any time for the searchable Help Reference, and `Ctrl+Shift+P` for the Command Palette, which searches registered app actions without you having to remember a menu location.",
+      text: "With the main workspace active, press `F1` for the searchable **Help Reference**. Press `Ctrl+Shift+P` for the **Command Palette** to find a command by name.",
     },
     {
       type: "p",
@@ -76,7 +77,11 @@ const doc: DocContent = {
     { type: "h2", id: "audio-device", text: "Audio device and buffer size" },
     {
       type: "p",
-      text: "Open **View → Audio Settings…** or click the gear icon in the main toolbar. Pick your audio system and device, choose a sample rate (44.1 or 48 kHz are standard), and start with a 256-sample buffer. Drop to 128 once you know the machine keeps up; lower buffers mean less latency and more CPU.",
+      text: "On Mac, use **Tab** or **Shift+Tab** to cycle through controls in Audio Settings and the standalone Plugin Browser. With the default shortcuts, **Escape** closes the dialog.",
+    },
+    {
+      type: "p",
+      text: "Open **View → Audio Settings…** or click the gear icon in the main toolbar. Pick your audio system and device, choose a sample rate (44.1 or 48 kHz are standard), and start with a 256-sample buffer. Check **Active audio** after applying the settings. If you hear a delay, try 128 samples and listen for clicks.",
     },
     {
       type: "kv",
@@ -138,6 +143,11 @@ const doc: DocContent = {
       text: "Prefer to start from a file? **Insert → Media file…** (or the `Insert` key) places WAV, AIFF, FLAC, MP3, or OGG audio at the playhead on the selected track.",
     },
 
+    {
+      type: "callout", tone: "note", label: "Save New Version",
+      text: "With `Song.osproj` open, **File → Save New Version** tries to create `Song_v2.osproj`. If that name is taken, both files stay intact and Save still targets the original. Choose **File → Save Project As…** and give the new copy an unused name.",
+    },
+
     { type: "h2", id: "project-tabs", text: "Keep another project open" },
     {
       type: "p",
@@ -145,11 +155,24 @@ const doc: DocContent = {
     },
     {
       type: "p",
-      text: "Opening a project already in another tab brings its existing edits forward. To reload it in Safe Mode, save your work and close that tab first. Check every modified tab before quitting.",
+      text: "Opening a project already in another tab brings its existing edits forward, even if you used a link to the file. To reload it in Safe Mode, save your work and close that tab first. Check every modified tab before quitting.",
     },
     {
       type: "p",
       text: "Use **Save Tab Session** to keep a local checkpoint of your tabs and views. Choose **Restore Tab Session** from a single empty, unmodified project. Restored tabs are marked modified and do not recover Undo history after restart. Keep saving your project files and backing up their media.",
+    },
+    {
+      type: "p",
+      text: "You cannot save over another tab’s file. When you restore a session with duplicate paths, only the first tab keeps the path. Review the other copies and use **File → Save Project As…** to give each a new name.",
+    },
+    {
+      type: "p",
+      text: `If you edit during a save, check the modified tab and save again before closing it. If OpenStudio stops a tab switch, check for missing media or a disconnected drive. See [Projects and media](${SITE_PATHS.docs}/troubleshooting#projects-and-media).`,
+    },
+    { type: "h2", id: "video-demo", text: "Add a voice to a screen recording" },
+    {
+      type: "p",
+      text: `Use **View → Video & Export… → Import linked video**. Add an audio track and record one sentence. Select the recorded clip, open **View → Speech & Voices…** and choose **Add my voice**. You can use that clip directly. See [Speech & Voices](${SITE_PATHS.docs}/speech-and-dubbing) for setup and [Video export](${SITE_PATHS.docs}/rendering-and-export#video) to save the finished movie.`,
     },
   ],
 };

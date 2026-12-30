@@ -14,7 +14,7 @@ export type DocBlock =
   | { type: "p"; text: string }
   | { type: "ul"; items: string[] }
   | { type: "ol"; items: string[] }
-  | { type: "table"; head: string[]; rows: string[][]; layout?: "shortcuts" }
+  | { type: "table"; head: string[]; rows: string[][]; layout?: "shortcuts" | "models" }
   | { type: "code"; lang?: string; code: string }
   | { type: "callout"; tone: "warn" | "note" | "good"; label: string; text: string }
   | { type: "shot"; src: string; alt: string; caption?: string }
@@ -37,6 +37,8 @@ export interface DocContent {
   /** ISO date of the last content pass. */
   updated: string;
   /** Explicit source verification; never inferred from whichever release is newest. */
-  appReference: { commit: string; channel: "development" | "release"; version?: string };
+  appReference:
+    | { commit: string; channel: "development" }
+    | { commit: string; channel: "coordinated" | "release"; version: string };
   blocks: DocBlock[];
 }

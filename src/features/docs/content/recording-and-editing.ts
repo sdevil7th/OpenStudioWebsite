@@ -3,8 +3,8 @@ import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
-  updated: "2026-12-19",
-  appReference: { commit: "f0ad8a45c52e366ba91d34e003438bcc55b011d4", channel: "development" },
+  updated: "2026-12-28",
+  appReference: { commit: "9d99538bf0e789d3592ba425c0c1e1a375c70238", channel: "coordinated", version: "0.1.10" },
   blocks: [
     { type: "p", text: `Start with a short test take. Check the signal from each input, listen back and make sure you can hear the same detail you played. For controllers, see [MIDI & piano roll](${SITE_PATHS.docs}/midi-and-piano-roll). The [keyboard and mouse defaults](${SITE_PATHS.docs}/keyboard-shortcuts) here use the OpenStudio profile. Primary means Ctrl on Windows and Linux or Cmd on macOS. Use Cmd for Ctrl unless both platforms are listed.` },
 
@@ -33,6 +33,7 @@ const doc: DocContent = {
     },
 
     { type: "h2", id: "recording", text: "Recording, record modes, and loops" },
+    { type: "p", text: `For voice cloning, record one clear sentence on its own track. After you stop, [use the clip as a voice reference](${SITE_PATHS.docs}/speech-and-dubbing#voice-reference). Mute the original track when listening to the new narration.` },
     { type: "p", text: "A fresh recording waits while OpenStudio prepares files and buffers for every armed input. Wait for the recording indicator before you play. **Cancel recording preparation** or **Stop** cancels a pending start. Changing the device or armed inputs during preparation cancels that start too." },
     {
       type: "ol",
@@ -73,6 +74,17 @@ const doc: DocContent = {
     { type: "h3", text: "If a take stops accepting audio" },
     { type: "p", text: "If you see **Recording storage failed** or an input gap warning, stop recording. Other tracks can keep running after the affected one stops. Listen to the saved portion and check its length. OpenStudio retains the uninterrupted audio up to the first loss. It cannot fill in missed audio." },
     { type: "p", text: "Check drive space and speed for a storage warning. For an input gap, check the device, enabled channels and buffer. Record a short test across the whole group before trying again. The recording reserve absorbs brief disk delays without adding monitoring latency. It is separate from the audio device buffer." },
+    { type: "h2", id: "recover-a-take", text: "Recover a recording after an interruption" },
+    {
+      type: "ol",
+      items: [
+        "Open the project where the take belongs. Choose **File → Check Interrupted Session Recovery…**. If you see two categories, choose **Recordings & AI work**.",
+        "Find **Interrupted recording** and check the track, file and recoverable duration. Choose **Preview copy**. OpenStudio makes a separate audio file from the complete samples that reached the drive. It keeps the original.",
+        "Set **Import destination** to a new audio track or choose an existing one. Choose **Import recovered audio**. Check the start and end against the other tracks. You can undo the import.",
+        "Save the project with the recovered audio. If the take ends early, record the missing passage again. Pause large file transfers and check available space before recording.",
+      ],
+    },
+    { type: "p", text: `To recover the whole session, see [Project copies](${SITE_PATHS.docs}/troubleshooting#projects-and-media). A project copy and a repaired recording are separate choices.` },
 
     { type: "h2", id: "metronome", text: "Practise with a click" },
     { type: "p", text: "Use `K` to switch the transport metronome on or off. For independent practice, choose **Options → Metronome Settings… → Play click only** or press `Ctrl+Shift+Space`. Use the same shortcut to stop practice. If the transport metronome is enabled it can still sound during playback and recording." },
@@ -144,6 +156,7 @@ const doc: DocContent = {
     { type: "p", text: "Use `Ctrl+Z` to undo and `Ctrl+Shift+Z` to redo. Open **View → Undo History** (`Ctrl+Alt+Z` on Windows or Linux, `Cmd+Ctrl+Z` on macOS) to jump between edits. History from an earlier session is for reference only." },
 
     { type: "h2", id: "time-selection-razor-ripple", text: "Time selection, razor, and ripple" },
+    { type: "p", text: "When you drag on the ruler to set a loop during playback, the view stays still until you release the mouse. Automatic scrolling then resumes if enabled." },
     {
       type: "p",
       text: "The blue **Time selection** shows its start, end and duration. Use its controls to select the clips inside, set the loop or clear the selection. **Edit** offers **Cut within Time Selection**, **Copy within Time Selection**, **Delete within Time Selection (Ripple)**, **Insert Silence** and **Split at Time Selection**. Deleting this way closes the gap. Inserting silence pushes later clips back.",
@@ -226,10 +239,21 @@ const doc: DocContent = {
     { type: "p", text: "Audio normally plays at source speed. **Audio timing → Tempo stretch** is experimental and requires a single populated audio slot on one lane, 48 kHz output and a mono or stereo source window of 0.1–8 seconds. Set the loop length in quarter notes and the downbeat relative to the trimmed source. Wait for preparation before launching. Editing tempo during a stretched performance or MIDI capture can invalidate the take." },
 
     { type: "h2", id: "project-versions", text: "Keep sessions and versions organised" },
-    { type: "p", text: "**File → Project Tabs** keeps up to eight independent documents. Stop transport and finish active tasks before changing tabs. Only one tab runs audio at a time. Use **Save Tab Session** to checkpoint the documents and views on this computer. Restore from a single empty workspace and save the recalled projects individually." },
+    { type: "p", text: "**File → Project Tabs** keeps up to eight independent documents. Stop transport and finish active tasks before changing tabs. Only one tab runs audio at a time. Opening the same project again takes you to the existing tab. If you make another edit during a save or tab change, check the unsaved changes prompt before closing. Use **Save Tab Session** to checkpoint the documents and views on this computer. Restore from a single empty workspace and save the recalled projects individually." },
     { type: "p", text: "In **File → Project Manager / Media Pool…**, search tracks and clips, reveal a track in a closed folder, edit linked groups and find floating plugin windows. In **Media**, choose **Check files** and **Search folder…** or **Locate…**. Confirm each replacement, stop playback and choose **Apply relinks**. One Undo reverses the batch." },
     { type: "p", text: "Open **View → Project Versions & Review…** to save a named version with its known media. Compare tracks and clips before restoring. The active Save path stays the same and the restored project needs saving. Collect a portable copy to move it. Transfer plugins and their external resources separately. Exchange `.osreview` files for comments and resolve conflicts before merging." },
-    { type: "p", text: "The experimental **Shared placement session** connects two OpenStudio instances on the same Windows computer. Keep the invitation private. Share only the markers, clip details and supported audio you choose. Review changes before choosing **Apply reviewed placements locally** with transport stopped. Each instance keeps its own routing, effects and transport." },
+    { type: "h3", text: "Review clip positions with another person" },
+    { type: "p", text: "The experimental **Shared placement session** lets two people review markers and clip positions in two copies of OpenStudio on the same computer. Each copy has its own playback, routing and effects. It needs Python 3.11 or later. Mac and Linux hosts also need OpenSSL and access to the account’s unlocked Keychain or keyring." },
+    {
+      type: "ol",
+      items: [
+        "Start with the same project in both windows. If you both plan to save, use separate project filenames. Stop playback and select the audio clips you want to discuss.",
+        "Open **View → Project Versions & Review… → Shared placement session**. Enter your name, review what will be shared and choose **Host selected placements locally**. This shares marker and clip details. Sharing a WAV requires a separate action.",
+        "Choose **Viewer** or **Editor** and click **Save private member invitation**. Keep the `.oscollab` file private. In the other window, choose **Join private placement invitation** and open that file.",
+        "An editor can move a clip on the board and choose **Share placement edit**. Review the changes. Stop playback before choosing **Apply reviewed placements locally** to update your own project.",
+      ],
+    },
+    { type: "p", text: "If startup times out, use **Refresh local connections** to check for a saved host before starting another. If your host is listed and stopped, select it under **Retained local TLS host** and choose **Resume retained local host**." },
   ],
 };
 

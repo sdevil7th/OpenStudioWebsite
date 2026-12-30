@@ -3,8 +3,8 @@ import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
-  updated: "2026-12-19",
-  appReference: { commit: "f0ad8a45c52e366ba91d34e003438bcc55b011d4", channel: "development" },
+  updated: "2026-12-28",
+  appReference: { commit: "9d99538bf0e789d3592ba425c0c1e1a375c70238", channel: "coordinated", version: "0.1.10" },
   blocks: [
     { type: "p", text: `Start with a controller or import a MIDI file. OpenStudio shows MIDI clips alongside audio clips on the timeline. Double-click a MIDI clip to edit its notes. The [shortcuts](${SITE_PATHS.docs}/keyboard-shortcuts) here use the OpenStudio profile. Use Cmd in place of Ctrl on macOS unless both platforms are listed.` },
 
@@ -63,6 +63,10 @@ const doc: DocContent = {
         "Set the octave for keyboard input.",
         "Press `C`, `D`, `E`, `F`, `G`, `A`, or `B` to insert a note. Hold `Shift` to add a sharp. Each note advances the cursor by one step.",
       ],
+    },
+    {
+      type: "p",
+      text: "With Step Input on and no notes selected, use Left and Right to move the cursor and Up and Down to change the input octave. When notes are selected, Left and Right move those notes by the grid interval. Hold Shift to move them by the step size. Up and Down transpose selected notes by a semitone.",
     },
     {
       type: "p",

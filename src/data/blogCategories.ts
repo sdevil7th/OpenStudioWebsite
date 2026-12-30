@@ -1,7 +1,8 @@
 import type { BlogPostSummary } from "./blogs";
 
 export const CATEGORY_BY_SLUG: Record<string, string> = {
-  "whats-new-in-openstudio-since-0-1-09": "Development",
+  "making-our-demo-in-openstudio": "AI",
+  "whats-new-in-openstudio-since-0-1-09": "Release notes",
   "a-diwali-gift-for-openstudio": "Community",
   "minimax-stable-audio-diffusers-openstudio": "AI",
   "build-guitar-tones-with-openstudio-nam-rack": "NAM Rack",

@@ -34,20 +34,19 @@ export const detectPlatform = (): PlatformId | null => {
   }
 
   const withUaData = navigator as Navigator & { userAgentData?: { platform?: string; mobile?: boolean } };
-  const signals = [withUaData.userAgentData?.platform, navigator.platform, navigator.userAgent];
+  const signals = [withUaData.userAgentData?.platform, navigator.platform, navigator.userAgent]
+    .map(value => (value ?? "").toLowerCase());
 
-  // iPadOS with desktop browsing enabled reports a Mac platform and Safari UA.
+  // iPadOS desktop mode reports both a Mac platform and Safari user agent.
   const desktopModeIPad = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
-  if (desktopModeIPad || withUaData.userAgentData?.mobile || signals.some((signal) => /iphone|ipad|ipod|android/i.test(signal ?? ""))) {
+  if (desktopModeIPad || withUaData.userAgentData?.mobile || signals.some(signal => /iphone|ipad|ipod|android/.test(signal))) {
     return null;
   }
 
-  // Prefer the explicit platform hint if a legacy compatibility string disagrees.
   for (const signal of signals) {
-    if (!signal) continue;
-    if (/mac/i.test(signal)) return "macos";
-    if (/win/i.test(signal)) return "windows";
-    if (/linux|x11|cros/i.test(signal)) return "linux";
+    if (signal.includes("mac")) return "macos";
+    if (signal.includes("win")) return "windows";
+    if (signal.includes("linux") || signal.includes("x11") || signal.includes("cros")) return "linux";
   }
 
   return null;

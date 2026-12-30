@@ -12,7 +12,7 @@ A lot of the work since 0.1.09 came down to that second question. How do you giv
 
 There’s also a bit of personal news. **I got married!** That’s part of why this release is taking a little longer than planned. Thanks for being patient with me.
 
-What follows is a preview of the next OpenStudio release. If you’re on [0.1.09](/download), the features below are still in development.
+Here’s what changed in **OpenStudio 0.1.10**. My favourite example is [the demo we made in three languages](/blog/making-our-demo-in-openstudio). We recorded one sentence, then used that voice to explain how we did it.
 
 ## Keep the breath before the chorus
 
@@ -52,13 +52,17 @@ That small difference is why I wanted to be able to make the decision inside Ope
 
 [Speech & Voices](/docs/speech-and-dubbing) grew alongside that work. For narration, write a passage, listen to a few readings and insert the one you want at the playhead. For a film, import subtitles or mark dialogue against the picture. You can record a line yourself with a count-in, keep alternate readings and review each language separately.
 
-One detail matters a lot to me here. **A character can sound different from one scene to the next.** With the speaker’s permission, you can keep several performances from the same person and choose a quieter or more urgent reference for a single line. The character’s usual voice stays in place everywhere else. The Windows development build includes local options for Hindi and Bengali.
+One detail matters a lot to me here. **A character can sound different from one scene to the next.** With the speaker’s permission, you can keep several performances from the same person and choose a quieter or more urgent reference for a single line. The character’s usual voice stays in place everywhere else. You can generate Hindi and Bengali speech locally on supported Mac, Linux and Windows computers.
+
+We tried this on our own screen recording. [Here’s how we made a three-language product demo in OpenStudio](/blog/making-our-demo-in-openstudio), including the one word we took straight from the microphone.
 
 Approving a new reading leaves the current cut alone until you choose to replace it. At delivery, you can export just the selected language and include an SRT subtitle file.
 
 ## Give a music model the eight bars you actually need
 
 If a song needs a bridge, select those bars or choose a named section. OpenStudio can pass along musical context from the arrangement, including the tempo, meter and key. How much the model follows that guidance depends on the model. **Alternatives & History** keeps the results together so you can listen to two ideas in turn and decide what belongs in the song.
+
+The **AI** button opens [AI Tools Setup](/docs/ai-runtime-setup). Look under **Stem separation** to pull instruments out of a recording with BS-RoFormer SW or DeFormer. Open **Music generation** to turn lyrics and a style description into a song with YuE2. Under **Language**, Qwen4 can help draft words for a song or a dub. Check the model terms before you start. YuE2 and DeFormer are for noncommercial use.
 
 We’ve added [ACE Music V1 Flash](/docs/ai-runtime-setup#ace-music-flash) as an optional way to start an original song from a description, lyrics or a written ABC score. If you choose Flash, OpenStudio can install the local service, start it when you generate and shut it down when it’s idle. **ACE-Step 1.5 XL Turbo remains the default**, with variation, inpainting and continuation available for working on existing material.
 
@@ -76,7 +80,7 @@ For handoffs, there’s audio AAF interchange for moving edited audio between ap
 
 There’s quieter work in this release, too. We’ve reduced the work OpenStudio does to keep waveforms and meters current in big arrangements. Dialogs fit smaller windows and stay a sensible width on large displays. And the [shortcut guide](/docs/keyboard-shortcuts) now spells out what a key does depending on which editor has focus.
 
-If you’d like to dig into the details, the [development guides](/docs) and [full changes since 0.1.09](https://github.com/sdevil7th/OpenStudio/compare/v0.1.09...f1a1fc1072f1f6e49d0d30db83d116c764096b20) are there to explore.
+If you’d like to dig into the details, the [guides](/docs) and [source changes since 0.1.09](https://github.com/sdevil7th/OpenStudio/compare/ecb2a1f70fb084f43ecb71ff70054ba2e5e0f8a2...9d99538bf0e789d3592ba425c0c1e1a375c70238) are there to explore.
 
 As for the chorus, I’d keep the breath. I’d probably still save both versions.
 

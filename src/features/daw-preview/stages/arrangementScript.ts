@@ -15,7 +15,7 @@ export interface ArrangementState {
   loop: boolean;
   lanes: LaneDef[];
   selectedTrack: number;
-  /** Chip drawn over the lanes ("BS Roformer · separating 42 %"). */
+  /** Chip drawn over the lanes ("BS-RoFormer SW · separating 42 %"). */
   status?: string;
   /** Razor line position in seconds, while a split is being made. */
   razorAt?: number;
@@ -294,7 +294,7 @@ export const RECORDING_SPEC: StageTimelineSpec<ArrangementState> = {
   },
 };
 
-/* ---------------- stems: BS Roformer separates a mix ---------------- */
+/* ---------------- stems: BS-RoFormer SW separates a mix ---------------- */
 
 const MIX_TRACK: TrackSeed = { name: "Full mix", color: "#ef4444", type: "audio", input: "In 1-2", hasFx: false, seed: 2, clips: [{ start: 0, duration: 12.5, label: "Full mix.wav", kind: "audio", profile: "mix", seed: 2 }] };
 const STEM_GAP = 0.45;
@@ -371,7 +371,7 @@ export const STEMS_SPEC: StageTimelineSpec<ArrangementState> = {
         lanes,
         selectedTrack: arrived > 0 ? 1 : 0,
         status: flags.separating
-          ? `BS Roformer · separating ${Math.round(proxy.progress)} %`
+          ? `BS-RoFormer SW · separating ${Math.round(proxy.progress)} %`
           : !flags.resetting && arrived > 0 && arrived < STEM_TRACKS.length
             ? `Importing stem ${arrived} of ${STEM_TRACKS.length}`
             : undefined,

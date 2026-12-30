@@ -142,6 +142,8 @@ test("Releases promotes the deployed installer while newer GitHub assets survive
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
     await page.addInitScript(() => {
       Object.defineProperty(navigator, "userAgentData", { value: { platform: "Windows", mobile: false } });
+      // Client hints must win over conflicting legacy values on every test host.
+      Object.defineProperty(navigator, "platform", { value: "MacIntel" });
       localStorage.setItem("openstudio.analytics-consent.v1", JSON.stringify({ choice: "rejected", time: Date.now() }));
     });
     await page.clock.setFixedTime(new Date(snapshot.fetchedAt));

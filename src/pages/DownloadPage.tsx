@@ -22,7 +22,7 @@ const PLATFORM_COPY: Record<PlatformId, Omit<PlatformCopy, "icon">> = {
   macos: {
     requires: "macOS 12 or later · Apple silicon & Intel",
     steps: [
-      "Open the .dmg and drag OpenStudio to Applications.",
+      "Open the DMG, drag OpenStudio and the optional OpenStudio Support app to Applications, then eject the DMG.",
       "Open OpenStudio from Applications and follow the macOS prompts.",
       "Check the release notes for the signing and notarization status of your download.",
     ],
@@ -333,8 +333,8 @@ const DownloadPage = () => {
           </div>
         </div>
         <p className="sp-mono m-[12px_0_0] leading-[1.6]">
-          The optional AI Tools have their own hardware notes:{" "}
-          <ArrowLink to={`${docPath("ai-runtime-setup")}#hardware`}>what the runtime needs</ArrowLink>
+          For optional AI Tools, check{" "}
+          <ArrowLink to={`${docPath("ai-runtime-setup")}#hardware`}>hardware requirements by model</ArrowLink>.
         </p>
       </div>
 
@@ -345,8 +345,8 @@ const DownloadPage = () => {
             <Eyebrow icon={Cpu}>Optional · Installed from inside the app</Eyebrow>
             <h2 className="sp-h2 text-[26px]">AI Tools</h2>
             <p className="sp-body max-w-[420px] mb-[14px]">
-              Stem separation and generation need the AI Tools runtime, installed once from the AI Tools button inside
-              OpenStudio. It is never bundled into the base installer.
+              Click AI at the top right to choose models for voice cloning, dubbing, stems or music. Check download sizes, hardware
+              needs and any access terms for each one. You can record, edit and mix without installing them.
             </p>
             <ArrowLink to={docPath("ai-runtime-setup")}>AI Tools setup</ArrowLink>
           </div>

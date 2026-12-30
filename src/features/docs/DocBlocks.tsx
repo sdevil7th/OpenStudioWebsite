@@ -33,7 +33,7 @@ export const DocBlockView = ({ block }: { block: DocBlock }) => {
       );
     case "table":
       return (
-        <div className="sp-card sp-card--tight sp-scroll-x sp-doc-table-wrap">
+        <div className="sp-card sp-card--tight sp-scroll-x sp-doc-table-wrap" data-table={block.layout}>
           <table className="sp-doc-table" data-layout={block.layout}>
             <thead>
               <tr>

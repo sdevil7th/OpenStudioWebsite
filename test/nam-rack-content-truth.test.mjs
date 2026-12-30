@@ -31,20 +31,20 @@ test("NAM Rack content contract records independently auditable app provenance",
   });
 });
 
-test("NAM Rack copy retains the five-pedal chain across historical and development names", () => {
+test("NAM Rack copy retains the five-pedal chain across historical and current names", () => {
   assert.equal(contract.preEffects.length, 5);
 
   contract.preEffects.forEach(({ label, parameterId }) => {
     assert.match(label, /\S/);
     assert.match(parameterId, /Enabled$/);
     assert.match(blog, new RegExp(`\\*\\*${escapeRegExp(label)}\\*\\*`));
-    // The historical contract/blog retain their captured name; the development
+    // The historical contract/blog retain their captured name; the current
     // guide uses the current combined pedal name with the same octave stage ID.
     const guideLabel = parameterId === "octaverEnabled" ? "Octaver Fuzz" : label;
     assert.match(features, new RegExp(escapeRegExp(guideLabel), "i"));
   });
 
-  assert.match(features, /Development checkout: Octaver Fuzz/);
+  assert.match(features, /Using Octaver Fuzz/);
 
   assert.match(blog, /Pedals page now shows Compressor, Stereo Poly Octaver, PRE EQ, Precision Drive, and Distortion/);
 

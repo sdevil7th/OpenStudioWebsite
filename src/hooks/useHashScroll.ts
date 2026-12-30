@@ -38,7 +38,14 @@ export function useHashScroll() {
       const target = document.getElementById(id);
       if (!target) return false;
       cleanup();
+      // A native anchor jump is already complete with reduced motion. Replaying
+      // it a frame later can undo a reader's scroll away from the destination.
+      // Router links and delayed targets still need the explicit jump.
+      if (!initialLoad && getPrefersReducedMotion() && target.matches(":target")) return true;
       const jump = () => {
+        // Back can restore the previous URL before React cleans up the old
+        // frame, observer or font callback. Only scroll to the live fragment.
+        if (window.location.pathname !== pathname || decodeHash(window.location.hash) !== id) return;
         const behavior = getPrefersReducedMotion() ? "auto" : "smooth";
         // A rising card's painted position includes its entrance translation.
         // Use its final layout position when it is relative to the document.
