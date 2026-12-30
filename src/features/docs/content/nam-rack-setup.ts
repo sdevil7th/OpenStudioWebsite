@@ -3,8 +3,8 @@ import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
-  updated: "2026-12-28",
-  appReference: { commit: "9d99538bf0e789d3592ba425c0c1e1a375c70238", channel: "coordinated", version: "0.1.10" },
+  updated: "2026-12-30",
+  appReference: { commit: "dd1b1a26de333f9cb400f19d413be41849a3ad27", channel: "development" },
   blocks: [
     {
       type: "p",
@@ -60,8 +60,10 @@ const doc: DocContent = {
     {
       type: "ol",
       items: [
-        "Open the capture or IR library from its signal block, then choose **Browse** beside the T3K logo or **Connect TONE3000**. Signed-out users choose **Continue** in the community introduction. Sign in and select a tone in the default browser; its pack opens back in the rack.",
-        "Search. Results are tone packs, each reporting how many captures it contains.",
+        "Open the amp, pedal or cabinet IR library. Choose **Browse** beside the T3K logo or **Connect TONE3000**. If the introduction appears, choose **Continue**.",
+        "Sign in to open the tone picker in your browser. Select a tone to bring its pack back to the rack. To connect without choosing a tone, click **× in TONE3000’s toolbar** after signing in. Clicking it before sign-in cancels the request.",
+        "Keep the browser tab open until **Connected to OpenStudio** appears, then switch back to NAM Rack. Closing the tab early prevents the return. If you closed it, choose **Cancel request** in NAM Rack if still waiting, then **Browse** again.",
+        "Use the returned pack or search for another one. Each result shows how many captures it contains.",
         "Open **View Captures** on a pack to list its children with name, NAM architecture, and a topology badge.",
         "Select the exact child. Selecting only changes the pending choice; the rack still sounds the same.",
         "Click **Audition** to download that child and route it through your live input. Audition another to compare. **Stop** or Cancel restores everything loaded before, cabinet and mix values included.",

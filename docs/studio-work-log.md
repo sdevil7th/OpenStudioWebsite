@@ -313,3 +313,8 @@ The original checkout had pre-merge generated GitHub data and older local update
 
 - The website changes through `f3d525e` include the Node 26 check and the opt-in Studio guide. The independent website branch is `codex/web-mobile-platform`. This checkpoint changes only the log. The [app PR](https://github.com/sdevil7th/OpenStudio/pull/44) at `cfa09f1d` has its own [verification run](https://github.com/sdevil7th/OpenStudio/actions/runs/52715003770).
 - This website push uses [Netlify's skip marker](https://docs.netlify.com/deploy/manage-deploys/manage-deploys-overview/#skip-a-deploy) on its final commit. No website PR, deployment or release dispatch is part of the handoff. The site runs GitHub CI for pull requests and pushes to `main` or `develop`. The feature branch keeps the same default Studio visibility, public release feeds and deployment settings.
+
+### 30 December 2026 · TONE3000 return instructions
+
+- Updated the NAM Rack setup guide against the desktop development commit `dd1b1a26`. The guide covers selecting a tone, connecting with the provider toolbar ×, closing the browser tab early and switching back after confirmation.
+- Passed strict application TypeScript, the guide lint check and all four NAM Rack content tests. The local guide rendered with normal and reduced motion at widths of 360, 768, 899, 901 and 1366 pixels. Checked the ordered instructions and horizontal fit. No public rollout or live provider sign-in.
