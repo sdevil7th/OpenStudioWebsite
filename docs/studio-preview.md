@@ -1,10 +1,19 @@
 # Studio preview and release kits
 
-**Maintainer draft · 30 December 2026.** The local editor described here is OpenStudio `2b0bd123` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
+**Maintainer draft · 30 December 2026.** The local editor described here is OpenStudio `99694975` on `codex/web-mobile-platform`. The live restricted pilot has a different build. This page is outside the public guide catalog. General sign-in, public posting and store submissions remain on hold.
 
-### Private editor changes through `2b0bd123`
+### Private testing at `99694975`
 
-The 21 workflows reviewed in this pass still have field checks. The phone builds need real hardware testing and the storage tests used offline fixtures. No sign-in, publishing, billing or production site settings changed.
+The private showcase reached the local test baseline. Twenty workflows still require verification. No public access, hosted music, sign-in or billing changes are included.
+
+- **Find the right input.** Open **Recording setup → Find inputs**. If the browser already names your inputs, listing them can skip microphone access. Choose the interface, then **Check input levels**. Where available, **Interface inputs → Interface channel count** selects the width. A browser can offer fewer channels than the computer reports.
+- **Return to Quick on Android.** When you have chosen background recording for one take, reopening the app from the launcher returns to the recorder. Stop the take and check that it was saved.
+- **Check a transfer.** When your provider requests a pause, wait for the displayed time before retrying. Before approving a desktop job, review the local runtime and model checks. If a saved stem job is incomplete, keep the original clip and start again with an eligible model.
+- **Compare private activity.** If reading a comparison file stalls, retry after one minute. A withdrawn or hidden submission loses its old review link. The private room retires a showcase when its curator is no longer authorized. This leaves shared tracks available under their own permissions.
+
+### Earlier private editor changes through `2b0bd123`
+
+At `2b0bd123` all 21 workflows still needed field checks. The phone builds awaited real hardware testing and the storage tests used offline fixtures. No sign-in, publishing, billing or production site settings changed.
 
 - **Resume a transfer.** If your provider asks Studio to wait, leave the current operation open. Repeated manual checks and cleanup respect the provider pause. Drive history management depends on the chosen policy. Hugging Face keeps its history.
 - **Record another layer.** Confirm the actual input before choosing **Keep layer assignments**. Recheck monitoring and calibration when a connection changes. Review a supported desktop pitch preset before using it on a live input. Compare dry audio and the printed result separately.

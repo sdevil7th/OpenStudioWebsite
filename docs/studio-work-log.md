@@ -292,3 +292,7 @@ Updated [Studio preview](studio-preview.md) against the private app worktree. Co
 - Website base `5ee265f`. Updated the maintainer draft for account pauses, recording routes, MIDI originals and articulation maps, muted dialogue return, local jobs, separation recovery and delivery.
 - The guide records remaining field checks. Public pages, the deployed private pilot, account permissions and billing were left alone.
 - Staff checked the private draft against the editor labels. Included the supported range and languages for word drafts. All four private entry tests passed.
+
+## 2026-12-30 · Private input and return checks at `99694975`
+
+From website `6761a58`, updated the private maintainer guide only. Covered named input discovery, Quick return, provider and model review, dashboard expiry and showcase permissions. The app ledger records 68 Local, 20 Testing, five desktop and six deferred workflows. Two private V2309 captures stayed on the phone. The Audient stereo meter opened, eight-channel access failed and no loopback was connected. Both sync pilots stayed offline. No homepage, deployment, public listing or billing changes.
