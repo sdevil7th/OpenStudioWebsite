@@ -90,14 +90,14 @@ const doc: DocContent = {
     {
       type: "callout",
       tone: "note",
-      label: "In development · NAM Rack sign-in",
-      text: "The development build (`dd1b1a26`) keeps the browser instructions visible while you wait. If you closed the tab early, choose **Cancel request** and then **Browse**. Closing the picker with **×** after sign-in shows **Connected to TONE3000. No tone selected.** Closing it before sign-in cancels the request.",
+      label: "Find a tone on a small screen",
+      text: "Scroll across the library tabs and expand **Selected · details & actions** to reach the capture controls. Filter by creator, license, instrument or character. **Favorites**, **Created** and **Downloaded** belong to your TONE3000 account. **Installed**, **Local Favorites** and the stars on results are local.",
     },
     {
       type: "callout",
       tone: "note",
-      label: "Find a tone on a small screen",
-      text: "Scroll across the library tabs and expand **Selected · details & actions** to reach the capture controls. Filter by creator, license, instrument or character. **Favorites**, **Created** and **Downloaded** belong to your TONE3000 account. **Installed**, **Local Favorites** and the stars on results are local.",
+      label: "In development · NAM Rack sign-in",
+      text: "The development build (`dd1b1a26`) keeps the browser instructions visible while you wait. If you closed the tab early, choose **Cancel request** and then **Browse**. Closing the picker with **×** after sign-in shows **Connected to TONE3000. No tone selected.** Closing it before sign-in cancels the request.",
     },
     {
       type: "table",
