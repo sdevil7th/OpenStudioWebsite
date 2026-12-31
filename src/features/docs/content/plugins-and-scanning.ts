@@ -3,8 +3,8 @@ import { SITE_PATHS } from "@/constants/routes";
 import type { DocContent } from "../types";
 
 const doc: DocContent = {
-  updated: "2026-12-28",
-  appReference: { commit: "9d99538bf0e789d3592ba425c0c1e1a375c70238", channel: "coordinated", version: "0.1.10" },
+  updated: "2027-01-01",
+  appReference: { commit: "fe7c27806a1888f17c6843c79c17760f4261c9c6", channel: "development" },
   blocks: [
     {
       type: "p",
@@ -29,7 +29,7 @@ const doc: DocContent = {
 
     {"type": "h2", "id": "built-in-effects", "text": "Built-in effects"},
     {"type": "p", "text": "Built-in processors carry the OpenStudio prefix and are independently insertable and reorderable. Choose an effect in the FX browser, then open its editor from the chain. NAM Rack has its own editor and [setup guide](/docs/nam-rack-setup)."},
-    { type: "p", text: "In **Plugin options → Signal path**, EQ, Preamp, Saturator, Chorus, Pitch Correct and the four stock instruments offer **Legacy** and **Corrected**. New instances use Corrected. Older states without a saved choice retain Legacy. Stop playback before changing the path because it resets processing history." },
+    { type: "p", text: "In **Plugin options → Signal path**, EQ, Preamp, Saturator, Chorus, Pitch Correct and the original controls of the four stock instruments offer **Legacy** and **Corrected**. New instances with this option use Corrected. Older states without a saved choice retain Legacy. Stop playback before changing the path because it resets processing history." },
     {"type": "table", "head": ["Processor", "Main use"], "rows": [["EQ / Graphic EQ", "24-band parametric editing and dynamics, or independent 10/31-band graphic banks"], ["Compressor / Gate / Limiter", "Compression characters, keyed gating/expansion and output limiting"], ["Preamp / Saturator / Gain Phase", "Tone and drive, nonlinear colour, or timing/polarity/phase alignment"], ["Reverb / Delay / Chorus", "41 reverb types including convolution; stereo delay; chorus/flanger/phaser"], ["Basic Synth / Piano / Clean Guitar / Drums", "Four synthesized instruments requiring no sample packs"], ["Pitch Correct", "Existing graphical clip editor entry and compatible realtime correction settings"]]},
     {"type": "h3", "text": "Controls, presets and history"},
     {"type": "p", "text": "Drag a knob vertically, hold Shift for fine adjustment, double-click to reset, or type a value and press Enter. Escape cancels typed entry. Keyboard and wheel behavior follow the active input profile. One continuous gesture creates one editor Undo step. Detail pages show controls relevant to the selected engine; hidden engine settings remain saved."},
@@ -58,13 +58,29 @@ const doc: DocContent = {
     {"type": "h3", "text": "Gain, polarity and alignment"},
     {"type": "p", "text": "Gain Phase combines manual fractional timing, polarity, all-pass and saved spectral FIR with Align tracks. Capture a group of two to eight instances, review a proposal, audition it, then Apply with whole-group Undo. Short/fixed captures use declared sparse windows. To-project-end continuously analyzes the selected span for up to 30 minutes through a bounded queue. Changed routes, sources or latency and missing coverage invalidate Apply. A confidence threshold is a heuristic, not an acoustic correctness probability."},
     { type: "h3", text: "Synthesized instruments and audition" },
-    { type: "p", text: "Find the twelve **Factory - Starter** sounds in the Preset selector for Basic Synth, Piano, Clean Guitar and Drums. For an editable phrase, choose **File → Starter Library / Stock Sounds…**. Stop playback, pick a sound or session, then **Insert into current project** at the playhead or **Open as new project**. Opening a new project prompts you about unsaved edits." },
+    { type: "p", text: "The desktop development build has 30 **Factory - Starter** sounds across four instruments, including 18 new Studio voices. Add an instrument from **FX** and open **Preset** to see its sounds. Existing projects keep their saved sounds." },
+    { type: "p", text: "For an editable phrase, choose **File → Starter Library / Stock Sounds…**. Stop playback, pick a sound or session, then **Insert into current project** at the playhead or **Open as new project**. Opening a new project prompts you about unsaved edits." },
+    { type: "h3", text: "Playing Studio voices" },
+    { type: "p", text: "Try the keyboard or pads, then open **Playing guide** for tips and MIDI controls. In Basic Synth and Clean Guitar, the grouped sound buttons load a complete preset. **Undo** restores your previous edits." },
+    {
+      type: "ul",
+      items: [
+        "**Basic Synth** starts with Analogue poly. Try Analogue lead, Concert flute or Tenor sax. Compare a held Solo violin or String section with the plucked Pizzicato strings and short bow strokes of Spiccato violin.",
+        "For a slow swell, try Velvet horizon, Glass aurora or Distant tide under **Ambient** in Basic Synth. Hold a chord, lengthen **Rise**, use the mod wheel for **Motion** and set **Release** for the tail.",
+        "**Clean Guitar** starts with Steel acoustic. Try Clean electric, Driven electric, Palm-muted drive or Fingerstyle bass. Bend a held note up or down two semitones with the pitch wheel.",
+        "**Piano** starts with Concert grand. Hold a chord, press the sostenuto pedal (MIDI CC66), then release the keys. Only the notes held when you pressed the pedal keep ringing. Play a melody over them with the sustain pedal up.",
+        "**Drums** starts with Acoustic kit. Try the 12 pads or play General MIDI notes 35–81. Close an open hi-hat (46) with a closed hit (42) or the pedal (44).",
+      ],
+    },
+    { type: "p", text: "On melodic Studio voices, set **Glide** to zero for chords. Raise it to play one note per MIDI channel. Overlap notes to slide between pitches or leave a gap for a fresh attack." },
+    { type: "h3", text: "Original instrument controls" },
+    { type: "p", text: "Choose **Default** in **Preset** to return to the original controls, including individual drum outputs." },
     {"type": "p", "text": "Basic Synth includes two selectable oscillators, sub/noise, filter/amplitude envelopes, shared or per-note LFO, an eight-route Matrix and four CC-learn macros. Matrix pages retain all routes. MPE lower/upper zones and member/master bend ranges are opt-in; keep track MIDI channel on All for member-channel expression. Live controller targets are shown separately from saved base knobs. Presets save mappings and base values, not transient performance positions."},
     {"type": "p", "text": "Piano and Clean Guitar provide expressive releases and pedals, with optional coupled-body resonance. Guitar adds a Plucked loop engine, pick/pickup position, damping, palm mute and nine articulations/keyswitches. Play > Performance shows actual native string allocations, latched articulation and held/pedal/releasing roles, plus next-note overrides. Note labels precede bend/slide and resonance tails are separate. Finished voices disappear; unavailable feedback is explicit."},
     {"type": "p", "text": "Drums has sixteen audition pads and eight shared piece inspectors. Select a pad or Drum piece to edit level, tuning, pan, voice/articulation and output. The 128-note map can redirect incoming MIDI or Ignore it; pad names reflect the effective mapping. Articulated voices and choke behavior are synthesized, with Legacy retained for older state. These instruments require no sample library."},
     {"type": "p", "text": "Hold an audition key/pad with the pointer or Enter; release it to stop. Space follows the transport shortcut profile. Audition uses an isolated voice outside recording/export, follows instrument controls and releases owned notes on cancel, blur, hide, close or heartbeat loss. Input-key/pedal feedback is separate from sounding voices. Export reserves rate-aware finite release tails and releases sustain/sostenuto at content end; intentionally infinite sounds still need a chosen export length."},
     {"type": "h3", "text": "Routing individual drum outputs"},
-    {"type": "p", "text": "Drums > Kit > Selected piece > Output, or the Outputs page, assigns each piece exclusively to Main 1/2 or one of eight auxiliary stereo pairs, 3/4 through 17/18. In Track routing, create a send to a destination track and select matching Source channels. Add effects or render a stem on that destination. An unassigned pair is silent. Following stereo effects process the main pair while retaining auxiliaries; send pre/post-fader choices apply to the selected pair. Old states restore every piece to Main 1/2."},
+    {"type": "p", "text": "With the original Drums controls, use **Kit → Selected piece → Output** or the **Outputs** page to assign each piece exclusively to Main 1/2 or one of eight auxiliary stereo pairs, 3/4 through 17/18. In Track routing, create a send to a destination track and select matching Source channels. Add effects or render a stem on that destination. An unassigned pair is silent. Following stereo effects process the main pair while retaining auxiliaries. Send pre/post-fader choices apply to the selected pair. Old states restore every piece to Main 1/2."},
     {"type": "p", "text": "Projects, full state, Compare and Undo retain output routing. Isolated pad/keyboard audition folds its clone to stereo without changing the saved route. Stereo Freeze rejects tracks with enabled auxiliary sends; render destination buses as stems instead. Complete send restoration publishes the intended channels, gain and enabled state together. General bus and send workflows are in [Mixing and routing](/docs/mixing-and-routing)."},
     {"type": "h3", "text": "Pitch correction"},
     {"type": "p", "text": "Pitch Correct opens the existing Edit Pitch session for a chosen eligible audio clip. It checks for active realtime correction on the playback route without silently bypassing effects. The compatible realtime processor keeps Legacy Humanize and adds opt-in Sustained notes. Graphical Apply and realtime correction are different operations; there is no second pitch canvas or duplicated graphical Humanize control. See [Pitch editing](/docs/pitch-editing) for source selection, editing and docked/detached operation."},
