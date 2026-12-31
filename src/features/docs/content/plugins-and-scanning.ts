@@ -66,7 +66,7 @@ const doc: DocContent = {
       type: "ul",
       items: [
         "**Basic Synth** starts with Analogue poly. Try Analogue lead, Concert flute or Tenor sax. Compare a held Solo violin or String section with the plucked Pizzicato strings and short bow strokes of Spiccato violin.",
-        "For a slow swell, try Velvet horizon, Glass aurora or Distant tide under **Ambient** in Basic Synth. Hold a chord, lengthen **Rise**, use the mod wheel for **Motion** and set **Release** for the tail.",
+        "For a slow swell, try Velvet horizon, Glass aurora or Distant tide under **Ambient** in Basic Synth. Set **Rise** before playing the chord. Hold the keys and use the mod wheel for **Motion**. Set **Release** for the tail.",
         "**Clean Guitar** starts with Steel acoustic. Try Clean electric, Driven electric, Palm-muted drive or Fingerstyle bass. Bend a held note up or down two semitones with the pitch wheel.",
         "**Piano** starts with Concert grand. Hold a chord, press the sostenuto pedal (MIDI CC66), then release the keys. Only the notes held when you pressed the pedal keep ringing. Play a melody over them with the sustain pedal up.",
         "**Drums** starts with Acoustic kit. Try the 12 pads or play General MIDI notes 35–81. Close an open hi-hat (46) with a closed hit (42) or the pedal (44).",
